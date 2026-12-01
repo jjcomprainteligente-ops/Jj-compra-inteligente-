@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-01T22:02:58.531230+00:00",
+  "status": "LOCAL_VERIFIED_PUBLICATION_PENDING",
+  "baselineCommit": "4995d07319c4ff705a8640f0e0bc6d7b1a8f2cea",
+  "candidateAppFilesSha256": {
+    "src/app/ShoppingApp.tsx": "ed1941a61d57b57b9cda587a812742b58c1e343da77c7130d0dd46afe23aff10",
+    "src/app/screens/HomeList.tsx": "2be2fff5ceed16335a88ee03dcab26cb89433eaba8c52c86f42130a8026bedeb",
+    "src/i18n/catalogs/visual.ts": "780b9cc57ea6edde3bf760788eda86c5e5bab67cf0348a68e808d32196134f8e"
+  },
+  "webBundleSha256": "ae6833e2e25cc23b6c718c3dd9f9046ce010574c6631b356996acaec42a82264",
+  "visualTests": {
+    "startTime": "2026-12-01T22:00:29.748Z",
+    "duration": 95718.798,
+    "expected": 24,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "unitTests": {
+    "passed": 2711,
+    "files": 50,
+    "logSha256": "915707df7306105e70f7edb0341ea33fcc8ce015ad052e5369e65981e4665b52",
+    "scope": "domain/regression suite; current CI will re-run on committed source"
+  },
+  "typecheck": {
+    "exitCode": 0
+  },
+  "dependencyAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "scope": {
+    "screens": [
+      "Inicio",
+      "Mi compra"
+    ],
+    "languages": [
+      "es",
+      "en",
+      "de",
+      "fr"
+    ],
+    "browsers": [
+      "Chromium desktop",
+      "WebKit 375x812",
+      "WebKit 430x932"
+    ],
+    "localDocuments": 7,
+    "newBusinessWrites": false,
+    "newDependencies": false,
+    "officialLogoSha256": "ab7813942787048ff9a37ef86bce0b45bcf6e4a739e7427e679028e008c57596"
+  },
+  "screenshots": [
+    {
+      "file": "primary-screens-es-Inicio--256c3-ns-reachable-without-writes-webkit-375/es-home-first-view.png",
+      "sha256": "fc7a6035d9d208510e2e41a36b3bcd08db18684d304fdae1a20d5a4859d06f52"
+    },
+    {
+      "file": "primary-screens-es-Inicio--256c3-ns-reachable-without-writes-webkit-375/es-home-planning.png",
+      "sha256": "a5ab905484e14e95b3bfbf69bf69f4bfc2ecf41e2bb0fbca1a889f858d979fa8"
+    },
+    {
+      "file": "primary-screens-es-Mi-comp-18fdd--rename-and-reload-behavior-chromium-desktop/es-list-first-view.png",
+      "sha256": "6ba87bb5c918e0d174ee431a88bff7cb7bb29a6bd57a671b6eb412bcdd086a6c"
+    },
+    {
+      "file": "primary-screens-de-Inicio--f5102-ns-reachable-without-writes-webkit-375/de-home-planning.png",
+      "sha256": "c75791dbd7285d4cce06a6d81fa36c6d17a24250ffcec91343d892d1b016d2e2"
+    },
+    {
+      "file": "primary-screens-de-Inicio--f5102-ns-reachable-without-writes-webkit-375/de-home-first-view.png",
+      "sha256": "65dc8cf60da0bdf8377644a3b8558d1c90a125d7b91a18bbdadd1407fda675ce"
+    },
+    {
+      "file": "primary-screens-en-Inicio--af897-ns-reachable-without-writes-webkit-430/en-home-first-view.png",
+      "sha256": "bb064e6fe559a0fb5dc156b2c1f2cee3ba88ca9b23119afe86bb617a24506994"
+    },
+    {
+      "file": "primary-screens-en-Inicio--af897-ns-reachable-without-writes-webkit-430/en-home-planning.png",
+      "sha256": "bb064e6fe559a0fb5dc156b2c1f2cee3ba88ca9b23119afe86bb617a24506994"
+    },
+    {
+      "file": "primary-screens-en-Mi-comp-3597d--rename-and-reload-behavior-webkit-375/en-list-first-view.png",
+      "sha256": "61d94d732aa0bb9b4ef6d2509f24273c77056046824045d516519e9eeb6e1b33"
+    },
+    {
+      "file": "primary-screens-de-Inicio--f5102-ns-reachable-without-writes-chromium-desktop/de-home-planning.png",
+      "sha256": "a5e817feda793175a9c9835383c6c0aaab75973e804c071ef86df9dcb941d7e0"
+    },
+    {
+      "file": "primary-screens-de-Inicio--f5102-ns-reachable-without-writes-chromium-desktop/de-home-first-view.png",
+      "sha256": "a5e817feda793175a9c9835383c6c0aaab75973e804c071ef86df9dcb941d7e0"
+    },
+    {
+      "file": "primary-screens-en-Mi-comp-3597d--rename-and-reload-behavior-webkit-430/en-list-first-view.png",
+      "sha256": "ba27b53397c7015c17e483f2dba02bb976d26035d018caffb04096aa35401a2a"
+    },
+    {
+      "file": "primary-screens-de-Mi-comp-35bdf--rename-and-reload-behavior-webkit-430/de-list-first-view.png",
+      "sha256": "acd924f7b2a2895dae68041f8e8e66f1adf1313d194b3654b2a1ee80cf45a90c"
+    },
+    {
+      "file": "primary-screens-fr-Mi-comp-104d9--rename-and-reload-behavior-chromium-desktop/fr-list-first-view.png",
+      "sha256": "22205734ef8d87e35bc3b5bfbf30c8f977ab8fe7ab207974a989a42c483aca2e"
+    },
+    {
+      "file": "primary-screens-en-Mi-comp-3597d--rename-and-reload-behavior-chromium-desktop/en-list-first-view.png",
+      "sha256": "894ee5fdc9ba042166c0894f22511765fb14458abf6ffb6977569054a515f4b9"
+    },
+    {
+      "file": "primary-screens-fr-Mi-comp-104d9--rename-and-reload-behavior-webkit-430/fr-list-first-view.png",
+      "sha256": "3fc384b29c961e07bb2e8676374659e471f98d1495f59283fc98a63cabaaf3a5"
+    },
+    {
+      "file": "primary-screens-fr-Inicio--12eb6-ns-reachable-without-writes-chromium-desktop/fr-home-first-view.png",
+      "sha256": "b3bd547fdb5c0c42b5f51785b392652daf9d386e507a7738f10b8d2eacc5be93"
+    },
+    {
+      "file": "primary-screens-fr-Inicio--12eb6-ns-reachable-without-writes-chromium-desktop/fr-home-planning.png",
+      "sha256": "b3bd547fdb5c0c42b5f51785b392652daf9d386e507a7738f10b8d2eacc5be93"
+    },
+    {
+      "file": "primary-screens-en-Inicio--af897-ns-reachable-without-writes-webkit-375/en-home-first-view.png",
+      "sha256": "99bcec4c0177395dda9a8bc96a3c9b65b0e824a99ca75c473235e6c59a456a49"
+    },
+    {
+      "file": "primary-screens-en-Inicio--af897-ns-reachable-without-writes-webkit-375/en-home-planning.png",
+      "sha256": "e75cde66ba810b49e557c8ed750a8a2d3be979860753b6cb085b194e9d92030f"
+    },
+    {
+      "file": "primary-screens-de-Mi-comp-35bdf--rename-and-reload-behavior-chromium-desktop/de-list-first-view.png",
+      "sha256": "d9ecc3d1bc2d58987091fd7a16dd4d9fb97769f52a9007e03cdb0d1d2e4f6aa2"
+    },
+    {
+      "file": "primary-screens-fr-Inicio--12eb6-ns-reachable-without-writes-webkit-375/fr-home-first-view.png",
+      "sha256": "762ef921e2b320a2aba8cda1304a07dc6ec2c6736d66286ce81743365269b0fe"
+    },
+    {
+      "file": "primary-screens-fr-Inicio--12eb6-ns-reachable-without-writes-webkit-375/fr-home-planning.png",
+      "sha256": "7d83189469217db15a79a5900f735df5a61144813d3dbfa8f8d5184b624c4605"
+    },
+    {
+      "file": "primary-screens-es-Mi-comp-18fdd--rename-and-reload-behavior-webkit-375/es-list-first-view.png",
+      "sha256": "2ca5a782f8be603526c14fcfde21d94d66620d3716961bba8cf43a5535337043"
+    },
+    {
+      "file": "primary-screens-es-Inicio--256c3-ns-reachable-without-writes-chromium-desktop/es-home-first-view.png",
+      "sha256": "9fd6d00ef5bdf0c832eb30d62e41fde66da945e1ece309af3f73df0e830fcae1"
+    },
+    {
+      "file": "primary-screens-es-Inicio--256c3-ns-reachable-without-writes-chromium-desktop/es-home-planning.png",
+      "sha256": "9fd6d00ef5bdf0c832eb30d62e41fde66da945e1ece309af3f73df0e830fcae1"
+    },
+    {
+      "file": "primary-screens-de-Mi-comp-35bdf--rename-and-reload-behavior-webkit-375/de-list-first-view.png",
+      "sha256": "9cb142e6dad79ae359fc0a5dc7bf739b61c70a8285c73550fdb934fb314543d0"
+    },
+    {
+      "file": "primary-screens-es-Inicio--256c3-ns-reachable-without-writes-webkit-430/es-home-first-view.png",
+      "sha256": "01e91e415ce47fd12f5cbb8229dee014c40eb1831f2ffe8d77fe2e2cdf8997d3"
+    },
+    {
+      "file": "primary-screens-es-Inicio--256c3-ns-reachable-without-writes-webkit-430/es-home-planning.png",
+      "sha256": "01e91e415ce47fd12f5cbb8229dee014c40eb1831f2ffe8d77fe2e2cdf8997d3"
+    },
+    {
+      "file": "primary-screens-fr-Mi-comp-104d9--rename-and-reload-behavior-webkit-375/fr-list-first-view.png",
+      "sha256": "24eaa80f773a4cb9eb6a5168f417af17a1806737e19e6e1d98f9d53f8cf81acc"
+    },
+    {
+      "file": "primary-screens-de-Inicio--f5102-ns-reachable-without-writes-webkit-430/de-home-planning.png",
+      "sha256": "82b3ef0a795fbf545578507c3c5be15bc973d845336146b997d2e3c5c1f41dd7"
+    },
+    {
+      "file": "primary-screens-de-Inicio--f5102-ns-reachable-without-writes-webkit-430/de-home-first-view.png",
+      "sha256": "82b3ef0a795fbf545578507c3c5be15bc973d845336146b997d2e3c5c1f41dd7"
+    },
+    {
+      "file": "primary-screens-en-Inicio--af897-ns-reachable-without-writes-chromium-desktop/en-home-first-view.png",
+      "sha256": "4bc68a27fc6bb6e64b1688e02ee73d924c386855c040d4ff3f1b0d35240138b4"
+    },
+    {
+      "file": "primary-screens-en-Inicio--af897-ns-reachable-without-writes-chromium-desktop/en-home-planning.png",
+      "sha256": "4bc68a27fc6bb6e64b1688e02ee73d924c386855c040d4ff3f1b0d35240138b4"
+    },
+    {
+      "file": "primary-screens-es-Mi-comp-18fdd--rename-and-reload-behavior-webkit-430/es-list-first-view.png",
+      "sha256": "56c5cdef399cb7abd529d9b91303b1e90ef846398d1e36fd34e9ac51d4a1c61f"
+    },
+    {
+      "file": "primary-screens-fr-Inicio--12eb6-ns-reachable-without-writes-webkit-430/fr-home-first-view.png",
+      "sha256": "10be9039b8f315417cca732bea4406306dcf3507bff994719e6c1ddc91abae7a"
+    },
+    {
+      "file": "primary-screens-fr-Inicio--12eb6-ns-reachable-without-writes-webkit-430/fr-home-planning.png",
+      "sha256": "10be9039b8f315417cca732bea4406306dcf3507bff994719e6c1ddc91abae7a"
+    }
+  ],
+  "limits": [
+    "No physical iPhone/native distribution validation",
+    "No acceptance of all 16 canonical views",
+    "No pixel-equality claim",
+    "Pending GitHub CI and HTTPS staging verification"
+  ],
+  "priorAttempts": {
+    "after": {
+      "startTime": "2026-12-01T16:17:52.851Z",
+      "duration": 177513.764,
+      "expected": 23,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "homeEmpty": {
+      "startTime": "2026-12-01T16:18:03.425Z",
+      "duration": 45764.984,
+      "expected": 11,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "cause": "temporary Directory listing during export rebuild; final immutable export suite passes24"
+  }
+}

@@ -3,6 +3,8 @@ import type { MessageCatalog } from '../types';
 export const visualMessages = {
   es: {
     'visual.homeTitle': '¿Qué compramos hoy?',
+    'visual.listTitle': 'Mi compra semanal',
+    'visual.searchPrompt': 'Buscar o dictar productos',
     'visual.categories': 'Categorías',
     'visual.fruit': 'Fruta',
     'visual.fresh': 'Frescos',
@@ -19,6 +21,8 @@ export const visualMessages = {
   },
   en: {
     'visual.homeTitle': 'What are we shopping for today?',
+    'visual.listTitle': 'My weekly shopping',
+    'visual.searchPrompt': 'Search or dictate products',
     'visual.categories': 'Categories',
     'visual.fruit': 'Fruit',
     'visual.fresh': 'Fresh food',
@@ -35,6 +39,8 @@ export const visualMessages = {
   },
   de: {
     'visual.homeTitle': 'Was kaufen wir heute?',
+    'visual.listTitle': 'Mein Wocheneinkauf',
+    'visual.searchPrompt': 'Produkte suchen oder diktieren',
     'visual.categories': 'Kategorien',
     'visual.fruit': 'Obst',
     'visual.fresh': 'Frische',
@@ -51,6 +57,8 @@ export const visualMessages = {
   },
   fr: {
     'visual.homeTitle': 'Qu’achetons-nous aujourd’hui ?',
+    'visual.listTitle': 'Mes courses de la semaine',
+    'visual.searchPrompt': 'Chercher ou dicter des produits',
     'visual.categories': 'Catégories',
     'visual.fruit': 'Fruits',
     'visual.fresh': 'Frais',
