@@ -1,6 +1,6 @@
 # Corrección visual · Inicio y Mi compra · 01/12/2026
 
-**Verificada localmente; publicación pendiente.** La observación del propietario sobre la distancia entre la app y la maqueta cambia la prioridad inmediata: corregir composición visible antes de avanzar a B08.4. Esta entrega actúa sobre la app existente; no inicia un producto nuevo ni modifica el motor de menús, los datos comerciales o las cestas.
+**Publicada y comprobada; revisión estética del propietario pendiente.** La observación del propietario sobre la distancia entre la app y la maqueta cambia la prioridad inmediata: corregir composición visible antes de avanzar a B08.4. Esta entrega actúa sobre la app existente; no inicia un producto nuevo ni modifica el motor de menús, los datos comerciales o las cestas.
 
 ## Referencia y diagnóstico
 
@@ -44,3 +44,14 @@ B08.4 permanece sin iniciar. La siguiente decisión de producto debe partir de l
 ## Parche de herramientas detectado por CI · 01/12 · 22 UTC
 
 La CI inicial de `5704e01` pasó tipos y unitarias pero se detuvo en dos avisos publicados para herramientas: Terser/sourcemaps (`GHSA-6jpm-p5cq-9q44`) y ws/pong (`GHSA-37g9-w4hg-h9qr`). Se aplican solo parches compatibles del lockfile: terser 5.51.2 → 5.51.4, ws 7.5.13 → 7.5.14 y ws de Expo 8.23.0 → 8.23.1. `package.json` se conserva. Instalación limpia sin scripts, consulta npm sin vulnerabilidades conocidas y exportación desde caché limpia: **311 archivos idénticos byte a byte** a la exportación que pasó los 24 casos finales, incluidas todas las fuentes/imágenes/JS. Esto conserva la aplicabilidad de sus capturas y pruebas ejecutables; no se atribuye éxito a la CI inicial fallida. La CI del parche y la staging se comprueban por separado antes de cerrar.
+
+
+## Cierre de publicación · 01/12/2026
+
+Fuente visual inicial `5704e01`; fuente compilada y de herramientas corregidas `67a816b013afaa148791fa7d6e646b3dc34bcbb2`, árbol `b9817d9e10b15bc086712d9e222da9a15732a749`. Ambas CI del parche pasan (runs 46756615702 y 46756628752), incluidos 178 casos Python, tipos y 2.711 unitarias. [PR #38](https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/pull/38) incremental sobre #37, sin fusionar main.
+
+Staging `dpl_H5fvbMnNoeBk1QFnfhpqhJJqwuit`, READY: paquete de 313 archivos verificados; 319 recursos/rutas HTTPS y cuatro idiomas correctos; cinco auxiliares no publicados devuelven 404. Matriz publicada final **24/24**, 36 capturas y siete documentos comprobados. Los 438 inputs de esta fuente permanecen intactos durante publicación; respecto a B08.3 cambian tres archivos de app y el lockfile, con 434 inputs conservados. Acceso temporal solo por conversación hasta **02/12/2026 21:18:18 UTC**. [Verificación final](../../design/visual-v2/reports/verification.json).
+
+El navegador gestionado carece de la CA usada por el entorno: el intento directo queda conservado e interrumpido. Un puente privado valida HTTPS con Node y CA/proxy, coteja el JavaScript remoto por SHA-256 y entrega exactamente las respuestas verificadas a Chromium/WebKit, sin desactivar TLS ni cambiar el almacén de confianza. Su primera pasada pasó 23/24; una recarga agotó cinco segundos mientras cargaba fuentes. La pasada final mantiene los casos, usa timeout HTTP privado de 25 segundos y pasa los 24. Este método verifica representación/interacción con el contenido remoto; no ensaya la negociación TLS ni la descompresión Brotli nativas del navegador. Los intentos previos no se ocultan ni se declaran éxitos.
+
+Se inspeccionaron las capturas publicadas de Inicio y Mi compra en ES375; sus archivos son idénticos a los de la compilación local revisada. La comparación con las PNG originales se conserva por separado; esa coincidencia local/remota no significa igualdad píxel a píxel con la maqueta. La aprobación estética del propietario, Menús/Ahorro/resto de vistas y pruebas físicas continúan pendientes. No se inicia otro bloque.

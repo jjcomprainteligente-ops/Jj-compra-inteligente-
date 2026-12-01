@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "status": "STAGING_VERIFIED_OWNER_VISUAL_REVIEW_PENDING",
+  "verifiedAt": "2026-12-01T22:25:30.780369+00:00",
+  "source": {
+    "commit": "67a816b013afaa148791fa7d6e646b3dc34bcbb2",
+    "tree": "b9817d9e10b15bc086712d9e222da9a15732a749",
+    "branch": "codex/visual-v2-inicio-compra-2026-12-01",
+    "repository": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-",
+    "recordedAt": "2026-12-01T22:09:12.390519+00:00"
+  },
+  "initialVisualCommit": "5704e0170dddce56dbfb26a0f867542a6bbb7ee2",
+  "pullRequest": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/pull/38",
+  "ci": [
+    {
+      "id": 143033840850,
+      "name": "app",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/actions/runs/46756628752/job/143033840850"
+    },
+    {
+      "id": 143033797895,
+      "name": "app",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/actions/runs/46756615702/job/143033797895"
+    }
+  ],
+  "deployment": {
+    "id": "dpl_H5fvbMnNoeBk1QFnfhpqhJJqwuit",
+    "url": "jj-compra-inteligente-blaxmt1wm-cmj2hwhc6b-1051.vercel.app",
+    "target": "staging",
+    "state": "READY",
+    "shareExpiryUTC": "2026-12-02T21:18:18Z"
+  },
+  "package": {
+    "publicFiles": 313,
+    "resourcesVerifiedHTTPS": 319,
+    "bundleDecodedSha256": "ae6833e2e25cc23b6c718c3dd9f9046ce010574c6631b356996acaec42a82264",
+    "allPublicBytesVerified": true
+  },
+  "localVisual": {
+    "startTime": "2026-12-01T22:00:29.748Z",
+    "duration": 95718.798,
+    "expected": 24,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "hostedVisual": {
+    "startTime": "2026-12-01T22:23:44.722Z",
+    "duration": 96011.84700000001,
+    "expected": 24,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "hostedScreenshots": 36,
+  "rootVisualInspection": {
+    "recordedAt": "2026-12-01T22:22:30.819752+00:00",
+    "sourceCommit": "67a816b013afaa148791fa7d6e646b3dc34bcbb2",
+    "comparisons": [
+      {
+        "screen": "Inicio",
+        "language": "es",
+        "viewport": "375x812",
+        "localSha256": "fc7a6035d9d208510e2e41a36b3bcd08db18684d304fdae1a20d5a4859d06f52",
+        "hostedSha256": "fc7a6035d9d208510e2e41a36b3bcd08db18684d304fdae1a20d5a4859d06f52",
+        "pixelFileIdentical": true,
+        "visuallyInspected": true
+      },
+      {
+        "screen": "Mi compra",
+        "language": "es",
+        "viewport": "375x812",
+        "localSha256": "2ca5a782f8be603526c14fcfde21d94d66620d3716961bba8cf43a5535337043",
+        "hostedSha256": "2ca5a782f8be603526c14fcfde21d94d66620d3716961bba8cf43a5535337043",
+        "pixelFileIdentical": true,
+        "visuallyInspected": true
+      }
+    ],
+    "canonicalViews": [
+      "02_inicio.png",
+      "03_mi_compra.png"
+    ],
+    "humanOwnerAcceptance": false,
+    "all16ViewsAccepted": false
+  },
+  "preservation": {
+    "inputsFromPublishedSourceUnchanged": 438,
+    "baselineB083Compared": 438,
+    "baselineB083Unchanged": 434,
+    "changedInputs": [
+      "package-lock.json",
+      "src/app/ShoppingApp.tsx",
+      "src/app/screens/HomeList.tsx",
+      "src/i18n/catalogs/visual.ts"
+    ],
+    "historicalSuffixesExact": 2,
+    "appendOnlyDocuments": 2,
+    "businessDocuments": 7,
+    "noNewBusinessStorageSchema": true
+  },
+  "security": {
+    "dependencyAudit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "gitleaksDeltaFindings": 0,
+    "auxiliaryPaths": [
+      {
+        "path": "/assemble-v2-preview.cjs",
+        "status": 404
+      },
+      {
+        "path": "/assembly-manifest.json",
+        "status": 404
+      },
+      {
+        "path": "/__jj_deployment_parts/part-0.brpart",
+        "status": 404
+      },
+      {
+        "path": "/__jj_deployment_parts/part-11.brpart",
+        "status": 404
+      },
+      {
+        "path": "/__jj_deployment_parts/original-vercel.json",
+        "status": 404
+      }
+    ]
+  },
+  "method": "Node HTTPS validates inherited proxy/CA and bundle SHA256; exact decoded hosted bodies are bridged into Chromium/WebKit. No TLS bypass or trust-store mutation.",
+  "priorAttempts": {
+    "directBrowserTLS": "Certificate authority unavailable in managed browser; interrupted, preserved privately",
+    "firstBridgeRun": "23/24; loader exceeded default5s; preserved, private HTTP expect timeout25s for final24",
+    "initialCI": "5704e01 failed new Terser/ws advisories; patched in67a816b; both source CI success"
+  },
+  "limits": [
+    "Browser native TLS and Brotli decoding are not exercised by the bridge",
+    "No physical iPhone or native app validation",
+    "No claim of fidelity across all sixteen canonical screens",
+    "Two screens corrected; owner visual approval and other canonical screens remain pending",
+    "Main and production preserved; PR38 is incremental over unmergedPR37"
+  ]
+}

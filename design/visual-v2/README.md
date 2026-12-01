@@ -20,3 +20,8 @@ La evidencia privada se conserva bajo `scratch/jj-visual-v2-2026-12-01/`: `befor
 5. Tras CI y publicación, comprobar los bytes del paquete, recursos, protección y pantallas por HTTPS. Entregar el enlace temporal solo por conversación, con su caducidad.
 
 Las capturas WebKit son pruebas web en un viewport móvil; no demuestran ejecución de un binario nativo ni aprobación física o estética. La fidelidad completa de las 16 vistas y los flujos con fuentes grandes continúan siendo criterios separados.
+
+
+## Publicación comprobada
+
+Fuente `67a816b`, PR #38. [Resultado final](reports/verification.json): 24 casos locales y 24 publicados, cuatro idiomas, 319 recursos HTTPS y cinco auxiliares 404; captura ES375 de ambas pantallas revisada. Evidencia completa y comparación autocontenida permanecen privadas; el método Node/TLS y los intentos previos tienen alcance explícito en el informe. No se certifican las 16 vistas ni un iPhone físico.

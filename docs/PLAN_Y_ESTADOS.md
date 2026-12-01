@@ -795,3 +795,8 @@ La observación del propietario sobre la distancia respecto a la maqueta detiene
 ### 01/12/2026 · Corrección visual · parche de herramientas
 
 CI inicial 5704e01 falló en auditoría npm por avisos de Terser y ws; tipos y unitarias pasaron. Lockfile actualizado con parches compatibles, sin cambiar package.json ni app. Instalación sin scripts y npm sin avisos conocidos; export fresco con los 311 archivos idénticos a la versión que pasó los 24 casos finales. No se publica hasta comprobar CI del parche y HTTPS. [Detalle y límites](MAESTRO/CORRECCION_VISUAL_INICIO_COMPRA_2026-12-01.md).
+
+
+### 01/12/2026 · Corrección visual · publicación comprobada
+
+Fuente `67a816b` y ambas CI correctas; PR #38 sobre #37, sin fusionar. Staging READY: 24 casos finales en cuatro idiomas, 319 recursos HTTPS y cinco auxiliares 404. Los 438 inputs de la fuente permanecen intactos; 434 de 438 respecto a B08.3. Siete documentos, marca y recetas conservados. Parche compatible de Terser/ws sin avisos npm conocidos. El puente privado Node/TLS/CA valida bytes remotos; no ensaya TLS/Brotli nativos del navegador. Se conservan el intento directo por CA y la pasada 23/24 por loader superior a cinco segundos; final 24/24 con timeout HTTP de 25 segundos. Acceso hasta 02/12/2026 21:18:18 UTC, sin token en Git. Main/producción conservados; aceptación estética de las restantes vistas y pruebas físicas pendientes. No se inicia B08.4. [Informe y evidencia](MAESTRO/CORRECCION_VISUAL_INICIO_COMPRA_2026-12-01.md).
