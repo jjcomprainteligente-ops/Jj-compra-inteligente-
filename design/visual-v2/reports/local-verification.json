@@ -225,5 +225,21 @@
       "flaky": 0
     },
     "cause": "temporary Directory listing during export rebuild; final immutable export suite passes24"
+  },
+  "toolchainPatch": {
+    "initialSourceCommit": "5704e0170dddce56dbfb26a0f867542a6bbb7ee2",
+    "initialCIFailedAt": "Audit dependencies",
+    "advisories": [
+      "GHSA-6jpm-p5cq-9q44",
+      "GHSA-37g9-w4hg-h9qr"
+    ],
+    "versions": {
+      "terser": "5.51.4",
+      "ws": "7.5.14",
+      "expo/ws": "8.23.1"
+    },
+    "patchedNpmVulnerabilities": 0,
+    "freshExportFilesByteIdentical": 311,
+    "runtimeTestsStillApplyByByteIdentity": true
   }
 }

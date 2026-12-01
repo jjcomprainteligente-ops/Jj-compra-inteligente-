@@ -796,3 +796,8 @@ GPT-6 V2 / Verde Mercado Premium continúa como referencia aprobada. El desvío 
 ### 01/12/2026 · Corrección visual · comprobación local cerrada
 
 24 casos finales correctos: orden canónico de Inicio y productos primero en Mi compra; cuatro idiomas, Chromium y WebKit 375/430. Descripciones accesibles, objetivos de 44 puntos y siete documentos comprobados. Tipos, export web y 2.711 unitarias correctos; dependencias sin avisos conocidos y delta sin secretos detectados. Los intentos anteriores que coincidieron con una reconstrucción conservan su fallo y evidencia; la pasada final usa exportación fija. CI y staging de esta fuente siguen pendientes; no equivale a aprobación estética ni prueba física. [Informe](MAESTRO/CORRECCION_VISUAL_INICIO_COMPRA_2026-12-01.md).
+
+
+### 01/12/2026 · Corrección visual · parche de herramientas
+
+CI inicial 5704e01 falló en auditoría npm por avisos de Terser y ws; tipos y unitarias pasaron. Lockfile actualizado con parches compatibles, sin cambiar package.json ni app. Instalación sin scripts y npm sin avisos conocidos; export fresco con los 311 archivos idénticos a la versión que pasó los 24 casos finales. No se publica hasta comprobar CI del parche y HTTPS. [Detalle y límites](MAESTRO/CORRECCION_VISUAL_INICIO_COMPRA_2026-12-01.md).

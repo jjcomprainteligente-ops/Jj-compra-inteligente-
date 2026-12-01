@@ -39,3 +39,8 @@ La maqueta utiliza ejemplos y un marco de iPhone; la app usa los datos propios, 
 Esta corrección acerca dos composiciones concretas. No acredita igualdad píxel a píxel ni cierra la revisión estética de las 16 vistas. Menús todavía requiere contrastar su jerarquía con la vista 05; Ahorro y las demás pantallas conservan sus propios pendientes. VoiceOver/TalkBack físicos, texto grande del sistema, teclado nativo y distribución firmada no quedan certificados por una vista WebKit.
 
 B08.4 permanece sin iniciar. La siguiente decisión de producto debe partir de la comparación visual de esta candidata, sin presentar pruebas técnicas como aprobación estética del propietario.
+
+
+## Parche de herramientas detectado por CI · 01/12 · 22 UTC
+
+La CI inicial de `5704e01` pasó tipos y unitarias pero se detuvo en dos avisos publicados para herramientas: Terser/sourcemaps (`GHSA-6jpm-p5cq-9q44`) y ws/pong (`GHSA-37g9-w4hg-h9qr`). Se aplican solo parches compatibles del lockfile: terser 5.51.2 → 5.51.4, ws 7.5.13 → 7.5.14 y ws de Expo 8.23.0 → 8.23.1. `package.json` se conserva. Instalación limpia sin scripts, consulta npm sin vulnerabilidades conocidas y exportación desde caché limpia: **311 archivos idénticos byte a byte** a la exportación que pasó los 24 casos finales, incluidas todas las fuentes/imágenes/JS. Esto conserva la aplicabilidad de sus capturas y pruebas ejecutables; no se atribuye éxito a la CI inicial fallida. La CI del parche y la staging se comprueban por separado antes de cerrar.
