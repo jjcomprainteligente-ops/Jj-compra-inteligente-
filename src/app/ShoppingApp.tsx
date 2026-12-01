@@ -371,7 +371,7 @@ function Workspace() {
         </>}
       </ScrollView>
       {screen === 'list' && active && !store.loading && !store.loadError && <View style={styles.addBar}>
-        <Button accent label={t('app.addItem')} testID="add-item" icon={Plus} disabled={store.busy} onPress={() => openItem()} />
+        <Button accent label={t('app.addItem')} testID="add-item" icon={null} disabled={store.busy} onPress={() => openItem()} />
       </View>}
       <SafeAreaView edges={['bottom']} style={styles.tabsSafe}><View accessibilityRole="tablist" style={styles.tabs}>{tabs.map(tab => {
         const selected = mainScreen === tab.key;

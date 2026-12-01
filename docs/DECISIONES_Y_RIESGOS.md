@@ -786,3 +786,23 @@ B08.3 compara solo dos revisiones manuales del mismo canal/día/necesidades. CP 
 ### 01/12/2026 · B08.3 · recuperación y publicación comprobada
 
 La fuente de aplicación d8c7b59 y sus 313 archivos públicos quedan vinculados por hashes a la publicación protegida. La fuente ff0b121 identifica la receta de ensamblado y el parche crítico cross-spawn 7.0.6 → 7.1.2; solo cambia el lockfile entre los 438 inputs originales (437 intactos). 2.711 unitarias completas/58 del ensamblador y tipos pasan el 01/12; ambas CI nuevas pasan con 178 Python. Los 72 casos locales siguen fechados el 27/11; ocho casos WebKit y 319 recursos HTTPS se comprueban de nuevo el 01/12. Doce partes y helper estándar resuelven el transporte sin cambiar JavaScript/activos ni añadir servicio, dependencias de build o instalación de sistema operativo. Los ajustes de build se limitan al vercel.json del despliegue; SSO, producción y configuración global se conservan. La diferencia sigue siendo aritmética entre dos revisiones manuales del mismo día/canal/necesidades; no acredita identidad comercial, PVP oficial, ahorro de mercado o compra repartida. Se conservan guardias de contexto/fecha y relectura sin escrituras, con snapshots no atómicos. Gitleaks mantiene 17 falsos positivos/0 secretos/0 sin clasificar y salida original1, con su alcance explícito; el delta documental se escanea por separado antes del commit. Aceptación estética, prueba física/nativa y auditoría de pareja tras B08.4 pendientes. No se inicia otro bloque. [Informe](MAESTRO/BLOQUE08_3_COMPARACION_MANUAL.md).
+
+
+### 01/12/2026 · Corrección visual de Inicio y Mi compra
+
+GPT-6 V2 / Verde Mercado Premium continúa como referencia aprobada. El desvío principal comprobado es de jerarquía y densidad; no justifica sustituir logo, paleta, tipografía, datos o arquitectura. Se conserva la lógica y se desplazan controles secundarios; su accesibilidad y sus flujos deben verificarse después del traslado. Los detalles agrupados en botones mantienen descripción web y pista nativa. Los cuatro productos sin precio y los 60 euros solo constituyen una semilla QA explícita, nunca contenido inicial del usuario. La eliminación separada, los formatos localizados y los accesos funcionales adicionales explican diferencias conservadas frente a las PNG. No se promete igualdad píxel a píxel, cierre de las 16 vistas o seguridad absoluta. Matriz final, publicación y aceptación humana siguen pendientes en este checkpoint. [Informe](MAESTRO/CORRECCION_VISUAL_INICIO_COMPRA_2026-12-01.md).
+
+
+### 01/12/2026 · Corrección visual · comprobación local cerrada
+
+24 casos finales correctos: orden canónico de Inicio y productos primero en Mi compra; cuatro idiomas, Chromium y WebKit 375/430. Descripciones accesibles, objetivos de 44 puntos y siete documentos comprobados. Tipos, export web y 2.711 unitarias correctos; dependencias sin avisos conocidos y delta sin secretos detectados. Los intentos anteriores que coincidieron con una reconstrucción conservan su fallo y evidencia; la pasada final usa exportación fija. CI y staging de esta fuente siguen pendientes; no equivale a aprobación estética ni prueba física. [Informe](MAESTRO/CORRECCION_VISUAL_INICIO_COMPRA_2026-12-01.md).
+
+
+### 01/12/2026 · Corrección visual · parche de herramientas
+
+CI inicial 5704e01 falló en auditoría npm por avisos de Terser y ws; tipos y unitarias pasaron. Lockfile actualizado con parches compatibles, sin cambiar package.json ni app. Instalación sin scripts y npm sin avisos conocidos; export fresco con los 311 archivos idénticos a la versión que pasó los 24 casos finales. No se publica hasta comprobar CI del parche y HTTPS. [Detalle y límites](MAESTRO/CORRECCION_VISUAL_INICIO_COMPRA_2026-12-01.md).
+
+
+### 01/12/2026 · Corrección visual · publicación comprobada
+
+Fuente `67a816b` y ambas CI correctas; PR #38 sobre #37, sin fusionar. Staging READY: 24 casos finales en cuatro idiomas, 319 recursos HTTPS y cinco auxiliares 404. Los 438 inputs de la fuente permanecen intactos; 434 de 438 respecto a B08.3. Siete documentos, marca y recetas conservados. Parche compatible de Terser/ws sin avisos npm conocidos. El puente privado Node/TLS/CA valida bytes remotos; no ensaya TLS/Brotli nativos del navegador. Se conservan el intento directo por CA y la pasada 23/24 por loader superior a cinco segundos; final 24/24 con timeout HTTP de 25 segundos. Acceso hasta 02/12/2026 21:18:18 UTC, sin token en Git. Main/producción conservados; aceptación estética de las restantes vistas y pruebas físicas pendientes. No se inicia B08.4. [Informe y evidencia](MAESTRO/CORRECCION_VISUAL_INICIO_COMPRA_2026-12-01.md).

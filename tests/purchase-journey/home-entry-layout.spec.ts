@@ -41,7 +41,7 @@ async function entryMetrics(entry: Locator) {
 for (const language of ['es', 'en', 'de', 'fr'] as const) test.describe(language, () => {
   test.use({ locale: LANGUAGES[language].locale });
 
-  test('home purchase entries share height and keep readable labels and the small-screen list action visible', async ({ page }, info) => {
+  test('secondary home planning entries remain reachable and readable without changing local documents', async ({ page }, info) => {
     const errors: string[] = [];
     page.on('pageerror', error => errors.push(error.message));
     // This URL can contain a private temporary credential. Never include it in
@@ -69,6 +69,7 @@ for (const language of ['es', 'en', 'de', 'fr'] as const) test.describe(language
       await page.setViewportSize(viewport);
       await page.evaluate(() => document.fonts.ready);
       const recipes = page.getByTestId('start-with-recipes'), budget = page.getByTestId('start-with-budget');
+      await recipes.scrollIntoViewIfNeeded();
       await expect(recipes).toBeVisible(); await expect(budget).toBeVisible();
       // Two animation frames let useWindowDimensions apply a genuine resize.
       await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
@@ -84,7 +85,7 @@ for (const language of ['es', 'en', 'de', 'fr'] as const) test.describe(language
         expect(normalized(entry.accessibleLabel)).toContain(normalized(entry.visibleLabel));
       }
       const tabs = await page.getByRole('tablist').boundingBox(); expect(tabs).not.toBeNull();
-      const create = page.getByTestId('create-list'); await expect(create).toBeVisible();
+      const create = page.getByTestId('create-list'); await create.scrollIntoViewIfNeeded(); await expect(create).toBeVisible();
       const listAction = await create.boundingBox(); expect(listAction).not.toBeNull();
       if (viewport.width === 375 || viewport.width >= 1000) {
         expect(listAction!.y).toBeGreaterThanOrEqual(-1);

@@ -780,3 +780,23 @@ Cierre de pareja B08.1/B08.2: **B08.2 publicado y auditado · 27/11/2026:** cest
 ### 01/12/2026 · B08.3 · recuperación y publicación comprobada
 
 **B08.3 publicado y comprobado · 01/12/2026:** permite comparar dos cestas manuales de establecimientos declarados distintos, con nueva revisión de equivalencia y gastos/mínimos visibles. La diferencia solo aparece si ambas están completas y calificadas. [PR #37](https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/pull/37), borrador sobre #36: aplicación `d8c7b59`, receta de publicación y seguridad `ff0b121`, ambas CI correctas. El 27/11 pasaron 2.653 unitarias y 72 casos locales; el 01/12, 2.711 unitarias (58 nuevas del ensamblador), tipos y CI con 178 Python. Staging protegida comprobada el 01/12 en cuatro idiomas, 319 recursos HTTPS y ocho casos WebKit. Se corrige cross-spawn 7.0.6 → 7.1.2 solo en el lockfile; 437 de 438 inputs originales y los 313 archivos públicos conservan sus bytes. Siete documentos, 157 recetas y fotos V3 preservados. Acceso temporal por conversación hasta **2026-12-02 14:35:42 UTC**. Main y producción conservados; precios oficiales, compra repartida y aceptación estética/física siguen pendientes. B08.4 no iniciado; auditoría de pareja después de B08.4. [Informe](MAESTRO/BLOQUE08_3_COMPARACION_MANUAL.md).
+
+
+### 01/12/2026 · Prioridad de fidelidad visual · comprobación en curso
+
+La observación del propietario sobre la distancia respecto a la maqueta detiene el avance funcional automático. Se corrigen Inicio y Mi compra sobre `4995d07`: orden canónico, controles secundarios después del contenido principal, lista visible antes de gestión y presupuesto detallado. Sin nueva arquitectura, servicios o datos iniciales. Tipos, export web y 2.711 unitarias/50 archivos correctos; matriz final de cuatro idiomas, CI y staging pendientes en este checkpoint. Se conserva el resto del trabajo y B08.4 no se inicia. [Informe](MAESTRO/CORRECCION_VISUAL_INICIO_COMPRA_2026-12-01.md).
+
+
+### 01/12/2026 · Corrección visual · comprobación local cerrada
+
+24 casos finales correctos: orden canónico de Inicio y productos primero en Mi compra; cuatro idiomas, Chromium y WebKit 375/430. Descripciones accesibles, objetivos de 44 puntos y siete documentos comprobados. Tipos, export web y 2.711 unitarias correctos; dependencias sin avisos conocidos y delta sin secretos detectados. Los intentos anteriores que coincidieron con una reconstrucción conservan su fallo y evidencia; la pasada final usa exportación fija. CI y staging de esta fuente siguen pendientes; no equivale a aprobación estética ni prueba física. [Informe](MAESTRO/CORRECCION_VISUAL_INICIO_COMPRA_2026-12-01.md).
+
+
+### 01/12/2026 · Corrección visual · parche de herramientas
+
+CI inicial 5704e01 falló en auditoría npm por avisos de Terser y ws; tipos y unitarias pasaron. Lockfile actualizado con parches compatibles, sin cambiar package.json ni app. Instalación sin scripts y npm sin avisos conocidos; export fresco con los 311 archivos idénticos a la versión que pasó los 24 casos finales. No se publica hasta comprobar CI del parche y HTTPS. [Detalle y límites](MAESTRO/CORRECCION_VISUAL_INICIO_COMPRA_2026-12-01.md).
+
+
+### 01/12/2026 · Corrección visual · publicación comprobada
+
+Fuente `67a816b` y ambas CI correctas; PR #38 sobre #37, sin fusionar. Staging READY: 24 casos finales en cuatro idiomas, 319 recursos HTTPS y cinco auxiliares 404. Los 438 inputs de la fuente permanecen intactos; 434 de 438 respecto a B08.3. Siete documentos, marca y recetas conservados. Parche compatible de Terser/ws sin avisos npm conocidos. El puente privado Node/TLS/CA valida bytes remotos; no ensaya TLS/Brotli nativos del navegador. Se conservan el intento directo por CA y la pasada 23/24 por loader superior a cinco segundos; final 24/24 con timeout HTTP de 25 segundos. Acceso hasta 02/12/2026 21:18:18 UTC, sin token en Git. Main/producción conservados; aceptación estética de las restantes vistas y pruebas físicas pendientes. No se inicia B08.4. [Informe y evidencia](MAESTRO/CORRECCION_VISUAL_INICIO_COMPRA_2026-12-01.md).
