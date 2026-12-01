@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-01T15:40:53.833953+00:00",
+  "phase": "B083_TWO_MANUAL_BASKETS_PUBLISHED_VERIFIED",
+  "applicationSource": {
+    "commit": "d8c7b59a8ccc48875ddf2873710842a1c22c3ede",
+    "tree": "e602005ff52ae5ce5619a40dd73565718a1fa4c8",
+    "branch": "codex/b08-3-comparar-cestas-2026-11-27",
+    "repository": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-",
+    "recordedAt": "2026-11-27T23:33:12.168224+00:00"
+  },
+  "assemblyAndSecuritySource": {
+    "commit": "ff0b121e17fc1322b8ad0a7eb2fc271e5beb6359",
+    "tree": "6c9223ef0774383f35a4d1666e10ef64db17bfcb",
+    "branch": "codex/b08-3-comparar-cestas-2026-11-27",
+    "recordedAt": "2026-12-01T15:25:43.883895+00:00"
+  },
+  "provenance": {
+    "providerGitCommit": "ff0b121e17fc1322b8ad0a7eb2fc271e5beb6359",
+    "applicationCommitFromProviderMetadata": false,
+    "applicationAttribution": "Original package manifest and exact hashes of all 313 public files; decoded JavaScript unchanged",
+    "current438Inputs": "437 unchanged from Nov27; only package-lock.json changes cross-spawn 7.0.6 to 7.1.2"
+  },
+  "pullRequest": {
+    "url": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/pull/37",
+    "headBeforeDocumentationClosure": "ff0b121e17fc1322b8ad0a7eb2fc271e5beb6359",
+    "basePR": 36,
+    "baseMerged": false,
+    "mainMerged": false,
+    "mainPreservedAt": "daa3f09a02f16c72a700b1a3d3d54888a67e2179",
+    "draftAtVerification": true
+  },
+  "sourceCI": [
+    {
+      "id": 46083192514,
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "d8c7b59a8ccc48875ddf2873710842a1c22c3ede"
+    },
+    {
+      "id": 46083155126,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "d8c7b59a8ccc48875ddf2873710842a1c22c3ede"
+    }
+  ],
+  "sourceCICounters": {
+    "job": 140786685350,
+    "head": "d8c7b59a8ccc48875ddf2873710842a1c22c3ede",
+    "python178": true,
+    "unit2653": true,
+    "sourceReproductionsPassed": true,
+    "jobConclusion": "success"
+  },
+  "recoveryCI": [
+    {
+      "id": 46678994187,
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "ff0b121e17fc1322b8ad0a7eb2fc271e5beb6359"
+    },
+    {
+      "id": 46678976790,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "ff0b121e17fc1322b8ad0a7eb2fc271e5beb6359"
+    }
+  ],
+  "recoveryCICounters": {
+    "recordedAt": "2026-12-01T15:40:19.127Z",
+    "head": "ff0b121e17fc1322b8ad0a7eb2fc271e5beb6359",
+    "run": 46678976790,
+    "job": 142754695028,
+    "event": "push",
+    "jobConclusion": "success",
+    "python178": true,
+    "unit2711": true,
+    "unitFiles50": true,
+    "npmZeroVulnerabilities": true,
+    "expoCompatibility": true,
+    "sourceReproductionsPassed": true,
+    "checkoutExpectedHead": true,
+    "pullRequestRun": 46678994187,
+    "pullRequestJob": 142754762152,
+    "pullRequestCheckout": "GitHub synthetic merge of ff0b121 into base 25dea91; run head SHA ff0b121 verified separately",
+    "pushJobURL": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/actions/runs/46678976790/job/142754695028"
+  },
+  "localEvidence": {
+    "checkpoint": "local-preparation.json",
+    "checkpointSHA256": "026325243d1d9d2ff3cd62ce619568af7e9403d8c7387c7504def852bd5c395c",
+    "checkpointPreservedUnchanged": true,
+    "originalDate": "2026-11-27",
+    "originalUnitTests": 2653,
+    "originalUnitFiles": 49,
+    "originalNewUnitTests": 79,
+    "originalBrowserCases": 72,
+    "originalBrowserBreakdown": {
+      "newComparison": 36,
+      "basketRegression": 36
+    },
+    "browserMatrixRerunOnDecember1": false,
+    "recoveryDate": "2026-12-01",
+    "freshUnitTests": 2711,
+    "freshUnitFiles": 50,
+    "newAssemblerTests": 58,
+    "freshTypeScript": "passed",
+    "freshLocalPythonSuiteRun": false,
+    "nativeExportsDate": "2026-11-27",
+    "nativeExports": [
+      "ios",
+      "android"
+    ],
+    "freshNativeExport": false
+  },
+  "securityRecovery": {
+    "updatedDependency": "cross-spawn",
+    "previousVersion": "7.0.6",
+    "currentVersion": "7.1.2",
+    "advisory": "GHSA-ghv9-86vm-4v8m",
+    "changedOriginalInputs": [
+      "package-lock.json"
+    ],
+    "unchangedOriginalInputs": 437,
+    "runtimeFilesByteIdentical": 311,
+    "decodedBundleSha256": "c0d12797551b92bd425c1f179b90a810c0e8b3ed0a36faa8b75e518dfa449e2a",
+    "freshNpmVulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "expoCompatibility": "passed"
+  },
+  "package": {
+    "publicFiles": 313,
+    "publicBytes": 22890765,
+    "publicFilesByteIdenticalToOriginal": true,
+    "freshWebExportFilesByteIdentical": 311,
+    "bundleEncodedSHA256": "44da397d8c9640c4fadc25031bc8c85a7bd27efd6da0be135601f3420d28caeb",
+    "bundleDecodedSHA256": "c0d12797551b92bd425c1f179b90a810c0e8b3ed0a36faa8b75e518dfa449e2a",
+    "assemblyParts": 12,
+    "maxPartBytes": 65536,
+    "uploadInputs": 327,
+    "cachedInputs": 312,
+    "newAcknowledgedInputs": 15,
+    "applicationRebuiltByAssembler": false,
+    "minificationChanged": false,
+    "buildHelper": "Node standard library only; concatenates original transport bytes and checks every output hash",
+    "buildSettingsScope": "Deployment-only vercel.json; global project settings unchanged",
+    "securityHeadersAndFontRewritesPreserved": true,
+    "helperAndPartsHTTPBoundary": "passed; checked paths return 404"
+  },
+  "hosted": {
+    "deployment": "dpl_EVBHkr3ggpd9qhnM4Jf899yCvs9a",
+    "origin": "https://jj-compra-inteligente-mk77jcon6-cmj2hwhc6b-1051.vercel.app",
+    "state": "READY",
+    "target": "staging",
+    "protected": true,
+    "checkedAt": {
+      "assets": "2026-12-01T15:37:44.995218+00:00",
+      "comparison": "2026-12-01T15:39:49.160977+00:00"
+    },
+    "resourceLanguages": [
+      "es",
+      "en",
+      "de",
+      "fr"
+    ],
+    "resourceChecks": 319,
+    "newComparisonWebKitCases": 8,
+    "webKitWidthsCSS": [
+      375,
+      430
+    ],
+    "shareExpiryUTC": "2026-12-02 14:35:42 UTC",
+    "protectedAccessValuesPublishedInGit": false
+  },
+  "secretScan": {
+    "snapshotFiles": 2128,
+    "snapshotBytes": 265717925,
+    "toolVersion": "8.30.1",
+    "originalExitCode": 1,
+    "rawFindings": 17,
+    "falsePositives": 17,
+    "unresolvedFindings": 0,
+    "confirmedSecrets": 0,
+    "historyScanned": false,
+    "archivesTraversed": false,
+    "ignoredFilesOrRuntimeCredentialsInspected": false,
+    "allowlistChanged": false,
+    "redactionPercent": 100,
+    "recordedAt": "2026-12-01T15:26:39.574029+00:00"
+  },
+  "closingDocumentationDeltaScan": {
+    "files": 9,
+    "originalExitCode": 0,
+    "alerts": 0,
+    "scope": "Separate scan of nine closing documents, outside the application source snapshot",
+    "recordedAt": "2026-12-01T15:42:18.429746+00:00"
+  },
+  "preservation": {
+    "originalInputs": 438,
+    "originalInputsUnchangedDuringRecovery": 437,
+    "changedOriginalInputs": [
+      "package-lock.json"
+    ],
+    "currentInputHashesVerified": 438,
+    "assetsByteIdentical": 308,
+    "officialLogoSHA256": "ab7813942787048ff9a37ef86bce0b45bcf6e4a739e7427e679028e008c57596",
+    "recipes": 157,
+    "v3RecipesWithPhotos": 150,
+    "sevenDurableDocumentsPreserved": true,
+    "newStorageDocuments": 0,
+    "productionAliasPreserved": true,
+    "ssoProtectionPreserved": true
+  },
+  "independentStaticReview": "Original manual scope reviewed; no concrete unresolved issue recorded; assembly helper has 58 new tests",
+  "humanDesignApproval": false,
+  "physicalDeviceValidated": false,
+  "signedNativeDistribution": false,
+  "limits": [
+    "Manual NOT_VERIFIED observations only; no verified SKU/GTIN/store identity",
+    "Both complete payable baskets and all new confirmations required for a total difference",
+    "Same day/channel and exact needs; CP may differ but no geography/service proof",
+    "Only these two reviews; no market savings claim, split basket or checkout",
+    "B07 commercial data, stock/tax/rights and human visual/device acceptance pending"
+  ],
+  "pairAudit": "B08.3 is first block of next pair; joint audit after B08.4 remains future",
+  "nextBlockStarted": false,
+  "evidenceHashes": {
+    "source-ci.json": "72c1c454e454fba07db2efd8ad600baa69cfd751dae98e4a530b7509fbcb4d4e",
+    "source-ci-counters.json": "7a0d74422c2f93a5d32ec394a298ed9be2d56260c28feb2f4a8f5ab4296914b9",
+    "assembly-ci.json": "17266aeb5d26526f25a600c510cbebd35662e7d89dc42c6d866b82ad4f3ed404",
+    "assembly-ci-counters.json": "48f5234dec4e8b8b2203d44e6731f3cc79f273cc01d05bc9c26305cb7d910cd0",
+    "app-inputs.json": "2fbb1f87e8027f05ff6513dd41de8d7cc84bea51239e933fa307649e62465fb3",
+    "app-inputs-final.json": "ce8f39b28664fb1f4e0732857bb1e55d32ef02bb05854363d3f617c1f84237e5",
+    "security-recovery.json": "76b4b2a0fd71d0bb0c745ec15e7bd4771ec27ef47582487d2b6ae77c17e1c1a3",
+    "npm-audit-recovery-fixed.json": "4f1212f836613f5706d709567deb3e4127d8f2ef558ee05495f0df5afd2b68b5",
+    "unit-recovery-final.log": "6938cc1a287c0a20290d775c729997fa176b6604928ae7cd50e23dbe601fdadc",
+    "types-recovery-final.log": "d6a82592403a49db17cd11d76d24a4cba27ed0ce9074afbc93eff199eaa533cd",
+    "expo-recovery-check.log": "8152e1dfe2839254529bd71a5c9d6f299c93bc1132025c5930dcc5dc042489db",
+    "assembly-local-small.json": "e44286bb4cb34de54729995c2f76893a865b720847ab1f28024eea2009adb2b5",
+    "assembly-preservation.json": "16092c82ac037e0311527405e42c07fa0d44ba905604b5178951e50139117739",
+    "assembly-private-boundary.json": "982617e451484edbb2e5b2d5abee412d6d5d343cd6b5e49d77a520fb658d7340",
+    "hosted-assets/command-receipt.json": "8eec760aec8b3870ceb95b384ffa688f5461e8756f9026034ef632beb02b3bb3",
+    "hosted-assets/run.log": "db54e9d14d08dcbe853fa601d67de365ad3eab077446afe06f0a4791af7cb214",
+    "hosted-comparison/command-receipt.json": "6eae437195182a316c36dc9517f655da39d4abc6fd9f8a92aeb5d498dd5badbe",
+    "hosted-comparison/results.json": "ed06851c6a96b6eec66bf767dc2bfde12dc5116611cead052190efb76b68a6f8",
+    "secret-scan/summary-safe.json": "121e390f071291979b533da60155be857004498c5384d99d6e4a21bf4190952d"
+  }
+}

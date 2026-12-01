@@ -776,3 +776,13 @@ La tienda textual de una observación no acredita sucursal/CP/canal/promoción. 
 ### 27/11/2026 · B08.2 · publicación comprobada y auditoría conjunta
 
 Staging y fuente verificadas conservan los siete documentos y los 435 inputs congelados. No se confunde prueba WebKit con iPhone físico ni precio manual con PVP verificado. La frescura compara snapshots locales y no promete atomicidad distribuida. Se mantiene main y producción; B07 y el resto de gates siguen pendientes.
+
+
+### 27/11/2026 · B08.3 · comprobación local
+
+B08.3 compara solo dos revisiones manuales del mismo canal/día/necesidades. CP distintos permanecen visibles; no acreditan ámbito comercial o cercanía. Identidad ordinal no demuestra equivalencia: nuevas confirmaciones por línea y establecimientos distintos, rechazo de observación reutilizada/destino idéntico. Parcialidad o costes desconocidos bloquean diferencias/menor importe. Retención efímera y firma canónica de ambos documentos, sin octavo documento o escritura; no promete atomicidad distribuida.
+
+
+### 01/12/2026 · B08.3 · recuperación y publicación comprobada
+
+La fuente de aplicación d8c7b59 y sus 313 archivos públicos quedan vinculados por hashes a la publicación protegida. La fuente ff0b121 identifica la receta de ensamblado y el parche crítico cross-spawn 7.0.6 → 7.1.2; solo cambia el lockfile entre los 438 inputs originales (437 intactos). 2.711 unitarias completas/58 del ensamblador y tipos pasan el 01/12; ambas CI nuevas pasan con 178 Python. Los 72 casos locales siguen fechados el 27/11; ocho casos WebKit y 319 recursos HTTPS se comprueban de nuevo el 01/12. Doce partes y helper estándar resuelven el transporte sin cambiar JavaScript/activos ni añadir servicio, dependencias de build o instalación de sistema operativo. Los ajustes de build se limitan al vercel.json del despliegue; SSO, producción y configuración global se conservan. La diferencia sigue siendo aritmética entre dos revisiones manuales del mismo día/canal/necesidades; no acredita identidad comercial, PVP oficial, ahorro de mercado o compra repartida. Se conservan guardias de contexto/fecha y relectura sin escrituras, con snapshots no atómicos. Gitleaks mantiene 17 falsos positivos/0 secretos/0 sin clasificar y salida original1, con su alcance explícito; el delta documental se escanea por separado antes del commit. Aceptación estética, prueba física/nativa y auditoría de pareja tras B08.4 pendientes. No se inicia otro bloque. [Informe](MAESTRO/BLOQUE08_3_COMPARACION_MANUAL.md).
