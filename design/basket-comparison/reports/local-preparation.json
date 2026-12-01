@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-27T23:51:53.362230+00:00",
+  "phase": "B083_LOCAL_VERIFIED_SOURCE_CI_PASSED_STAGING_PENDING",
+  "source": {
+    "commit": "d8c7b59a8ccc48875ddf2873710842a1c22c3ede",
+    "tree": "e602005ff52ae5ce5619a40dd73565718a1fa4c8",
+    "branch": "codex/b08-3-comparar-cestas-2026-11-27",
+    "repository": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-",
+    "recordedAt": "2026-11-27T23:33:12.168224+00:00"
+  },
+  "sourceCI": [
+    {
+      "id": 46083192514,
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "d8c7b59a8ccc48875ddf2873710842a1c22c3ede"
+    },
+    {
+      "id": 46083155126,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "head": "d8c7b59a8ccc48875ddf2873710842a1c22c3ede"
+    }
+  ],
+  "sourceCICounters": {
+    "job": 140786685350,
+    "head": "d8c7b59a8ccc48875ddf2873710842a1c22c3ede",
+    "python178": true,
+    "unit2653": true,
+    "sourceReproductionsPassed": true,
+    "jobConclusion": "success"
+  },
+  "pullRequest": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/pull/37",
+  "base": "25dea91ca5aa68d09518813fe779a92e9ac986f4",
+  "scope": "Two ephemeral manual basket reviews; exact same needs/day/channel; declared postcodes may differ; explicit independent-store and cross-product attestations",
+  "unitTests": 2653,
+  "unitFiles": 49,
+  "newArithmeticOracles": 46,
+  "newBoundaryTests": 33,
+  "typescript": "passed",
+  "localBrowserCases": {
+    "newComparison": 36,
+    "basketRegression": 36,
+    "total": 72,
+    "languages": [
+      "es",
+      "en",
+      "de",
+      "fr"
+    ],
+    "projects": [
+      "Chromium desktop",
+      "WebKit 375",
+      "WebKit 430"
+    ]
+  },
+  "exports": [
+    "web",
+    "ios",
+    "android"
+  ],
+  "frozenInputsBeforeAndAfterExport": 438,
+  "npmAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "expoCompatibility": "passed online",
+  "preservation": {
+    "baselineInputs": 435,
+    "unchanged": 431,
+    "changed": [
+      "src/app/ShoppingApp.tsx",
+      "src/app/screens/PriceWorkspace.tsx",
+      "src/i18n/resources.ts",
+      "src/app/screens/ManualBasketReview.tsx"
+    ],
+    "new": [
+      "src/domain/manualBasketComparison.ts",
+      "src/app/screens/ManualBasketComparison.tsx",
+      "src/i18n/catalogs/manualBasketComparison.ts"
+    ],
+    "totalInputs": 438
+  },
+  "assets": {
+    "assetFiles": 308,
+    "allAssetBytesPreserved": true,
+    "officialLogoSHA256": "ab7813942787048ff9a37ef86bce0b45bcf6e4a739e7427e679028e008c57596",
+    "webBundleChanged": true,
+    "dependenciesOrPermissionsChanged": false
+  },
+  "sevenDocumentsUnchangedInBrowser": true,
+  "newStorageDocuments": 0,
+  "newFlowStorageWrites": 0,
+  "newFlowExternalRequests": 0,
+  "freshLocalPythonSuiteRun": false,
+  "pythonLocalEvidenceKeptFrom": "B08.2 2026-11-27; no catalogue/postal/photo source changed",
+  "pythonTestsInSourceCI": 178,
+  "publication": "pending",
+  "physicalDeviceValidated": false,
+  "nativeSignedDistribution": false,
+  "pairAudit": "Prior B08.1/B08.2 closed; next pair audit after B08.4, not started",
+  "limits": [
+    "Manual NOT_VERIFIED observations only; no verified SKU/GTIN/store identity",
+    "Both complete payable baskets and all new confirmations required for a total difference",
+    "Same day/channel and exact needs; CP may differ but no geography/service proof",
+    "Only these two reviews; no market savings claim, split basket or checkout",
+    "B07 commercial data, stock/tax/rights and human visual/device acceptance pending"
+  ],
+  "evidenceHashes": {
+    "unit-first.log": "1347c282e1f417ff87f8f501f4d7eebbdb0b684fe4a4962144d1d2afe475a4c8",
+    "types-first.log": "d6a82592403a49db17cd11d76d24a4cba27ed0ce9074afbc93eff199eaa533cd",
+    "exports.json": "8c2b3ef92159b89d34cbef330881a064244286328ea56c256bfe2908195266d1",
+    "browser-local/results.json": "b2f2c660653d9f47e7b99cb7f8d90c70665223bf55b88b44054e2e53d4723ba9",
+    "basket-regression/results.json": "e35b43842eabb8d2e016999281e75ca111c2f2b9a741f6b0da00d2f1c29fda47",
+    "app-inputs.json": "2fbb1f87e8027f05ff6513dd41de8d7cc84bea51239e933fa307649e62465fb3"
+  }
+}
