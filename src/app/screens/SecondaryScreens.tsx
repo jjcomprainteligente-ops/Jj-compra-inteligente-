@@ -162,7 +162,7 @@ export function ProfileScreen({
     <View style={styles.pageHeading}>
       <Text accessibilityRole="header" style={styles.pageTitle}>{t('visualSecondary.mySpace')}</Text>
     </View>
-    <View style={styles.profileRows}>
+    <View testID="profile-primary-actions" style={styles.profileRows}>
       <ProfileRow title={t('visualSecondary.localMode')} subtitle={t('visualSecondary.noAccountOrSync')} icon={ShieldCheck}
         right={<Check color={c.primary} size={20} />} disabled={busy}
         onPress={() => onInfo('secondary.localLists', 'secondary.localNotice')} />
@@ -171,32 +171,38 @@ export function ProfileScreen({
       <ProfileRow title={t('secondary.weeklyBudget')} icon={Wallet} disabled={busy}
         subtitle={!active ? t('secondary.createForBudget') : active.budgetCents === null ? t('secondary.noActiveBudget') : `${formatMoney(active.budgetCents)} · ${active.name}`}
         testID="profile-budget" onPress={() => onNavigate('budget')} />
-      <ProfileRow testID="language-settings" title={t('common.language')} subtitle={`${LANGUAGE_NAMES[language]} · ${t(source === 'manual' ? 'common.manualSource' : 'common.deviceSource')}`}
-        icon={Globe} disabled={busy} onPress={onLanguage} />
       <ProfileRow testID="profile-stores" title={t('shell.stores')} subtitle={t('shell.storesHelp')} icon={MapPin} disabled={busy} onPress={() => onNavigate('stores')} />
-      <ProfileRow testID="profile-notifications" title={t('shell.notifications')} subtitle={t('shell.notificationsHelp')} icon={Clock} disabled={busy} onPress={() => onNavigate('notifications')} />
       <ProfileRow testID="profile-privacy" title={t('secondary.privacy')} subtitle={t('privacy.profileSubtitle')} icon={ShieldCheck} disabled={busy}
         onPress={() => onNavigate('privacy')} />
     </View>
 
-    <Card style={styles.householdCard}>
-      <Text accessibilityRole="header" style={styles.cardTitle}>{t('visualSecondary.familyCollaboration')}</Text>
-      <Text style={[ui.note, { marginTop: 10 }]}>{t('visualSecondary.comingLater')}</Text>
-    </Card>
-
-    <Section title={t('secondary.yourWay')} />
-    <View style={styles.profileRows}>
-      <ProfileRow title={t('secondary.yourArea')} subtitle="Tenerife" icon={MapPin} disabled={busy}
-        onPress={() => onInfo('secondary.yourArea', 'secondary.areaInfo')} />
-      <ProfileRow title={t('secondary.accessibility')} subtitle={t('secondary.accessibilitySubtitle')} icon={Accessibility} disabled={busy}
-        onPress={() => onInfo('secondary.readingTitle', 'secondary.readingInfo')} />
-      <ProfileRow title={t('secondary.help')} subtitle={t('secondary.about')} icon={BookOpen} disabled={busy}
-        onPress={() => onInfo('secondary.helpTitle', 'secondary.helpInfo')} />
+    <View testID="profile-family">
+      <Card style={styles.householdCard}>
+        <Text accessibilityRole="header" style={styles.cardTitle}>{t('visualSecondary.familyCollaboration')}</Text>
+        <Text style={[ui.note, { marginTop: 10 }]}>{t('visualSecondary.comingLater')}</Text>
+      </Card>
     </View>
-    <Button secondary label={t('shell.states')} testID="open-state-review" disabled={busy} onPress={() => onNavigate('states')} />
-    <Text style={[ui.note, styles.localSummary]}>
-      {t(lists.length === 1 ? 'secondary.listCountOne' : 'secondary.listCountMany', { count: formatNumber(lists.length) })} · {t(itemCount === 1 ? 'secondary.productCountOne' : 'secondary.productCountMany', { count: formatNumber(itemCount) })}
-    </Text>
+
+    <View testID="profile-preferences">
+      <Section title={t('secondary.yourWay')} />
+      <View style={styles.profileRows}>
+        <ProfileRow testID="language-settings" title={t('common.language')} subtitle={`${LANGUAGE_NAMES[language]} · ${t(source === 'manual' ? 'common.manualSource' : 'common.deviceSource')}`}
+          icon={Globe} disabled={busy} onPress={onLanguage} />
+        <ProfileRow testID="profile-notifications" title={t('shell.notifications')} subtitle={t('shell.notificationsHelp')} icon={Clock} disabled={busy} onPress={() => onNavigate('notifications')} />
+        <ProfileRow title={t('secondary.yourArea')} subtitle="Tenerife" icon={MapPin} disabled={busy}
+          onPress={() => onInfo('secondary.yourArea', 'secondary.areaInfo')} />
+        <ProfileRow title={t('secondary.accessibility')} subtitle={t('secondary.accessibilitySubtitle')} icon={Accessibility} disabled={busy}
+          onPress={() => onInfo('secondary.readingTitle', 'secondary.readingInfo')} />
+        <ProfileRow title={t('secondary.help')} subtitle={t('secondary.about')} icon={BookOpen} disabled={busy}
+          onPress={() => onInfo('secondary.helpTitle', 'secondary.helpInfo')} />
+      </View>
+      <Button secondary label={t('shell.states')} testID="open-state-review" disabled={busy} onPress={() => onNavigate('states')} />
+    </View>
+    <View testID="profile-summary">
+      <Text style={[ui.note, styles.localSummary]}>
+        {t(lists.length === 1 ? 'secondary.listCountOne' : 'secondary.listCountMany', { count: formatNumber(lists.length) })} · {t(itemCount === 1 ? 'secondary.productCountOne' : 'secondary.productCountMany', { count: formatNumber(itemCount) })}
+      </Text>
+    </View>
   </View>;
 }
 
@@ -204,11 +210,12 @@ function ProfileRow({ title, subtitle, icon: Icon, onPress, disabled, right, tes
   title: string; subtitle: string; icon: typeof Wallet; onPress: () => void;
   disabled: boolean; right?: React.ReactNode; testID?: string;
 }) {
+  const subtitleId = useId();
   return <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={title} accessibilityHint={subtitle}
-    accessibilityState={{ disabled }} disabled={disabled} onPress={onPress}
+    aria-describedby={subtitleId} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress}
     style={({ pressed }) => [styles.profileRow, (pressed || disabled) && { opacity: 0.65 }]}>
     <View style={styles.profileRowIcon}><Icon size={21} color={c.primary} strokeWidth={1.7} /></View>
-    <View style={{ flex: 1, gap: 4 }}><Text style={ui.strong}>{title}</Text><Text style={ui.note}>{subtitle}</Text></View>
+    <View style={styles.profileRowText}><Text style={styles.profileRowTitle}>{title}</Text><Text nativeID={subtitleId} style={styles.profileRowSubtitle}>{subtitle}</Text></View>
     {right ?? <ChevronRight size={19} color={c.primary} />}
   </Pressable>;
 }
@@ -260,8 +267,11 @@ const styles = StyleSheet.create({
   savingsStatus: { alignSelf: 'flex-start', minWidth: 225, maxWidth: '100%', backgroundColor: c.neutral, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 6, marginTop: 20 },
   savingsStatusText: { fontFamily: f.regular, color: c.deep, fontSize: 13, lineHeight: 18 },
   profileRows: { gap: 10 },
-  profileRow: { minHeight: 64, borderWidth: 1, borderColor: c.line, borderRadius: 17, padding: 12, gap: 10, flexDirection: 'row', alignItems: 'center', backgroundColor: c.surface },
+  profileRow: { minHeight: 60, borderWidth: 1, borderColor: c.line, borderRadius: 17, padding: 8, gap: 10, flexDirection: 'row', alignItems: 'center', backgroundColor: c.surface },
   profileRowIcon: { width: 36, height: 36, borderRadius: 11, backgroundColor: c.soft, alignItems: 'center', justifyContent: 'center' },
+  profileRowText: { flex: 1, minWidth: 0, gap: 2 },
+  profileRowTitle: { fontFamily: f.bold, color: c.ink, fontSize: 15, lineHeight: 21 },
+  profileRowSubtitle: { fontFamily: f.regular, color: c.muted, fontSize: 13, lineHeight: 18 },
   localSummary: { marginTop: 16 },
   householdCard: { backgroundColor: c.soft, padding: 16, marginTop: 24 },
 });

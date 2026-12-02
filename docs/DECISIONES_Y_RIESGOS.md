@@ -821,3 +821,8 @@ Sobre 6a79b73 se corrigen las vistas 04/05 existentes: plan y todos sus platos a
 ### 02/12/2026 · Menús/Ahorro · publicación y auditoría de pareja cerradas
 
 Fuente `7024391`, PR #39 sobre #38 y ambas CI correctas. 160 casos locales y 60 publicados pasan en cuatro idiomas, Chromium y WebKit375/430; 319 recursos HTTPS y cinco auxiliares 404. 438 inputs de fuente intactos; 436/438 iguales a la entrega anterior y 432/438 en la pareja. Se preservan datos, fotos, originales, marca, siete documentos y fences históricos. Escaneo completo: 17 avisos conocidos por nombres locales, cero hallazgos sin resolver; delta sin avisos. Auditoría independiente sin bloqueantes de producto. Verificación Node/TLS explícita; nativo, resto de vistas y aceptación estética pendientes. Alias personal actualizado automáticamente por la plataforma; dominio principal continúa en producción histórica, sin promoción o asignación manual solicitada. Acceso hasta 03/12/2026 09:02:30 UTC solo en conversación. B08.4 no iniciado. [Informe final](MAESTRO/CORRECCION_VISUAL_MENUS_AHORRO_2026-12-02.md).
+
+
+### 02/12/2026 · Receta y Perfil · comprobación en curso
+
+Entrega acotada sobre 6eafc44: raciones e ingredientes antes de foto completa; cinco accesos principales de Perfil y preferencias conservadas. Sin cambios de datos, callbacks, servicios o dependencias. Se muestran notas legacy ya existentes/traducidas antes excluidas por ID. RecipePhoto y FlowPage intactos. Export/tipos pasan, 308 recursos preservados; matriz 96 y regresiones en ejecución. CI y staging pendientes; B08.4 no iniciado. [Informe](MAESTRO/CORRECCION_VISUAL_RECETA_PERFIL_2026-12-02.md).
