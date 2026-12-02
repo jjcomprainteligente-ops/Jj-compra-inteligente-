@@ -5,6 +5,7 @@ import { menusMessages } from './catalogs/menus';
 import { pricesMessages } from './catalogs/prices';
 import { manualBasketMessages } from './catalogs/manualBasket';
 import { manualBasketComparisonMessages } from './catalogs/manualBasketComparison';
+import { manualBasketSplitMessages } from './catalogs/manualBasketSplit';
 import { recipeMessages } from './catalogs/recipes';
 import { v3RecipeMessages } from './catalogs/recipesV3';
 import { catalogV83UiMessages } from './catalogs/catalogV83Ui';
@@ -39,5 +40,7 @@ export const resources = mergeMessageCatalogs(
   storePilotMessages, storeLocationsMessages, storeGeographyMessages, listSharingMessages,
   menuFiltersMessages, privacyMessages,
   moneyMessages, moneyViewsMessages, entryMessages, localSettingsMessages, flowPagesMessages, statesMessages, shellMessages,
-  commonMessages, appMessages, menusMessages, pricesMessages, manualBasketMessages, manualBasketComparisonMessages, recipeMessages, legacyMessages, errorMessages, secondaryMessages, languageMessages, visualMessages, visualSecondaryMessages, visualMenusMessages,
+  commonMessages, appMessages, menusMessages, pricesMessages, manualBasketMessages, manualBasketComparisonMessages,
+  manualBasketSplitMessages, recipeMessages, legacyMessages, errorMessages, secondaryMessages, languageMessages,
+  visualMessages, visualSecondaryMessages, visualMenusMessages,
 );

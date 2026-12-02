@@ -12,14 +12,15 @@ import { useSheetFocus } from '../../components/useSheetFocus';
 
 export { c, f };
 
-export function Button({ label, accessibilityLabel, onPress, secondary, accent, danger, disabled, busy, icon: Icon = ArrowRight, testID }: {
+export function Button({ label, accessibilityLabel, expanded, onPress, secondary, accent, danger, disabled, busy, icon: Icon = ArrowRight, testID }: {
   label: string; onPress: () => void; secondary?: boolean; danger?: boolean;
-  accent?: boolean; disabled?: boolean; busy?: boolean; icon?: LucideIcon | null; testID?: string; accessibilityLabel?: string;
+  accent?: boolean; disabled?: boolean; busy?: boolean; icon?: LucideIcon | null; testID?: string; accessibilityLabel?: string; expanded?: boolean;
 }) {
   const color = danger ? c.danger : secondary || accent ? c.deep : '#fff';
   const pressedBackground = danger ? c.neutral : accent ? c.paleYellow : secondary ? c.soft : c.deep;
   return <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={accessibilityLabel ?? label}
-    accessibilityState={{ disabled: !!disabled || !!busy }} disabled={disabled || busy} onPress={onPress}
+    aria-expanded={expanded}
+    accessibilityState={{ disabled: !!disabled || !!busy, expanded }} disabled={disabled || busy} onPress={onPress}
     style={({ pressed }) => [ui.button, Icon === null && { justifyContent: 'center', paddingHorizontal: 8, flexGrow: 1 },
       secondary && ui.secondary, accent && ui.accent, danger && ui.dangerButton,
       disabled || busy ? { opacity: 0.65 } : pressed && { backgroundColor: pressedBackground }]}>
