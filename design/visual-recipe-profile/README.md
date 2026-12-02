@@ -12,3 +12,6 @@ CI y publicación aún pendientes. No se certifican las 16 vistas ni un iPhone f
 ## Comprobación local
 
 [Resultado](reports/local-preparation.json): matriz lógica 96, no una corrida única; 60 regresiones conservadas y 36 casos nuevos repetidos tras el detector de glifos. Journey 60 y privacidad 40 separados. La interfaz/export no cambió para corregir el test; el informe 95/96 original permanece privado. CI y staging pendientes.
+
+
+Cierre REV3: fuente `c1a2a2dce827d326161794a144668a1f1008f498`, staging `dpl_AvfJMhkHPE2sJxZUBjiu4KSMPHRf`. [Recibo final](reports/verification.json). Tras el parche compatible y el nuevo bundle pasan 196 casos locales sobre el nuevo bundle (96/60/40),36 publicados y 319 recursos HTTPS; el checkpoint lógico anterior se conserva. Evidencia final privada: sdk-visual/, sdk-journey/, sdk-privacy/, hosted-visual/ y home-mobile-rev3/. Este último contiene exactamente 2 capturas Home en español, 375×812 CSS/escala 2, UA móvil iPhone-WebKit/Android-Chromium, misma fixture/SHA. Configuración, fechas y hashes en el recibo final. No hay certificación física/nativa ni aprobación estética.

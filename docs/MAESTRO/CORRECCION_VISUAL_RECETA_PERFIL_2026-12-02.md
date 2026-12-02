@@ -1,6 +1,6 @@
 # Corrección visual · Detalle de receta y Perfil · 02/12/2026
 
-**Comprobada localmente; CI y publicación pendientes.** Continúa la app existente sobre `6eafc44a372ea452e5df2fa1414e3f01ff21a862` / PR #39. La auditoría completa de la pareja visual anterior permanece cerrada con sus pruebas y alcance; esta entrega abre otro ajuste acotado y no inicia B08.4.
+**Entrega técnica publicada y comprobada; aceptación estética y física pendiente.** Continúa la app existente sobre `6eafc44a372ea452e5df2fa1414e3f01ff21a862` / PR #39. La auditoría completa de la pareja visual anterior permanece cerrada con sus pruebas y alcance; esta entrega abre otro ajuste acotado y no inicia B08.4.
 
 ## Referencias y cambios
 
@@ -46,3 +46,16 @@ La afirmación anterior de dependencias intactas corresponde al checkpoint previ
 
 
 La instalación limpia, compatibilidad, tipos, 2.711 unitarias en 50 archivos y export web pasan; npm informa cero avisos conocidos. Los 308 recursos y metadata conservan sus bytes; el bundle JavaScript y su referencia en index.html cambian por el nuevo toolchain. Por ello se ejecutará la matriz completa necesaria de 96 visuales, 60 recorridos y 40 casos de privacidad sobre este export. Las 196 pruebas anteriores conservan su propio artefacto y no se atribuyen al nuevo. [Recibo del parche](../../design/visual-recipe-profile/reports/sdk-patch.json).
+
+
+## Cierre técnico REV3 · fuente c1a2a2d
+
+[PR #40](https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/pull/40) termina esta entrega sin fusión. Fuente exacta `c1a2a2dce827d326161794a144668a1f1008f498`, árbol `33d165ab7c464703efce3835495cd25ad3b47abc`. Los checkpoints previos conservan su fecha y artefacto. [Verificación final](../../design/visual-recipe-profile/reports/verification.json).
+
+El parche compatible pasa instalación limpia, compatibilidad, tipos, 2.711 unitarias/50 archivos, consulta npm sin avisos conocidos y export web. Ambas CI de la fuente pasan, incluidos 178 casos Python y reproducción de catálogo/fotos. El cambio real de bundle motivó 96 visuales en una sola corrida nueva  + 60 recorridos  + 40 privacidad, todos correctos, cero fallos/omisiones/intermitencias. Los informes anteriores se conservan; esta repetición completa responde al cambio real de bundle y no se suma como cobertura nueva. Los 308 recursos, logo/Manrope, 157 recetas, siete documentos y dominios permanecen conservados; 434/438 inputs de PR #39 coinciden. El delta de fuente y cierre se comprueba sin reabrir el escaneo completo anterior.
+
+El primer proceso de comprobación remota se interrumpió antes de producir recibos; sus logs se conservan y se retoman solo los controles remotos incompletos sobre el mismo despliegue. Las pruebas locales no se repiten.
+
+Staging `dpl_AvfJMhkHPE2sJxZUBjiu4KSMPHRf`, READY: https://jj-compra-inteligente-83uzcbejy-cmj2hwhc6b-1051.vercel.app. Sus 313 archivos públicos coinciden con el paquete probado; se verifican cuatro idiomas/319 recursos HTTPS, 36 casos receta/Perfil publicados, 84 capturas y cinco auxiliares 404. El transporte existente verifica TLS mediante proxy/CA gestionados y comprueba el hash del bundle antes de servir los cuerpos remotos exactos al navegador; no se desactiva TLS ni la protección. Acceso temporal entregado solo por conversación hasta `2026-12-03T20:29:59Z`. Configuración/SSO/dominios y producción canónica conservados; el alias personal de staging avanza automáticamente por Vercel, sin asignación manual ni promoción.
+
+Las dos capturas reales de Inicio de REV3 usan español, misma fixture/estado/SHA, viewport 375×812 CSS y escala 2, mobile/touch y UA explícitos iPhone/WebKit y Android/Chromium. Resultado PASS sin errores de página ni desbordamiento horizontal; sus configuraciones, fechas y hashes están en la verificación final. Son perfiles emulados, no dispositivos físicos. Las capturas finales de receta/Perfil y foto/pasos/advertencias se conservan en la evidencia privada y se entregan por conversación. La aceptación estética del propietario, VoiceOver/TalkBack físicos, texto grande/safe areas y distribución firmada permanecen pendientes separados; no se convierten en un nuevo gate de desarrollo. No se inicia B08.4 ni se afirma el MVP completo.
