@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "status": "STAGING_VERIFIED_PAIR_AUDIT_CLOSED_OWNER_VISUAL_REVIEW_PENDING",
+  "verifiedAt": "2026-12-02T10:09:18.321384+00:00",
+  "source": {
+    "commit": "7024391ebe67732002c9c850a77605ddfaaa75ea",
+    "tree": "0f5e07d2bf1dbdbcd7707950ca4961237e8e2ec1",
+    "branch": "codex/visual-v2-menus-ahorro-2026-12-01",
+    "repository": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-",
+    "recordedAt": "2026-12-02T09:54:09.322667+00:00"
+  },
+  "pullRequest": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/pull/39",
+  "ci": [
+    {
+      "id": 143371958845,
+      "name": "app",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/actions/runs/46855816188/job/143371958845"
+    },
+    {
+      "id": 143371347095,
+      "name": "app",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/actions/runs/46855636129/job/143371347095"
+    }
+  ],
+  "deployment": {
+    "id": "dpl_72UaCtouGTzsptkazaWbqUT7t8Vr",
+    "url": "jj-compra-inteligente-cf1rujlk3-cmj2hwhc6b-1051.vercel.app",
+    "target": "staging",
+    "state": "READY",
+    "shareExpiryUTC": "2026-12-03T09:02:30Z"
+  },
+  "package": {
+    "publicFiles": 313,
+    "all313HashesAndBytesEqualToTestedPackage": true,
+    "bundleDecodedSha256": "aac585df4d0161751c2d81492f0cbcd54ffff58857ac7be6ef8d73fc0ba7efa4"
+  },
+  "hosted": {
+    "assets": {
+      "exitCode": 0,
+      "languages": 4,
+      "resourceChecks": 319,
+      "errors": 0
+    },
+    "visual": {
+      "exitCode": 0,
+      "passed": 60,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "languages": [
+        "de",
+        "en",
+        "es",
+        "fr"
+      ],
+      "projects": [
+        "chromium-desktop",
+        "webkit-375",
+        "webkit-430"
+      ],
+      "captures": 121,
+      "primaryCases": 24,
+      "secondaryCases": 36,
+      "originalCasesUnchanged": true,
+      "expectTimeoutSeconds": 25,
+      "transportAttachments": 60,
+      "verifiedContexts": 61
+    },
+    "privateBoundary": {
+      "exitCode": 0,
+      "auxiliaryPaths404": 5,
+      "authenticatedIndexBytesVerified": true
+    },
+    "applicationInputs": {
+      "count": 438,
+      "allHashesStillMatch": true
+    },
+    "deploymentScope": {
+      "target": "staging",
+      "projectConfigurationPreserved": true,
+      "productionAliasStillHistorical": true,
+      "productionDeployment": "dpl_8V7A8qAdyCukCV7ug5pYYUqo4mF3",
+      "explicitPromotionCalls": 0,
+      "manualAliasMutationCalls": 0,
+      "stagingAliasAssignedAutomatically": "jj-compra-inteligente-cmj2hwhc6b-1051.vercel.app",
+      "getProjectTargetsExposedByConnector": false
+    },
+    "temporaryAccessValuesInTextEvidence": false,
+    "browserTraces": "off"
+  },
+  "local": {
+    "visual": {
+      "startTime": "2026-12-02T09:46:25.353Z",
+      "duration": 329073.99700000003,
+      "expected": 60,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "journey": {
+      "startTime": "2026-12-02T09:43:39.976Z",
+      "duration": 469807.47300000006,
+      "expected": 60,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "privacy": {
+      "startTime": "2026-12-02T09:51:32.413Z",
+      "duration": 150408.72900000002,
+      "expected": 40,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "typecheckExitCode": 0,
+  "unitRegression": {
+    "passedOnSourceCI": 2711,
+    "files": 50,
+    "pythonOnSourceCI": 178
+  },
+  "pairAudit": {
+    "priorVisualPR": 38,
+    "baselineCommit": "6a79b73c948bac2acc5a846813e3622a738b9bdc",
+    "accumulatedBaseline": "4995d07319c4ff705a8640f0e0bc6d7b1a8f2cea",
+    "applicationInputs": 438,
+    "unchangedVersusPreviousPreview": 436,
+    "unchangedVersusAccumulatedBaseline": 432,
+    "changedCurrentAppFiles": [
+      "src/app/screens/MenuWorkspace.tsx",
+      "src/app/screens/SecondaryScreens.tsx"
+    ],
+    "canonicalOriginalsVerified": 75,
+    "canonicalScreensIncluded": 16,
+    "exportAssetsUnchanged": 308,
+    "historicalSuffixesExact": 2,
+    "appendOnlyDocuments": 2,
+    "businessDocuments": 7,
+    "independentReview": "No blocking product issues; all N dishes and callbacks preserved"
+  },
+  "security": {
+    "dependencyAudit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "fullCurrentSourceScan": {
+      "snapshotFiles": 2136,
+      "snapshotBytes": 265803428,
+      "toolVersion": "8.30.1",
+      "originalExitCode": 1,
+      "rawFindings": 17,
+      "falsePositives": 17,
+      "unresolvedFindings": 0,
+      "confirmedSecrets": 0,
+      "historyScanned": false,
+      "archivesTraversed": false,
+      "ignoredFilesOrRuntimeCredentialsInspected": false,
+      "allowlistChanged": false,
+      "recordedAt": "2026-12-02T09:44:10.593427+00:00"
+    },
+    "sourceDeltaScanFindings": 0
+  },
+  "rootComparison": [
+    {
+      "screen": "Menús",
+      "language": "es",
+      "viewport": "375x812",
+      "localSha256": "1344fac9b1a43287a3ae21f2956311d91582f934bceb7eee0ddfc0fe3598a940",
+      "hostedSha256": "1344fac9b1a43287a3ae21f2956311d91582f934bceb7eee0ddfc0fe3598a940",
+      "localAndHostedIdentical": true
+    },
+    {
+      "screen": "Ahorro",
+      "language": "es",
+      "viewport": "375x812",
+      "localSha256": "092f7826e0f04e6308bdc9559528ae111c8b18a18c926117c0540d4dc93be0af",
+      "hostedSha256": "092f7826e0f04e6308bdc9559528ae111c8b18a18c926117c0540d4dc93be0af",
+      "localAndHostedIdentical": true
+    },
+    {
+      "screen": "Foto V3",
+      "language": "es",
+      "viewport": "375x812",
+      "localSha256": "675f49103676a4abd5d36b42ec129decebd25b6a8b511599730a64f2bbd91b6e",
+      "hostedSha256": "675f49103676a4abd5d36b42ec129decebd25b6a8b511599730a64f2bbd91b6e",
+      "localAndHostedIdentical": true
+    }
+  ],
+  "webKitEmpty375": {
+    "noForcedScroll": true,
+    "scrollTop": 0,
+    "headerTop": 20,
+    "prepareTop": 421,
+    "prepareBottom": 475,
+    "tablistTop": 734,
+    "viewportFullPageAndOriginalSha256": "e34df30f52776e8870b09201931578d88aecf1cccedaab5d757ad0d63df49137",
+    "productIssueFound": false
+  },
+  "method": "Node HTTPS validates inherited proxy/CA and bundle SHA256; exact decoded hosted bodies are bridged into Chromium/WebKit. No TLS bypass or trust-store mutation.",
+  "limits": [
+    "Browser native TLS and Brotli decoding are not exercised by the bridge",
+    "No physical iPhone or native app validation",
+    "No claim of fidelity across all sixteen canonical screens",
+    "Owner aesthetic acceptance pending; four main screens audited, not all16 canonical views",
+    "GitHub main not merged; production alias remains on historical production deployment"
+  ],
+  "priorTestAttempt": {
+    "preservedPrivately": true,
+    "reason": "New test sampled shopping before durable write; isolated photo context needed explicit baseURL",
+    "sourceProductModified": false
+  }
+}
