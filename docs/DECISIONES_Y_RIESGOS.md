@@ -831,3 +831,8 @@ Entrega acotada sobre 6eafc44: raciones e ingredientes antes de foto completa; c
 ### 02/12/2026 · Receta/Perfil · validación local consolidada
 
 196 casos locales lógicos: matriz visual 96 (60 regresiones sin cambios + 36 nuevas repetidas), recorrido 60 y privacidad 40. La primera corrida 95/96 conserva el fallo del detector: espacio colapsado de WebKit, sin glifos recortados. Se corrige solo el test con el mismo límite de 1 px, sin cambiar la UI. Los 438 inputs y 308 recursos siguen iguales al build; tipos correctos. CI y staging finales pendientes. [Trazabilidad](../design/visual-recipe-profile/reports/local-preparation.json).
+
+
+## 02/12/2026 · REV3: alcance y compatibilidad SDK 58
+
+Se mantiene exclusivamente receta/Perfil en la rama existente, sin fusión, producción ni B08.4. CI del checkpoint ccc67bf exige Expo58.1.1 y expo-location58.0.24; se aplican esos dos parches directos dentro de SDK58 con su lock npm revisado. Metro0.88.1 es requisito transitivo del proveedor, por lo que la reutilización de las 196 pruebas locales dependerá de comparar el export. Instalación limpia/compatibilidad/tipos/unitarias/audit/build/CI y publicación verificada siguen como controles obligatorios. Se completarán solo las dos capturas de Inicio móviles emuladas que faltan. La auditoría completa anterior conserva fecha y alcance. [REV3](MAESTRO/fuentes/JJ_PLAN_CODEX_2026-12-02_REV3.md).
