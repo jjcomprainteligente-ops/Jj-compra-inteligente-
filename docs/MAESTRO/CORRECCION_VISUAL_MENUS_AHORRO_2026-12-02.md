@@ -1,6 +1,6 @@
 # Corrección visual · Menús y Ahorro · 02/12/2026
 
-**Composición y recorridos comprobados localmente; privacidad y publicación en curso.** Segunda entrega de la pareja visual iniciada con Inicio/Mi compra en el PR #38. Continúa sobre la app existente, base `6a79b73c948bac2acc5a846813e3622a738b9bdc`; no inicia B08.4 ni cambia arquitectura, datos o servicios.
+**Publicada y comprobada; auditoría de pareja cerrada.** Segunda entrega de la pareja visual iniciada con Inicio/Mi compra en el PR #38. Continúa sobre la app existente, base `6a79b73c948bac2acc5a846813e3622a738b9bdc`; no inicia B08.4 ni cambia arquitectura, datos o servicios.
 
 ## Referencias y cambios
 
@@ -27,3 +27,20 @@ Tipos, exportación desde caché limpia y estabilidad de los 438 inputs durante 
 Capturas, comparación y recibos permanecen privados en `scratch/jj-visual-v2-menus-ahorro-2026-12-01/`. La [guía](../../design/visual-secondary/README.md) distingue evidencia histórica y nueva. La matriz de cuatro pantallas y los 60 recorridos de compra pasan sin omisiones ni intermitencias. La regresión de privacidad de menús, GitHub/CI, el cierre de auditoría y staging protegida siguen pendientes en este checkpoint. [Resultados locales](../../design/visual-secondary/reports/local-preparation.json). La publicación debe cotejar recursos y código con la fuente registrada antes de compartir el enlace temporal.
 
 La corrección no implica igualdad píxel a píxel, aprobación estética del propietario ni revisión de las 16 pantallas completas. Se mantienen los datos reales frente a los ejemplos de la maqueta. Los cinco platos QA requieren scroll; los estados y las cadenas largas pueden ocupar más alto que la referencia. VoiceOver/TalkBack físicos, texto grande del sistema, teclado/safe areas nativos y distribución firmada continúan pendientes. No se inicia otro bloque automáticamente.
+
+
+## Cierre de auditoría y publicación
+
+Fuente `7024391ebe67732002c9c850a77605ddfaaa75ea`, árbol `0f5e07d2bf1dbdbcd7707950ca4961237e8e2ec1`, [PR #39](https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/pull/39) sobre #38. Ambas CI correctas (runs 46855636129 y 46855816188): tipos, 178 Python, 2.711 unitarias, dependencias, compatibilidad y export. El cierre documental posterior no altera los 438 inputs de aplicación comprobados.
+
+La matriz local final pasa **60 casos visuales + 60 recorridos + 40 de privacidad**, sin fallos, omisiones o intermitencias. La nueva prueba esperaba un snapshot antes del guardado asíncrono: se añadió una espera sobre el documento persistido completo, y baseURL en el contexto de la foto. No se modificó el producto para satisfacer el test; el intento previo queda conservado. La prueba aislada de posición ES375 registra scroll0, cabecera y20–48, CTA y421–475 y navegación y734–812. Los PNG original/fullPage/viewport son idénticos por SHA; la observación inicial sobre su cabecera quedó cerrada sin defecto de aplicación.
+
+Staging `dpl_72UaCtouGTzsptkazaWbqUT7t8Vr`, READY: **313 archivos públicos exactos**, 319 verificaciones HTTPS y cuatro idiomas correctos; cinco auxiliares internos devuelven 404. La matriz publicada pasa **60/60**, con 61 contextos TLS y 121 capturas, incluida la fotografía V3. [Resultado final](../../design/visual-secondary/reports/verification.json). El acceso temporal solo se comparte por conversación hasta **03/12/2026 09:02:30 UTC**, sin token en Git.
+
+El puente privado usa Node para verificar TLS con la CA/proxy del entorno, cotejar el JavaScript remoto por SHA-256 y entregar exactamente las respuestas verificadas a Chromium/WebKit. No desactiva TLS ni cambia el almacén de confianza. Las pruebas verifican representación e interacción del contenido remoto; no ensayan negociación TLS ni descompresión Brotli nativas del navegador. La copia privada de pruebas conserva los cuerpos de los casos; cambia únicamente imports y transporte, con timeout HTTP de 25 segundos. No hay trazas ni valores de acceso temporal en los informes de texto.
+
+La revisión independiente no detectó bloqueantes de producto: todos los platos y callbacks se conservan; presupuesto, gasto registrado, marcado y estimaciones siguen separados. Se corroboraron 75 originales/16 canónicas, logo, datos, almacenamiento, activos y fences documentales. Gitleaks mantiene 17 falsos positivos conocidos por hash de línea, cero hallazgos sin resolver; el delta y el cierre se escanean por separado. La consulta npm no comunica vulnerabilidades conocidas. Esto cierra la auditoría de las dos entregas visuales, con el alcance y las limitaciones indicados; no certifica seguridad absoluta ni permisos de servicios no activados.
+
+Configuración de proyecto, SSO y dominios conservados. Vercel movió automáticamente el alias personal de staging desde la preview anterior a esta; no se solicitó asignar alias ni promocionar producción. Se verificó por API que `jj-compra-inteligente.vercel.app` sigue apuntando a `dpl_8V7A8qAdyCukCV7ug5pYYUqo4mF3`, producción histórica READY. Las URLs inmutables anteriores se conservan. Main no se fusiona.
+
+La comparación visual conserva los mismos datos QA y los originales. Las diferencias funcionales (todos los N platos, cantidades, filtros y acciones) permanecen; no se añaden los rótulos ni importes ficticios de la maqueta al arranque. La aprobación estética del propietario, las otras vistas y las pruebas físicas/nativas continúan pendientes. No se inicia otro bloque automáticamente.

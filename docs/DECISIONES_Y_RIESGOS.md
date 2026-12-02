@@ -816,3 +816,8 @@ Sobre 6a79b73 se corrigen las vistas 04/05 existentes: plan y todos sus platos a
 ### 02/12/2026 · Menús/Ahorro · matriz local comprobada
 
 60 casos visuales de las cuatro pantallas y 60 recorridos de compra pasan en cuatro idiomas/Chromium/WebKit375/430; tipos y export estable pasan. Se conservan 308 recursos. La primera espera del nuevo test de guardado leía antes del commit durable: se corrigió el oráculo, sin modificar la app, y se conserva el intento. Privacidad, CI y staging pendientes. Sin nuevas funciones, servicios o escrituras; B08.4 no iniciado. [Evidencia](../design/visual-secondary/reports/local-preparation.json).
+
+
+### 02/12/2026 · Menús/Ahorro · publicación y auditoría de pareja cerradas
+
+Fuente `7024391`, PR #39 sobre #38 y ambas CI correctas. 160 casos locales y 60 publicados pasan en cuatro idiomas, Chromium y WebKit375/430; 319 recursos HTTPS y cinco auxiliares 404. 438 inputs de fuente intactos; 436/438 iguales a la entrega anterior y 432/438 en la pareja. Se preservan datos, fotos, originales, marca, siete documentos y fences históricos. Escaneo completo: 17 avisos conocidos por nombres locales, cero hallazgos sin resolver; delta sin avisos. Auditoría independiente sin bloqueantes de producto. Verificación Node/TLS explícita; nativo, resto de vistas y aceptación estética pendientes. Alias personal actualizado automáticamente por la plataforma; dominio principal continúa en producción histórica, sin promoción o asignación manual solicitada. Acceso hasta 03/12/2026 09:02:30 UTC solo en conversación. B08.4 no iniciado. [Informe final](MAESTRO/CORRECCION_VISUAL_MENUS_AHORRO_2026-12-02.md).
