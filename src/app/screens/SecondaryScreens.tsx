@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import {
-  Accessibility, ArrowUpRight, BookOpen, Check, ChevronRight, Clock, Globe, ListChecks,
+  Accessibility, ArrowUpRight, BookOpen, Check, ChevronRight, Clock, Globe,
   MapPin, ShieldCheck, Sprout, Users, Utensils, Wallet,
 } from 'lucide-react-native';
 import { summarizeList } from '../../domain/shopping';
@@ -18,6 +18,7 @@ export function SavingsScreen({
   active, busy, onNavigate, onBudget, onCreateList, actualSpentCents, expensesLoading, expensesError,
 }: SecondaryProps) {
   const { t, formatMoney, formatNumber } = useI18n();
+  const budgetSummaryId = useId();
   const summary = active ? summarizeList(active) : undefined;
   const enteredCount = active?.items.filter(item => item.priceKind === 'entered' && item.unitPriceCents !== null).length ?? 0;
   const estimatedCount = active?.items.filter(item => item.priceKind === 'estimated' && item.unitPriceCents !== null).length ?? 0;
@@ -26,37 +27,43 @@ export function SavingsScreen({
   const budgetValue = !active || active.budgetCents === null ? t('secondary.undefined') : formatMoney(active.budgetCents);
   const actualSpending = expensesLoading ? t('common.loading') : expensesError ? t('shell.spendingUnavailable') : actualSpentCents == null ? t('visualSecondary.notRecorded') : formatMoney(actualSpentCents);
   const budgetAction = active ? active.budgetCents === null ? t('secondary.defineBudget') : t('secondary.editBudget') : t('secondary.createList');
+  const budgetTitle = active ? t('secondary.budgetFor', { name: active.name }) : t('secondary.weeklyBudget');
 
   return <View style={ui.page}>
-    <View style={styles.pageHeading}>
-      <Text accessibilityRole="header" style={styles.pageTitle}>{t('visualSecondary.savingsTitle')}</Text>
+    <View testID="savings-heading" style={styles.savingsHeading}>
+      <Text accessibilityRole="header" style={ui.title}>{t('visualSecondary.savingsTitle')}</Text>
       <Text style={ui.note}>{t('visualSecondary.savingsSubtitle')}</Text>
     </View>
 
     <Pressable accessibilityRole="button" accessibilityLabel={budgetAction} accessibilityState={{ disabled: busy }}
-      testID="edit-budget" accessibilityHint={t('visualSecondary.budgetA11y', { budget: budgetValue, spending: actualSpending })} disabled={busy} onPress={active ? onBudget : onCreateList}
+      testID="edit-budget" accessibilityHint={`${budgetTitle}. ${t('visualSecondary.budgetA11y', { budget: budgetValue, spending: actualSpending })}`}
+      aria-describedby={budgetSummaryId} disabled={busy} onPress={active ? onBudget : onCreateList}
       style={({ pressed }) => [ui.card, styles.budgetCard, (pressed || busy) && { opacity: 0.7 }]}>
-      <View style={styles.cardHeading}>
-        <Text style={[ui.strong, { flex: 1 }]}>{active ? t('secondary.budgetFor', { name: active.name }) : t('secondary.weeklyBudget')}</Text>
-        <ChevronRight size={20} color={c.deep} />
-      </View>
-      <Text style={[ui.number, { marginTop: 8 }]}>
-        {budgetValue}
-      </Text>
-      <View style={styles.realSpending}>
-        <Text style={styles.budgetNote}>{t('visualSecondary.actualSpending')}</Text>
-        <Text testID="actual-spend-total" style={styles.budgetNote}>{actualSpending}</Text>
+      <View testID="savings-budget-summary" nativeID={budgetSummaryId}>
+        <View style={styles.cardHeading}>
+          <Text style={styles.savingsBudgetHeading}>{budgetTitle}</Text>
+          <ChevronRight size={20} color={c.deep} />
+        </View>
+        <Text style={styles.savingsBudgetValue}>{budgetValue}</Text>
+        <View style={styles.realSpending}>
+          <Text style={styles.budgetNote}>{t('visualSecondary.actualSpending')}</Text>
+          <Text testID="actual-spend-total" style={styles.budgetNote}>{actualSpending}</Text>
+        </View>
       </View>
     </Pressable>
 
-    <Card style={styles.comparisonCard}>
-      <Text accessibilityRole="header" style={styles.cardTitle}>{t('visualSecondary.compareProducts')}</Text>
-      <Text style={[ui.body, { marginTop: 10 }]}>{t('visualSecondary.noVerifiedPrices')}</Text>
-      <Text style={[ui.note, { marginTop: 6 }]}>{t('visualSecondary.sourcesPending')}</Text>
-    </Card>
-    <Button label={active ? t('visualSecondary.consultList') : t('secondary.createList')} icon={ListChecks}
+    <View testID="savings-comparison">
+      <Card style={styles.comparisonCard}>
+        <Text accessibilityRole="header" style={styles.cardTitle}>{t('visualSecondary.compareProducts')}</Text>
+        <Text style={[ui.body, { marginTop: 10 }]}>{t('visualSecondary.noVerifiedPrices')}</Text>
+        <Text style={[ui.note, { marginTop: 6 }]}>{t('visualSecondary.sourcesPending')}</Text>
+      </Card>
+    </View>
+    <Button label={active ? t('visualSecondary.consultList') : t('secondary.createList')} icon={null}
       onPress={active ? () => onNavigate('list') : onCreateList} disabled={busy} testID="savings-cta" />
-    <View style={styles.savingsPill}><Pill label={t('visualSecondary.noSavingsCalculation')} tone="neutral" /></View>
+    <View testID="savings-status" style={styles.savingsStatus}>
+      <Text style={styles.savingsStatusText}>{t('visualSecondary.noSavingsCalculation')}</Text>
+    </View>
 
     {active && summary && <>
       <Section title={t('visualSecondary.listAmounts')} />
@@ -242,12 +249,16 @@ const styles = StyleSheet.create({
   recipeName: { fontFamily: f.bold, color: c.ink, fontSize: 16, lineHeight: 23 },
   pageHeading: { gap: 5, marginTop: 22, marginBottom: 18 },
   pageTitle: { fontFamily: f.extra, color: c.ink, fontSize: 25, lineHeight: 33, letterSpacing: -0.6 },
-  budgetCard: { backgroundColor: c.paleYellow, padding: 16 },
+  savingsHeading: { gap: 5, marginTop: 22, marginBottom: 18 },
+  budgetCard: { backgroundColor: c.paleYellow, padding: 12 },
+  savingsBudgetHeading: { flex: 1, fontFamily: f.bold, color: c.deep, fontSize: 14, lineHeight: 20 },
+  savingsBudgetValue: { fontFamily: f.extra, color: c.deep, fontSize: 30, lineHeight: 38, letterSpacing: -0.8, marginTop: 4 },
   budgetNote: { fontFamily: f.medium, color: c.deep, fontSize: 13, lineHeight: 21 },
   realSpending: { flexDirection: 'row', flexWrap: 'wrap', gap: 5, marginTop: 2 },
-  comparisonCard: { backgroundColor: c.soft, padding: 16, marginTop: 18, marginBottom: 20 },
+  comparisonCard: { backgroundColor: c.soft, padding: 16, minHeight: 144, marginTop: 18, marginBottom: 20 },
   cardTitle: { fontFamily: f.bold, color: c.ink, fontSize: 18, lineHeight: 26 },
-  savingsPill: { marginTop: 20 },
+  savingsStatus: { alignSelf: 'flex-start', minWidth: 225, maxWidth: '100%', backgroundColor: c.neutral, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 6, marginTop: 20 },
+  savingsStatusText: { fontFamily: f.regular, color: c.deep, fontSize: 13, lineHeight: 18 },
   profileRows: { gap: 10 },
   profileRow: { minHeight: 64, borderWidth: 1, borderColor: c.line, borderRadius: 17, padding: 12, gap: 10, flexDirection: 'row', alignItems: 'center', backgroundColor: c.surface },
   profileRowIcon: { width: 36, height: 36, borderRadius: 11, backgroundColor: c.soft, alignItems: 'center', justifyContent: 'center' },

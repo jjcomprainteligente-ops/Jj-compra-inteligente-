@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "status": "VISUAL_AND_JOURNEY_LOCAL_PASSED_PRIVACY_CI_PUBLICATION_PENDING",
+  "recordedAt": "2026-12-02T09:52:57.061526+00:00",
+  "baselineCommit": "6a79b73c948bac2acc5a846813e3622a738b9bdc",
+  "appInputs": 438,
+  "changedAppFiles": {
+    "src/app/screens/MenuWorkspace.tsx": "6841f6cd64969f8dcbf9873b98143e2cf6aed358bb18ba7850e19859e6769bb8",
+    "src/app/screens/SecondaryScreens.tsx": "42005bdc5e78a3685bc41099cf2737e9a616e3e3714d74e15c4455d4ab26e360"
+  },
+  "visual": {
+    "startTime": "2026-12-02T09:46:25.353Z",
+    "duration": 329073.99700000003,
+    "expected": 60,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "purchaseJourney": {
+    "startTime": "2026-12-02T09:43:39.976Z",
+    "duration": 469807.47300000006,
+    "expected": 60,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "privacyRegression": "pending",
+  "screenshots": {
+    "count": 121,
+    "privateManifestSha256": "83a23e6d424baa82f75b673501e1fc389984db8f4168954965a1700c42e0278c"
+  },
+  "typecheck": {
+    "exitCode": 0
+  },
+  "export": {
+    "exitCode": 0,
+    "export": "dist-visual-secondary-final-20261202",
+    "appInputs": 438,
+    "appInputsStable": true,
+    "recordedAt": "2026-12-02T09:43:06.427588+00:00"
+  },
+  "preservedAssets": {
+    "exportAssets": 308,
+    "allHashesIdenticalToPreviousPreview": true,
+    "logoSha256": "ab7813942787048ff9a37ef86bce0b45bcf6e4a739e7427e679028e008c57596"
+  },
+  "dependencyAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "sourceSecretScan": {
+    "snapshotFiles": 2136,
+    "snapshotBytes": 265803428,
+    "toolVersion": "8.30.1",
+    "originalExitCode": 1,
+    "rawFindings": 17,
+    "falsePositives": 17,
+    "unresolvedFindings": 0,
+    "confirmedSecrets": 0,
+    "historyScanned": false,
+    "archivesTraversed": false,
+    "ignoredFilesOrRuntimeCredentialsInspected": false,
+    "allowlistChanged": false,
+    "recordedAt": "2026-12-02T09:44:10.593427+00:00"
+  },
+  "methods": {
+    "explicitQAFixture": true,
+    "ownerDataUsed": false,
+    "browserProjects": [
+      "Chromium desktop",
+      "WebKit375x812",
+      "WebKit430x932"
+    ],
+    "languages": [
+      "es",
+      "en",
+      "de",
+      "fr"
+    ],
+    "nativeOrPhysicalValidated": false
+  },
+  "priorAttempt": {
+    "cause": "Test oracle sampled shopping before asynchronous durable checkbox write completed; isolated photo context needed explicit baseURL",
+    "preservedPrivately": true,
+    "productChangedToSatisfyTest": false
+  },
+  "limits": [
+    "Owner visual acceptance pending",
+    "Remaining canonical views and physical/native validation pending",
+    "No absolute security claim"
+  ]
+}

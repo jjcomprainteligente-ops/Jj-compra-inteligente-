@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { BookOpen, Check, ChevronRight, FileText, Minus, Plus, RefreshCw, ShoppingBag, SlidersHorizontal, Utensils } from 'lucide-react-native';
 import { RECIPES } from '../../data/recipes';
@@ -56,6 +56,7 @@ class MenuFeedback extends Error {
 /** Offline planning and explicit ingredient review; no AI request or voice recording. */
 export function MenuWorkspace({ initialSection = 'week', shopping, shoppingBusy, shoppingError, onApply, onNavigateList, onNavigateMain, initialEntry, onEntryConsumed, budgetCents, onBudget, journey, onJourneyStoresChange, onJourneyServingsChange, onJourneyMealCountChange, onIngredientsConfirmed }: Props) {
   const { language, t, formatMoney, formatQuantity, formatNumber, translateError, categoryLabel, unitLabel } = useI18n();
+  const planDescriptionId = useId();
   const meal = useMealPlan();
   const feedback = (value: unknown) => value instanceof MenuFeedback || value instanceof MenuFilterError ? t(value.key, value.values) : translateError(value);
   const mealName = (index: number) => t('variableMenus.mealIndex', { count: formatNumber(index + 1) });
@@ -287,31 +288,12 @@ export function MenuWorkspace({ initialSection = 'week', shopping, shoppingBusy,
     { key: 'missing', rows: reviewRows.filter(({ row, matches, repeatedSuggestion }) => row.included && row.decision !== 'skip' && matches.length === 0 && !repeatedSuggestion) },
   ];
 
-  return <View style={ui.page}>
-    <Text accessibilityRole="header" style={styles.pageTitle}>{t('visualMenus.title')}</Text>
-    <View style={styles.sectionChoices}>
-      {(['week', 'discover'] as const).map(value => <Pressable key={value} accessibilityRole="button"
-        accessibilityLabel={t(value === 'week' ? 'variableMenus.planTab' : 'visualMenus.discover')}
-        accessibilityState={{ selected: section === value, disabled: busy }} aria-pressed={section === value}
-        disabled={busy} onPress={() => setSection(value)} testID={`menus-section-${value}`}
-        style={[styles.sectionChoice, section === value && styles.sectionChoiceSelected]}>
-        <Text style={[styles.sectionChoiceText, section === value && styles.sectionChoiceTextSelected]}>{t(value === 'week' ? 'variableMenus.planTab' : 'visualMenus.discover')}</Text>
-      </Pressable>)}
-      <Pressable accessibilityRole="button" testID="menu-filters-open"
-        accessibilityLabel={activeFilterCount ? t('menuFilters.openActive', { count: formatNumber(activeFilterCount) }) : t('menuFilters.open')}
-        accessibilityState={{ selected: activeFilterCount > 0, disabled: filterControlsDisabled }} aria-pressed={activeFilterCount > 0}
-        disabled={filterControlsDisabled} onPress={() => { setFiltersOpen(true); setError(''); }}
-        style={[styles.filterTrigger, activeFilterCount > 0 && { backgroundColor: c.paleYellow }]}>
-        <SlidersHorizontal color={c.primary} size={21} />
-      </Pressable>
-    </View>
-    {menuLoading ? <Card style={styles.loading}><ActivityIndicator color={c.primary} /><Text style={ui.body}>{t("menus.loading")}</Text></Card> : menuLoadError ? <>
-      <Notice kind="error" title={t("menus.loadErrorTitle")} text={feedback(menuLoadError)} action={t("menus.reload")} onPress={() => void meal.reload()} />
-      <Button label={t("menus.continueShopping")} onPress={onNavigateList} icon={ShoppingBag} />
-    </> : <>
-      {!!(menuSaveError || (!panel && error)) && <Notice kind="error" title={t(error instanceof MenuFilterError || error instanceof AppError && error.code === 'errors.draftNotEnough' ? 'menuFilters.reviewFilters' : 'menus.notSaved')} text={feedback(error || menuSaveError)} />}
-      {section === 'week' ? <>
+  const planSettings = <View testID="menus-plan-settings" style={styles.planSettings}>
       <Pill label={t("menus.localPlanning")} />
+      {plan && <>
+        <Text style={[ui.note, { marginTop: 10 }]}>{plural(journey ? 'mealJourney.draftPlan' : 'menus.forPeopleSaved', servings)}</Text>
+        <Text testID="menu-current-meal-count" style={[ui.note, { marginTop: 4 }]}>{t('variableMenus.currentPlanCount', { count: formatNumber(plan.recipeIds.length) })}</Text>
+      </>}
       <Card style={styles.servingsCard}>
         <View style={{ flex: 1, gap: 5 }}><Text style={ui.strong}>{t("menus.peopleQuestion")}</Text><Text style={ui.note}>{t("menus.peopleHint")}</Text></View>
         <View style={styles.counter}><IconButton label={t("menus.reducePeople")} icon={Minus} disabled={busy || servings <= 1} onPress={() => changePeople(servings - 1)} />
@@ -336,34 +318,71 @@ export function MenuWorkspace({ initialSection = 'week', shopping, shoppingBusy,
         <Notice title={t('variableMenus.selectionPending', { count: formatNumber(mealCount) })}
           text={t('variableMenus.planUnchanged')} />
       </View>}
-      {!plan ? <>
-        <View style={styles.empty}><View style={styles.recipeSymbol}><Utensils size={25} color={c.primary} strokeWidth={1.7} /></View><Text style={styles.emptyTitle}>{t("variableMenus.emptyTitle")}</Text><Text style={[ui.note, { textAlign: 'center' }]}>{t("variableMenus.emptyText")}</Text></View>
-        <Button label={plural('variableMenus.prepare', mealCount)} testID="prepare-menu" busy={!journey && meal.busy} disabled={busy} onPress={prepareFilteredPlan} icon={Utensils} />
-      </> : <>
-        <Section title={t('variableMenus.yourPlan')} />
-        <Text style={[ui.note, { marginBottom: 15 }]}>{plural(journey ? 'mealJourney.draftPlan' : 'menus.forPeopleSaved', servings)}</Text>
-        <Text testID="menu-current-meal-count" style={[ui.note, { marginBottom: 12 }]}>{t('variableMenus.currentPlanCount', { count: formatNumber(plan.recipeIds.length) })}</Text>
-        <View style={{ marginBottom: 14 }}><Button label={t("menus.reviewMenu")} testID="review-menu" accent disabled={busy} icon={ShoppingBag} onPress={() => { if (savedPlan && plan) review(savedPlanIngredients(savedPlan), { kind: 'plan', servings, mealCount: plan.recipeIds.length, recipeIds: [...plan.recipeIds] }); }} /></View>
-        {plan.recipeIds.map((id, index) => {
-          const recipe = RECIPES.find(item => item.id === id)!;
-          return <Card key={`${index}-${id}`} style={styles.mealCard}>
-            <Pressable accessibilityRole="button" accessibilityLabel={t('menus.recipeA11y', { title: localizedRecipe(recipe, t).title })} disabled={busy} onPress={() => open({ kind: 'recipe', recipe })} style={styles.recipeLink}>
-              {recipePhotoStatus(recipe.id) === 'DISPONIBLE' ? <RecipePhoto recipeId={recipe.id} title={localizedRecipe(recipe, t).title} variant="thumbnail" /> : <View style={styles.mealSymbol}><Utensils size={19} color={c.primary} strokeWidth={1.6} /></View>}
-              <View style={{ flex: 1, gap: 3 }}><Text style={styles.day}>{mealName(index)}</Text><Text style={styles.mealName}>{localizedRecipe(recipe, t).title}</Text><Text style={ui.note}>{recipeMeta(recipe, servings)}</Text></View><ChevronRight color={c.primary} size={18} />
-            </Pressable>
-            <IconButton label={t('variableMenus.changeMealA11y', { meal: mealName(index) })} icon={RefreshCw} disabled={busy} onPress={() => open({ kind: 'replace', index })} />
-          </Card>;
-        })}
-        <View style={{ gap: 10, marginTop: 4 }}>
-          {activeFilterCount > 0 && <Text style={ui.note}>{t('menuFilters.activeHint')}</Text>}
-          <Button label={t('variableMenus.propose')} testID="menu-new-proposal" secondary disabled={busy}
-            onPress={prepareFilteredPlan} icon={RefreshCw} />
+      {plan && <View style={{ gap: 10, marginTop: 16 }}>
+        {activeFilterCount > 0 && <Text style={ui.note}>{t('menuFilters.activeHint')}</Text>}
+        <Button label={t('variableMenus.propose')} testID="menu-new-proposal" secondary disabled={busy}
+          onPress={prepareFilteredPlan} icon={RefreshCw} />
+      </View>}
+    </View>;
+
+  return <View style={ui.page}>
+    <Text accessibilityRole="header" style={styles.pageTitle}>{t('visualMenus.title')}</Text>
+    <View style={styles.sectionChoices}>
+      {(['week', 'discover'] as const).map(value => <Pressable key={value} accessibilityRole="button"
+        accessibilityLabel={t(value === 'week' ? 'variableMenus.planTab' : 'visualMenus.discover')}
+        accessibilityState={{ selected: section === value, disabled: busy }} aria-pressed={section === value}
+        disabled={busy} onPress={() => setSection(value)} testID={`menus-section-${value}`}
+        style={[styles.sectionChoice, section === value && styles.sectionChoiceSelected]}>
+        <Text style={[styles.sectionChoiceText, section === value && styles.sectionChoiceTextSelected]}>{t(value === 'week' ? 'variableMenus.planTab' : 'visualMenus.discover')}</Text>
+      </Pressable>)}
+      <Pressable accessibilityRole="button" testID="menu-filters-open"
+        accessibilityLabel={activeFilterCount ? t('menuFilters.openActive', { count: formatNumber(activeFilterCount) }) : t('menuFilters.open')}
+        accessibilityState={{ selected: activeFilterCount > 0, disabled: filterControlsDisabled }} aria-pressed={activeFilterCount > 0}
+        disabled={filterControlsDisabled} onPress={() => { setFiltersOpen(true); setError(''); }}
+        style={[styles.filterTrigger, activeFilterCount > 0 && { backgroundColor: c.paleYellow }]}>
+        <SlidersHorizontal color={c.primary} size={21} />
+      </Pressable>
+    </View>
+    {menuLoading ? <Card style={styles.loading}><ActivityIndicator color={c.primary} /><Text style={ui.body}>{t("menus.loading")}</Text></Card> : menuLoadError ? <>
+      <Notice kind="error" title={t("menus.loadErrorTitle")} text={feedback(menuLoadError)} action={t("menus.reload")} onPress={() => void meal.reload()} />
+      <Button label={t("menus.continueShopping")} onPress={onNavigateList} icon={ShoppingBag} />
+    </> : <>
+      {!!(menuSaveError || (!panel && error)) && <Notice kind="error" title={t(error instanceof MenuFilterError || error instanceof AppError && error.code === 'errors.draftNotEnough' ? 'menuFilters.reviewFilters' : 'menus.notSaved')} text={feedback(error || menuSaveError)} />}
+      {section === 'week' ? <>
+      {!plan ? <View testID="menus-empty-state">
+        <View style={styles.empty}>
+          <View style={styles.recipeSymbol}><Utensils size={25} color={c.primary} strokeWidth={1.7} /></View>
+          <Text style={styles.emptyTitle}>{t("variableMenus.emptyTitle")}</Text>
+          <Text style={[ui.note, { textAlign: 'center' }]}>{t("variableMenus.emptyText")}</Text>
+          <Text style={ui.strong}>{t('variableMenus.reviewSource', { meals: plural('variableMenus.mealCount', mealCount), people: plural('menus.people', servings) })}</Text>
         </View>
-      </>}
+        <Button label={plural('variableMenus.prepare', mealCount)} testID="prepare-menu" busy={!journey && meal.busy} disabled={busy} onPress={prepareFilteredPlan} icon={null} />
+        {planSettings}
+      </View> : <View testID="menus-week-plan">
+        <Section title={t('variableMenus.yourPlan')} />
+        <Text style={[ui.note, { marginBottom: 12 }]}>{t('variableMenus.reviewSource', { meals: plural('variableMenus.mealCount', plan.recipeIds.length), people: plural('menus.people', servings) })}</Text>
+        <View testID="menus-plan-recipes">
+          {plan.recipeIds.map((id, index) => {
+            const recipe = RECIPES.find(item => item.id === id)!;
+            return <Card key={`${index}-${id}`} style={styles.mealCard}>
+              <Pressable accessibilityRole="button" accessibilityLabel={t('menus.recipeA11y', { title: localizedRecipe(recipe, t).title })}
+                accessibilityHint={`${mealName(index)} · ${recipeMeta(recipe, servings)}`}
+                aria-describedby={`${planDescriptionId}-meal-${index} ${planDescriptionId}-meta-${index}`}
+                disabled={busy} onPress={() => open({ kind: 'recipe', recipe })} style={styles.recipeLink}>
+                {recipePhotoStatus(recipe.id) === 'DISPONIBLE' ? <RecipePhoto recipeId={recipe.id} title={localizedRecipe(recipe, t).title} variant="thumbnail" /> : <View style={styles.mealSymbol}><Utensils size={19} color={c.primary} strokeWidth={1.6} /></View>}
+                <View style={{ flex: 1, gap: 3 }}><Text style={styles.mealName}><Text nativeID={`${planDescriptionId}-meal-${index}`} style={styles.day}>{mealName(index)} · </Text>{localizedRecipe(recipe, t).title}</Text><Text nativeID={`${planDescriptionId}-meta-${index}`} style={ui.note}>{recipeMeta(recipe, servings)}</Text></View><ChevronRight color={c.primary} size={18} />
+              </Pressable>
+              <IconButton label={t('variableMenus.changeMealA11y', { meal: mealName(index) })} icon={RefreshCw} disabled={busy} onPress={() => open({ kind: 'replace', index })} />
+            </Card>;
+          })}
+        </View>
+        <View style={{ marginTop: 12 }}><Button label={t("menus.reviewMenu")} testID="review-menu" accent disabled={busy} icon={null} onPress={() => { if (savedPlan && plan) review(savedPlanIngredients(savedPlan), { kind: 'plan', servings, mealCount: plan.recipeIds.length, recipeIds: [...plan.recipeIds] }); }} /></View>
+      </View>}
       <Section title={t('visualMenus.discoverRecipes')} />
       <Pressable accessibilityRole="button" accessibilityLabel={t('visualMenus.localCatalogue')} disabled={busy} onPress={() => setSection('discover')} style={styles.discoveryRow}>
         <View style={styles.mealSymbol}><BookOpen size={20} color={c.primary} strokeWidth={1.7} /></View><View style={{ flex: 1, gap: 4 }}><Text style={ui.strong}>{t('visualMenus.localCatalogue')}</Text><Text style={ui.note}>{t('visualMenus.catalogueHint')}</Text></View><ChevronRight color={c.primary} size={18} />
       </Pressable>
+      {plan && planSettings}
       </> : <>
         <Section title={t('visualMenus.discoverRecipes')} />
         <Text testID="menu-catalog-count" style={[ui.note, { marginBottom: 15 }]}>{t('menuFilters.count', { count: formatNumber(visibleRecipes.length), total: formatNumber(RECIPES.length) })}</Text>
@@ -548,19 +567,20 @@ const styles = StyleSheet.create({
   recipeMetadata: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', gap: 8 },
   flowTitle: { fontFamily: f.extra, color: c.ink, fontSize: 25, lineHeight: 33, letterSpacing: -.6, marginBottom: 14 },
   pageTitle: { fontFamily: f.extra, color: c.ink, fontSize: 26, lineHeight: 34, letterSpacing: -.6, marginTop: 24, marginBottom: 16 },
-  sectionChoices: { flexDirection: 'row', gap: 8, marginBottom: 20 },
+  sectionChoices: { flexDirection: 'row', gap: 8 },
   sectionChoice: { minHeight: 44, flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: c.neutral, borderRadius: 22, paddingHorizontal: 12, paddingVertical: 10 },
   sectionChoiceSelected: { backgroundColor: c.primary },
   filterTrigger: { width: 44, height: 44, borderRadius: 14, borderWidth: 1, borderColor: c.line, justifyContent: 'center', alignItems: 'center', backgroundColor: c.surface },
   sectionChoiceText: { color: c.deep, fontFamily: f.semi, fontSize: 14, lineHeight: 21 },
   sectionChoiceTextSelected: { color: '#fff' },
-  loading: { minHeight: 190, alignItems: 'center', justifyContent: 'center', gap: 17 },
+  loading: { marginTop: 20, minHeight: 190, alignItems: 'center', justifyContent: 'center', gap: 17 },
+  planSettings: { marginTop: 22 },
   servingsCard: { backgroundColor: c.neutral, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginTop: 12, padding: 12 },
   counter: { flexDirection: 'row', alignItems: 'center', gap: 2 }, people: { fontFamily: f.extra, fontSize: 27, lineHeight: 36, color: c.deep, minWidth: 32, textAlign: 'center' },
-  empty: { alignItems: 'center', paddingVertical: 24, paddingHorizontal: 8, gap: 12 }, emptyTitle: { fontFamily: f.bold, fontSize: 21, lineHeight: 29, letterSpacing: -.4, color: c.deep, textAlign: 'center' },
+  empty: { alignItems: 'center', paddingVertical: 18, paddingHorizontal: 8, gap: 10 }, emptyTitle: { fontFamily: f.bold, fontSize: 21, lineHeight: 29, letterSpacing: -.4, color: c.deep, textAlign: 'center' },
   recipeSymbol: { width: 52, height: 52, backgroundColor: c.soft, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
-  mealCard: { paddingHorizontal: 12, paddingVertical: 7, marginBottom: 10, flexDirection: 'row', alignItems: 'center', gap: 4 }, day: { fontFamily: f.semi, fontSize: 13, lineHeight: 19, color: c.muted },
-  recipeLink: { minHeight: 76, flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 5 }, mealName: { fontFamily: f.bold, fontSize: 16, lineHeight: 23, color: c.deep },
+  mealCard: { paddingHorizontal: 12, paddingVertical: 6, marginBottom: 8, flexDirection: 'row', alignItems: 'center', gap: 4 }, day: { fontFamily: f.semi, fontSize: 13, lineHeight: 19, color: c.muted },
+  recipeLink: { minHeight: 60, flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 5 }, mealName: { fontFamily: f.bold, fontSize: 16, lineHeight: 23, color: c.deep },
   mealSymbol: { width: 36, height: 36, borderRadius: 10, backgroundColor: c.soft, alignItems: 'center', justifyContent: 'center' },
   discoveryRow: { minHeight: 76, flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderColor: c.line, borderRadius: 16, paddingVertical: 12, paddingHorizontal: 12, marginBottom: 10, backgroundColor: c.surface },
   localNote: { fontFamily: f.regular, fontSize: 13, lineHeight: 21, color: c.muted, marginTop: 8 },

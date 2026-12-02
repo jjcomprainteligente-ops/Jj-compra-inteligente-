@@ -800,3 +800,13 @@ CI inicial 5704e01 falló en auditoría npm por avisos de Terser y ws; tipos y u
 ### 01/12/2026 · Corrección visual · publicación comprobada
 
 Fuente `67a816b` y ambas CI correctas; PR #38 sobre #37, sin fusionar. Staging READY: 24 casos finales en cuatro idiomas, 319 recursos HTTPS y cinco auxiliares 404. Los 438 inputs de la fuente permanecen intactos; 434 de 438 respecto a B08.3. Siete documentos, marca y recetas conservados. Parche compatible de Terser/ws sin avisos npm conocidos. El puente privado Node/TLS/CA valida bytes remotos; no ensaya TLS/Brotli nativos del navegador. Se conservan el intento directo por CA y la pasada 23/24 por loader superior a cinco segundos; final 24/24 con timeout HTTP de 25 segundos. Acceso hasta 02/12/2026 21:18:18 UTC, sin token en Git. Main/producción conservados; aceptación estética de las restantes vistas y pruebas físicas pendientes. No se inicia B08.4. [Informe y evidencia](MAESTRO/CORRECCION_VISUAL_INICIO_COMPRA_2026-12-01.md).
+
+
+### 02/12/2026 · Menús/Ahorro y auditoría de la pareja visual
+
+Sobre 6a79b73 se corrigen las vistas 04/05 existentes: plan y todos sus platos antes de configuradores; Ahorro compacto con datos honestos. Dos TSX modificados, 436/438 inputs conservados; 432/438 en la pareja completa. Sin servicios, nuevas escrituras ni dependencias. Se preservan las 16 referencias, datos, fotos, logo y Manrope. Compilación y tipos pasan; la matriz de navegador, CI y staging siguen en verificación. No se inicia B08.4. [Informe y alcance de auditoría](MAESTRO/CORRECCION_VISUAL_MENUS_AHORRO_2026-12-02.md).
+
+
+### 02/12/2026 · Menús/Ahorro · matriz local comprobada
+
+60 casos visuales de las cuatro pantallas y 60 recorridos de compra pasan en cuatro idiomas/Chromium/WebKit375/430; tipos y export estable pasan. Se conservan 308 recursos. La primera espera del nuevo test de guardado leía antes del commit durable: se corrigió el oráculo, sin modificar la app, y se conserva el intento. Privacidad, CI y staging pendientes. Sin nuevas funciones, servicios o escrituras; B08.4 no iniciado. [Evidencia](../design/visual-secondary/reports/local-preparation.json).
