@@ -425,7 +425,7 @@ export function MenuWorkspace({ initialSection = 'week', shopping, shoppingBusy,
       footer={!discard && panel?.kind === 'review' ? <><Text style={ui.note}>{plural('menus.selectedFooter', selectedCount)}</Text><Button label={t(journey?.mode === 'recipes' ? 'mealJourney.chooseStores' : 'menus.confirm')} testID="confirm-ingredients" accent busy={applying} disabled={busy || selectedCount === 0} onPress={() => void confirm()} icon={Check} /><Button label={t("menus.cancelProposal")} secondary disabled={busy} onPress={close} /></> :
         !discard && panel?.kind === 'stores' ? <><Text style={ui.note}>{plural('menus.selectedFooter', selectedCount)}</Text><Button label={t('menus.confirm')} testID="journey-stores-confirm-ingredients" accent busy={applying} disabled={busy || selectedCount === 0} onPress={() => void confirm()} icon={Check} /><Button label={t('mealJourney.backIngredients')} testID="journey-back-ingredients" secondary disabled={busy} onPress={close} /></> :
         !discard && panel?.kind === 'text' ? <Button label={t("menus.parseText")} testID="parse-ingredients" disabled={busy} onPress={parseText} /> :
-        !discard && panel?.kind === 'recipe' ? <Button label={t("menus.reviewRecipe")} icon={ShoppingBag} disabled={busy} onPress={() => review(scaleRecipe(panel.recipe, recipeServings), { kind: 'recipe', recipe: panel.recipe, servings: recipeServings })} /> :
+        !discard && panel?.kind === 'recipe' ? <Button label={t("menus.reviewRecipe")} icon={null} disabled={busy} onPress={() => review(scaleRecipe(panel.recipe, recipeServings), { kind: 'recipe', recipe: panel.recipe, servings: recipeServings })} /> :
         !discard && panel?.kind === 'proposal' ? <View style={{ gap: 9 }}>
           <Button label={t('variableMenus.confirmPlan')} testID="confirm-menu-plan" accent busy={!journey && meal.busy} disabled={busy}
             onPress={() => { void savePlan(panel.plan, () => { setRequestedMealCount(null); setPanel(null); }); }} icon={Check} />
@@ -499,34 +499,54 @@ export function MenuWorkspace({ initialSection = 'week', shopping, shoppingBusy,
           <Notice title={t("menus.reviewNoticeTitle")} text={t("menus.reviewNoticeText")} />
         </> : panel?.kind === 'stores' && journey ? <JourneyStorePicker selected={journey.stores} busy={busy}
           onChange={stores => { if (!busy) { onJourneyStoresChange?.(stores); setError(''); setApplyAttempted(false); } }} hideActions /> : panel?.kind === 'recipe' && detailedRecipe ? <>
-          <Text accessibilityRole="header" style={styles.flowTitle}>{detailedRecipe.title}</Text>
-          <View style={styles.recipeMetadata}>
-            <Pill label={recipeMeta(panel.recipe, recipeServings, true)} />
-            {recipePhotoStatus(panel.recipe.id) !== 'DISPONIBLE' && <View testID="recipe-photo-status">
-              <Pill tone="neutral" label={t(recipePhotoStatus(panel.recipe.id) !== undefined ? 'recipePhotos.pending' : 'recipePhotos.unavailable')} />
-            </View>}
-          </View>
-          {recipePhotoStatus(panel.recipe.id) === 'DISPONIBLE' && <RecipePhoto key={panel.recipe.id} recipeId={panel.recipe.id} title={detailedRecipe.title} variant="detail" />}
-          {panel.recipe.id.startsWith('JJ-') && <Text testID="recipe-time-scope" style={[ui.note, { marginTop: 10 }]}>{t('catalogV83Ui.timeScope')}</Text>}
-          <Card style={styles.servingsCard}>
-            <View style={{ flex: 1, gap: 5 }}><Text style={ui.strong}>{t('flow.servings')}</Text><Text style={ui.note}>{t(journey ? 'menus.peopleHint' : 'flow.servingsHint')}</Text></View>
-            <View style={styles.counter}>
-              <IconButton label={t('flow.reduceServings')} icon={Minus} disabled={busy || recipeServings <= 1} onPress={() => changeRecipeServings(recipeServings - 1)} />
-              <Text testID="recipe-servings" style={styles.people}>{formatNumber(recipeServings)}</Text>
-              <IconButton label={t('flow.increaseServings')} icon={Plus} disabled={busy || recipeServings >= 12} onPress={() => changeRecipeServings(recipeServings + 1)} />
+          <View testID="recipe-detail-summary">
+            <Text accessibilityRole="header" style={styles.flowTitle}>{detailedRecipe.title}</Text>
+            <View style={styles.recipeMetadata}>
+              <Pill label={recipeMeta(panel.recipe, recipeServings, true)} />
+              {recipePhotoStatus(panel.recipe.id) !== 'DISPONIBLE' && <View testID="recipe-photo-status">
+                <Pill tone="neutral" label={t(recipePhotoStatus(panel.recipe.id) !== undefined ? 'recipePhotos.pending' : 'recipePhotos.unavailable')} />
+              </View>}
             </View>
-          </Card>
-          <Section title={t("menus.ingredientsTitle")} />
-          {scaledRecipeIngredients.map((ingredient, index) => <View key={index} style={styles.ingredientLine}><Text style={[ui.body, { flex: 1 }]}>{detailedRecipe.ingredients[index]?.name ?? translateIngredientName(ingredient.name, t)}</Text><Text style={[ui.strong, { textAlign: 'right' }]}>{formatQuantity(ingredient.quantityMilli)} {unitLabel(ingredient.unit)}</Text>{panel.recipe.id.startsWith('JJ-') && ingredient.note && <Text style={[ui.note, { width: '100%' }]}>{detailedRecipe.ingredients[index]?.note ?? translateIngredientNote(ingredient.note, t)}</Text>}{ingredient.rounded && <Text style={[ui.note, { width: '100%' }]}>{t("menus.roundNoteLong")}</Text>}</View>)}
-          {detailedRecipe.unmeasuredIngredients?.map((ingredient, index) => <View key={'unmeasured-' + index} testID="recipe-unmeasured-ingredient" style={styles.ingredientLine}>
-            <Text style={[ui.body, { width: '100%' }]}>{ingredient.name}</Text>
-            <Text style={[ui.note, { width: '100%' }]}>{t('catalogV83Ui.toTaste')}</Text>
-            {!!ingredient.note && <Text style={[ui.note, { width: '100%' }]}>{ingredient.note}</Text>}
-          </View>)}
-          <Section title={t("menus.stepsTitle")} />
-          {detailedRecipe.steps.map((step, index) => <View key={index} style={styles.step}><Text style={styles.stepNumber}>{formatNumber(index + 1)}</Text><Text style={[ui.body, { flex: 1 }]}>{step}</Text></View>)}
-          {!!detailedRecipe.editorialNotes?.length && <View testID="recipe-editorial-notes" style={{ marginTop: 10 }}><Notice title={t('catalogV83Ui.editorialTitle')} text={detailedRecipe.editorialNotes.join('\n\n')} /></View>}
-          <View style={{ marginTop: 19 }}><Notice title={t("menus.allergensTitle")} text={detailedRecipe.allergenNote} /></View>
+            {panel.recipe.id.startsWith('JJ-') && <Text testID="recipe-time-scope" style={[ui.note, { marginTop: 8 }]}>{t('catalogV83Ui.timeScope')}</Text>}
+          </View>
+          <View testID="recipe-detail-servings" style={[ui.card, styles.recipeServingsCard]}>
+            <View style={styles.recipeServingsRow}>
+              <Text style={[ui.body, { flex: 1 }]}>{t('flow.servings')}</Text>
+              <View style={styles.counter}>
+                <IconButton label={t('flow.reduceServings')} icon={Minus} disabled={busy || recipeServings <= 1} onPress={() => changeRecipeServings(recipeServings - 1)} />
+                <Text testID="recipe-servings" accessibilityLabel={plural('menus.people', recipeServings)} style={styles.recipePeople}>{formatNumber(recipeServings)}</Text>
+                <IconButton label={t('flow.increaseServings')} icon={Plus} disabled={busy || recipeServings >= 12} onPress={() => changeRecipeServings(recipeServings + 1)} />
+              </View>
+            </View>
+            <Text style={ui.note}>{t(journey ? 'menus.peopleHint' : 'flow.servingsHint')}</Text>
+          </View>
+          <View testID="recipe-detail-ingredients">
+            <Section title={t("menus.ingredientsTitle")} />
+            {scaledRecipeIngredients.map((ingredient, index) => <View key={index} style={styles.ingredientLine}>
+              <Text style={ui.body}>{detailedRecipe.ingredients[index]?.name ?? translateIngredientName(ingredient.name, t)}</Text>
+              <Text style={ui.note}>{formatQuantity(ingredient.quantityMilli)} {unitLabel(ingredient.unit)}</Text>
+              {!!ingredient.note && <Text style={ui.note}>{detailedRecipe.ingredients[index]?.note ?? translateIngredientNote(ingredient.note, t)}</Text>}
+              {ingredient.rounded && <Text style={ui.note}>{t("menus.roundNoteLong")}</Text>}
+            </View>)}
+            {detailedRecipe.unmeasuredIngredients?.map((ingredient, index) => <View key={'unmeasured-' + index} testID="recipe-unmeasured-ingredient" style={styles.ingredientLine}>
+              <Text style={ui.body}>{ingredient.name}</Text>
+              <Text style={ui.note}>{t('catalogV83Ui.toTaste')}</Text>
+              {!!ingredient.note && <Text style={ui.note}>{ingredient.note}</Text>}
+            </View>)}
+          </View>
+          {recipePhotoStatus(panel.recipe.id) === 'DISPONIBLE' && <View testID="recipe-detail-photo">
+            <RecipePhoto key={panel.recipe.id} recipeId={panel.recipe.id} title={detailedRecipe.title} variant="detail" />
+          </View>}
+          <View testID="recipe-detail-steps">
+            <Section title={t("menus.stepsTitle")} />
+            {detailedRecipe.steps.map((step, index) => <View key={index} style={styles.step}><Text style={styles.stepNumber}>{formatNumber(index + 1)}</Text><Text style={[ui.body, { flex: 1 }]}>{step}</Text></View>)}
+          </View>
+          <View testID="recipe-detail-safety" style={{ gap: 3, marginTop: 10 }}>
+            {!!detailedRecipe.editorialNotes?.length && <View testID="recipe-editorial-notes">
+              <Notice title={t('catalogV83Ui.editorialTitle')} text={detailedRecipe.editorialNotes.join('\n\n')} />
+            </View>}
+            <Notice title={t("menus.allergensTitle")} text={detailedRecipe.allergenNote} />
+          </View>
         </> : panel?.kind === 'proposal' ? <>
           <View style={{ gap: 12 }}>
             <Text style={ui.body}>{t(journey ? 'variableMenus.proposalHelpDraft' : 'variableMenus.proposalHelp')}</Text>
@@ -565,6 +585,9 @@ function Choice({ label, a11y, selected, disabled, onPress }: { label: string; a
 
 const styles = StyleSheet.create({
   recipeMetadata: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', gap: 8 },
+  recipeServingsCard: { backgroundColor: c.neutral, gap: 2, marginTop: 18, paddingHorizontal: 12, paddingVertical: 8 },
+  recipeServingsRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
+  recipePeople: { fontFamily: f.bold, fontSize: 21, lineHeight: 29, color: c.primary, minWidth: 30, textAlign: 'center' },
   flowTitle: { fontFamily: f.extra, color: c.ink, fontSize: 25, lineHeight: 33, letterSpacing: -.6, marginBottom: 14 },
   pageTitle: { fontFamily: f.extra, color: c.ink, fontSize: 26, lineHeight: 34, letterSpacing: -.6, marginTop: 24, marginBottom: 16 },
   sectionChoices: { flexDirection: 'row', gap: 8 },
@@ -589,6 +612,6 @@ const styles = StyleSheet.create({
   reviewCard: { marginTop: 12, padding: 12 }, ingredientSummary: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }, includeRow: { minHeight: 48, minWidth: 150, flex: 1, flexDirection: 'row', alignItems: 'center', gap: 11 }, check: { width: 28, height: 28, borderRadius: 9, borderWidth: 1.5, borderColor: '#748268', alignItems: 'center', justifyContent: 'center' },
   reviewGroup: { marginBottom: 16 }, groupHeading: { borderRadius: 16, padding: 14, gap: 7 }, groupTitle: { fontFamily: f.bold, fontSize: 18, lineHeight: 26, color: c.deep },
   detailAction: { minHeight: 44, minWidth: 44, paddingHorizontal: 4, justifyContent: 'center', alignItems: 'center' }, duplicate: { padding: 12, borderRadius: 12, backgroundColor: c.neutral, gap: 10 },
-  ingredientLine: { paddingVertical: 13, paddingHorizontal: 12, borderWidth: 1, borderColor: c.line, borderRadius: 14, marginBottom: 8, backgroundColor: c.surface, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', gap: 8 },
+  ingredientLine: { minHeight: 60, paddingVertical: 9, paddingHorizontal: 12, borderWidth: 1, borderColor: c.line, borderRadius: 16, marginBottom: 8, backgroundColor: c.surface, gap: 1 },
   step: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, marginBottom: 17 }, stepNumber: { fontFamily: f.bold, color: c.primary, fontSize: 16, lineHeight: 24, minWidth: 22 },
 });

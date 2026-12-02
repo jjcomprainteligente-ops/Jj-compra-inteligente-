@@ -815,3 +815,23 @@ Sobre 6a79b73 se corrigen las vistas 04/05 existentes: plan y todos sus platos a
 ### 02/12/2026 · Menús/Ahorro · publicación y auditoría de pareja cerradas
 
 Fuente `7024391`, PR #39 sobre #38 y ambas CI correctas. 160 casos locales y 60 publicados pasan en cuatro idiomas, Chromium y WebKit375/430; 319 recursos HTTPS y cinco auxiliares 404. 438 inputs de fuente intactos; 436/438 iguales a la entrega anterior y 432/438 en la pareja. Se preservan datos, fotos, originales, marca, siete documentos y fences históricos. Escaneo completo: 17 avisos conocidos por nombres locales, cero hallazgos sin resolver; delta sin avisos. Auditoría independiente sin bloqueantes de producto. Verificación Node/TLS explícita; nativo, resto de vistas y aceptación estética pendientes. Alias personal actualizado automáticamente por la plataforma; dominio principal continúa en producción histórica, sin promoción o asignación manual solicitada. Acceso hasta 03/12/2026 09:02:30 UTC solo en conversación. B08.4 no iniciado. [Informe final](MAESTRO/CORRECCION_VISUAL_MENUS_AHORRO_2026-12-02.md).
+
+
+### 02/12/2026 · Receta y Perfil · comprobación en curso
+
+Entrega acotada sobre 6eafc44: raciones e ingredientes antes de foto completa; cinco accesos principales de Perfil y preferencias conservadas. Sin cambios de datos, callbacks, servicios o dependencias. Se muestran notas legacy ya existentes/traducidas antes excluidas por ID. RecipePhoto y FlowPage intactos. Export/tipos pasan, 308 recursos preservados; matriz 96 y regresiones en ejecución. CI y staging pendientes; B08.4 no iniciado. [Informe](MAESTRO/CORRECCION_VISUAL_RECETA_PERFIL_2026-12-02.md).
+
+
+### 02/12/2026 · Receta/Perfil · validación local consolidada
+
+196 casos locales lógicos: matriz visual 96 (60 regresiones sin cambios + 36 nuevas repetidas), recorrido 60 y privacidad 40. La primera corrida 95/96 conserva el fallo del detector: espacio colapsado de WebKit, sin glifos recortados. Se corrige solo el test con el mismo límite de 1 px, sin cambiar la UI. Los 438 inputs y 308 recursos siguen iguales al build; tipos correctos. CI y staging finales pendientes. [Trazabilidad](../design/visual-recipe-profile/reports/local-preparation.json).
+
+
+## 02/12/2026 · Continuación PR #40 conforme a REV3
+
+Se mantiene exclusivamente receta/Perfil en la rama existente, sin fusión, producción ni B08.4. CI del checkpoint ccc67bf exige Expo58.1.1 y expo-location58.0.24; se aplican esos dos parches directos dentro de SDK58 con su lock npm revisado. Metro0.88.1 es requisito transitivo del proveedor, por lo que la reutilización de las 196 pruebas locales dependerá de comparar el export. Instalación limpia/compatibilidad/tipos/unitarias/audit/build/CI y publicación verificada siguen como controles obligatorios. Se completarán solo las dos capturas de Inicio móviles emuladas que faltan. La auditoría completa anterior conserva fecha y alcance. [REV3](MAESTRO/fuentes/JJ_PLAN_CODEX_2026-12-02_REV3.md).
+
+
+## 02/12/2026 · Cierre técnico PR #40 conforme a REV3
+
+Fuente `c1a2a2dce827d326161794a144668a1f1008f498` en GitHub y ambas CI correctas. Parche mínimo directo Expo 58.1.1/location 58.0.24 con Metro 0.88.1 transitivo revisado; tipos, 2.711 unitarias, 178 Python, consulta npm sin avisos y export correctos. Bundle cambiado: 196 casos ejecutados sobre esta fuente (96 visuales/60 recorridos/40 privacidad),sin transferir los PASS del checkpoint anterior. Staging `dpl_AvfJMhkHPE2sJxZUBjiu4KSMPHRf` READY, 36 casos publicados/84 capturas, 4 idiomas/319 recursos y 5 auxiliares 404; configuración/protección y producción canónica preservadas,alias personal de staging asignado automáticamente. Acceso temporal por conversación hasta `2026-12-03T20:29:59Z`. Dos capturas Home 375×812 CSS/es/mismo SHA y fixture en emulación iPhone-WebKit/Android-Chromium PASS. Alcance visual/técnico acotado: recetas/fotos/7 documentos conservados, 434/438 inputs PR #39 idénticos. Cierre del delta sin auditoría general repetida. Main sin fusionar; aceptación estética/física/nativa separada y pendiente. B08.4 candidato posterior, sin iniciar. [Informe](MAESTRO/CORRECCION_VISUAL_RECETA_PERFIL_2026-12-02.md).

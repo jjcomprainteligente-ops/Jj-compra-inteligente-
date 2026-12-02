@@ -1,0 +1,41 @@
+{
+  "recordedAt": "2026-12-02T21:16:10.364063+00:00",
+  "status": "COMPATIBLE_PATCH_LOCAL_MANDATORY_CHECKS_PASSED_NEW_BUNDLE_REGRESSIONS_PENDING",
+  "checkpointCommit": "ccc67bf4e4577c80a5c1a90c044c06f7a6b7a04d",
+  "directPatches": {
+    "expo": [
+      "58.1.0",
+      "58.1.1"
+    ],
+    "expo-location": [
+      "58.0.23",
+      "58.0.24"
+    ]
+  },
+  "requiredMetro": [
+    "0.87.1",
+    "0.88.1"
+  ],
+  "cleanInstall": "npm ci --ignore-scripts --no-audit --fund=false",
+  "compatibilityExitCode": 0,
+  "typecheckExitCode": 0,
+  "unitTests": 2711,
+  "unitFiles": 50,
+  "dependencyAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "exportExitCode": 0,
+  "exportFileCount": 311,
+  "unchangedAssets": 308,
+  "bundleBytesIdentical": false,
+  "oldBundle": "_expo/static/js/web/index-1889e7c3ad2af95b05e6b86fe0eae66c.js",
+  "newBundle": "_expo/static/js/web/index-452ec8c2ae6516fa05f307150348e0b8.js",
+  "reusedOriginal196AsNewBuildPass": false,
+  "necessaryRegressionDecision": "Full 96 visual + 60 purchase journeys +40 privacy on the changed Metro bundle. Prior196 retained as historical evidence, no UI/domain edits.",
+  "nativeOrPhysicalValidated": false
+}

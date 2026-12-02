@@ -1,0 +1,310 @@
+{
+  "captureEquivalence": {
+    "status": "PASSED",
+    "sourceCommit": "c1a2a2dce827d326161794a144668a1f1008f498",
+    "deployment": "dpl_AvfJMhkHPE2sJxZUBjiu4KSMPHRf",
+    "checkedAt": "2026-12-02T21:38:55.071312+00:00",
+    "captures": [
+      {
+        "capture": "es-JJ-E03-001-first-view.png",
+        "project": "webkit-375",
+        "sha256": "07525b2100f7752fa3b4c55c11724a03354e27347d2a149029307d84f9d02f90",
+        "localAndStagingBytesIdentical": true
+      },
+      {
+        "capture": "es-JJ-E03-001-complete-photo.png",
+        "project": "webkit-375",
+        "sha256": "6434ef24a405b5815ffbba0ac9419c375d21d7df0b510f0ae7e8a9fe3a0f4ad0",
+        "localAndStagingBytesIdentical": true
+      },
+      {
+        "capture": "es-profile-first-view.png",
+        "project": "webkit-375",
+        "sha256": "424b5d3377351eb82c4d4e243626ff72341e2baacfa6c15a776be4080bf5b855",
+        "localAndStagingBytesIdentical": true
+      }
+    ]
+  },
+  "hostedInterruptedAttempt": {
+    "completedResults": false,
+    "logsPreserved": true,
+    "sameDeploymentResumed": true,
+    "localTestsNotRepeated": true
+  },
+  "schemaVersion": 1,
+  "status": "TECHNICAL_DELIVERY_VERIFIED_OWNER_VISUAL_AND_PHYSICAL_PENDING",
+  "recordedAt": "2026-12-02T21:41:05.874762+00:00",
+  "source": {
+    "commit": "c1a2a2dce827d326161794a144668a1f1008f498",
+    "tree": "33d165ab7c464703efce3835495cd25ad3b47abc",
+    "branch": "codex/visual-v2-receta-perfil-2026-12-02"
+  },
+  "local": {
+    "status": "PASSED",
+    "recordedAt": "2026-12-02T21:29:01.733014+00:00",
+    "source": {
+      "commit": "c1a2a2dce827d326161794a144668a1f1008f498",
+      "tree": "33d165ab7c464703efce3835495cd25ad3b47abc",
+      "branch": "codex/visual-v2-receta-perfil-2026-12-02"
+    },
+    "appInputs": 438,
+    "unchangedInputsFromPR39": 434,
+    "bundleChangedByRequiredSDKPatch": true,
+    "reusedPrior196AsNewBuildPass": false,
+    "freshBrowserCases": 196,
+    "reports": {
+      "sdk-visual": {
+        "stats": {
+          "startTime": "2026-12-02T21:17:03.849Z",
+          "duration": 697570.6900000001,
+          "expected": 96,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "projects": [
+          "chromium-desktop",
+          "webkit-375",
+          "webkit-430"
+        ],
+        "singleRun": true,
+        "reportSha256": "efbbc0cb30491d71b96ec1818b9b5fa0ff39061964d70e377dd2b4379b3455bd",
+        "pngAttachments": 205
+      },
+      "sdk-journey": {
+        "stats": {
+          "startTime": "2026-12-02T21:17:02.167Z",
+          "duration": 580014.1900000001,
+          "expected": 60,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "projects": [
+          "chromium-desktop",
+          "webkit-375",
+          "webkit-430"
+        ],
+        "singleRun": true,
+        "reportSha256": "3ced2aa3f28cc6f09eb14297e4305bc38feb8c9581e807c77f537f0cbf28b930",
+        "pngAttachments": 140
+      },
+      "sdk-privacy": {
+        "stats": {
+          "startTime": "2026-12-02T21:19:05.566Z",
+          "duration": 294225.596,
+          "expected": 40,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "projects": [
+          "desktop",
+          "mobile"
+        ],
+        "singleRun": true,
+        "reportSha256": "951066d44f74f0b0a7a3a5b7a8b84724a6a0df79758f53486c1e8ba7979a69e0",
+        "pngAttachments": 0
+      }
+    },
+    "twoComparableHomeCaptures": {
+      "status": "PASS",
+      "viewportCSS": {
+        "width": 375,
+        "height": 812
+      },
+      "scale": 2,
+      "language": "es",
+      "engines": [
+        "webkit",
+        "chromium"
+      ],
+      "physicalDevices": false,
+      "sameStorageSha256": "05d90398b137a27e89c09d452d8421392a98dad924f108f7aed6ad5cc0034d3e",
+      "captures": [
+        {
+          "profile": "iphone-webkit",
+          "engine": "webkit",
+          "engineVersion": "27.2",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 375,
+            "height": 812
+          },
+          "deviceScaleFactor": 2,
+          "isMobile": true,
+          "hasTouch": true,
+          "capturedAt": "2026-12-02T21:17:45.185Z",
+          "screenshotSha256": "fc7a6035d9d208510e2e41a36b3bcd08db18684d304fdae1a20d5a4859d06f52"
+        },
+        {
+          "profile": "android-chromium",
+          "engine": "chromium",
+          "engineVersion": "154.0.8037.57",
+          "userAgent": "Mozilla/5.0 (Linux; Android 11; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Mobile Safari/537.36",
+          "viewport": {
+            "width": 375,
+            "height": 812
+          },
+          "deviceScaleFactor": 2,
+          "isMobile": true,
+          "hasTouch": true,
+          "capturedAt": "2026-12-02T21:17:52.065Z",
+          "screenshotSha256": "b8b699176b28f4d6506929c7239459dbf79f6a9a1d459be0f3fea1486c5ec473"
+        }
+      ]
+    },
+    "mandatoryChecks": {
+      "cleanInstallExitCode": 0,
+      "compatibilityExitCode": 0,
+      "typecheckExitCode": 0,
+      "unitTests": 2711,
+      "unitFiles": 50,
+      "exportExitCode": 0,
+      "dependencyAudit": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "sourceDeltaSecretFindings": 0
+    },
+    "ci": [
+      {
+        "conclusion": "success",
+        "databaseId": 46972559071,
+        "event": "pull_request",
+        "headSha": "c1a2a2dce827d326161794a144668a1f1008f498",
+        "status": "completed",
+        "url": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/actions/runs/46972559071",
+        "workflowName": "Checks"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 46972543622,
+        "event": "push",
+        "headSha": "c1a2a2dce827d326161794a144668a1f1008f498",
+        "status": "completed",
+        "url": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/actions/runs/46972543622",
+        "workflowName": "Checks"
+      }
+    ],
+    "unchangedAssets": 308,
+    "sourceTestsUnchanged": true,
+    "nativeOrPhysicalValidated": false,
+    "limits": [
+      "Owner visual acceptance pending",
+      "Physical iPhone/Android and native signed distribution pending",
+      "No main merge, production promotion or B08.4"
+    ]
+  },
+  "published": {
+    "sourceCommit": "c1a2a2dce827d326161794a144668a1f1008f498",
+    "sourceTree": "33d165ab7c464703efce3835495cd25ad3b47abc",
+    "sourceBranch": "codex/visual-v2-receta-perfil-2026-12-02",
+    "id": "dpl_AvfJMhkHPE2sJxZUBjiu4KSMPHRf",
+    "url": "jj-compra-inteligente-83uzcbejy-cmj2hwhc6b-1051.vercel.app",
+    "target": "staging",
+    "state": "READY",
+    "shareExpiryUTC": "2026-12-03T20:29:59Z",
+    "ciCheckRuns": [
+      {
+        "conclusion": "success",
+        "databaseId": 46972559071,
+        "event": "pull_request",
+        "headSha": "c1a2a2dce827d326161794a144668a1f1008f498",
+        "status": "completed",
+        "url": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/actions/runs/46972559071",
+        "workflowName": "Checks"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 46972543622,
+        "event": "push",
+        "headSha": "c1a2a2dce827d326161794a144668a1f1008f498",
+        "status": "completed",
+        "url": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/actions/runs/46972543622",
+        "workflowName": "Checks"
+      }
+    ],
+    "assembly": {
+      "publicFiles": 313,
+      "all313HashesAndBytesEqualToTestedPackage": true,
+      "bundleDecodedSha256": "6a61b355a93d79933c9de4ed4b0115a25fa382ba9f6e6038b4bd79f7e6810558"
+    },
+    "verification": {
+      "assets": {
+        "exitCode": 0,
+        "languages": 4,
+        "resourceChecks": 319,
+        "errors": 0
+      },
+      "visual": {
+        "exitCode": 0,
+        "passed": 36,
+        "unexpected": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "languages": [
+          "de",
+          "en",
+          "es",
+          "fr"
+        ],
+        "projects": [
+          "chromium-desktop",
+          "webkit-375",
+          "webkit-430"
+        ],
+        "captures": 84,
+        "recipeCases": 24,
+        "profileCases": 12,
+        "originalCasesUnchanged": true,
+        "expectTimeoutSeconds": 25,
+        "transportAttachments": 36,
+        "verifiedContexts": 36
+      },
+      "privateBoundary": {
+        "exitCode": 0,
+        "auxiliaryPaths404": 5,
+        "authenticatedIndexBytesVerified": true
+      },
+      "applicationInputs": {
+        "count": 438,
+        "allHashesStillMatch": true
+      },
+      "deploymentScope": {
+        "target": "staging",
+        "projectConfigurationPreserved": true,
+        "productionAliasStillHistorical": true,
+        "productionDeployment": "dpl_8V7A8qAdyCukCV7ug5pYYUqo4mF3",
+        "explicitPromotionCalls": 0,
+        "manualAliasMutationCalls": 0,
+        "stagingAliasAssignedAutomatically": "jj-compra-inteligente-cmj2hwhc6b-1051.vercel.app",
+        "getProjectTargetsExposedByConnector": false
+      },
+      "temporaryAccessValuesInTextEvidence": false,
+      "browserTraces": "off"
+    },
+    "originalVisualTests": [
+      {
+        "file": "tests/visual-fidelity/recipe-profile.spec.ts",
+        "sha256": "755131022197dc09ddcb425dbdb52293b2a82aef239c1c27bfbd9a7d15291ae1"
+      }
+    ],
+    "method": "Node HTTPS validates inherited proxy/CA and bundle SHA256; exact decoded hosted bodies are bridged into Chromium/WebKit. No TLS bypass or trust-store mutation.",
+    "limits": [
+      "Browser native TLS and Brotli decoding are not exercised by the bridge",
+      "No physical iPhone or native app validation",
+      "No claim of fidelity across all sixteen canonical screens"
+    ],
+    "verifiedAt": "2026-12-02T21:40:41.604700+00:00"
+  },
+  "priorLogical196EvidencePreserved": "local-preparation.json",
+  "sdkPatchEvidence": "sdk-patch.json",
+  "wholeMVPFinished": false,
+  "mainMerged": false,
+  "nextBlockStarted": false
+}
