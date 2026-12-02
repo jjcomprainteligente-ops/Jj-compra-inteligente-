@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "status": "LOCAL_LOGICAL_MATRIX_VERIFIED_CI_AND_PUBLICATION_PENDING",
+  "recordedAt": "2026-12-02T15:54:44.444254+00:00",
+  "baselineCommit": "6eafc44a372ea452e5df2fa1414e3f01ff21a862",
+  "initialProductCommit": "286e9a7cb26b035d006dfa070c230a56a80cb979",
+  "logicalVisualMatrix": {
+    "passed": 96,
+    "previousUnchangedCases": 60,
+    "freshRecipeProfileCases": 36,
+    "unexpected": 0,
+    "skipped": 0
+  },
+  "visualRunMethod": "custom logical verification matrix; not a single Playwright run",
+  "initialVisualStats": {
+    "startTime": "2026-12-02T15:37:37.853Z",
+    "duration": 582580.162,
+    "expected": 95,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "freshRecipeProfileStats": {
+    "startTime": "2026-12-02T15:49:43.526Z",
+    "duration": 179871.36800000002,
+    "expected": 36,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "journey": {
+    "startTime": "2026-12-02T15:37:37.439Z",
+    "duration": 453292.001,
+    "expected": 60,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "privacy": {
+    "startTime": "2026-12-02T15:47:21.456Z",
+    "duration": 121386.753,
+    "expected": 40,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "typecheckExitCode": 0,
+  "appInputsStillMatchBuild": 438,
+  "correctedSpecSha256": "755131022197dc09ddcb425dbdb52293b2a82aef239c1c27bfbd9a7d15291ae1",
+  "assetsPreserved": {
+    "exportAssets": 308,
+    "allHashesIdenticalToPreviousPreview": true,
+    "logoSha256": "ab7813942787048ff9a37ef86bce0b45bcf6e4a739e7427e679028e008c57596"
+  },
+  "dependencyAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "secretScan": {
+    "deltaFindings": 0,
+    "fullPriorPairAuditPreserved": true,
+    "newHistoryScanClaimed": false
+  },
+  "geometryCorrection": {
+    "initial": "german-geometry.json",
+    "visibleGlyphs": "german-glyph-geometry.json",
+    "visibleGlyphOverflows": [],
+    "correction": "Check non-whitespace glyph ranges when a whole-line Range exceeds the original 1px bound; no UI or export change"
+  },
+  "ownerDataUsed": false,
+  "nativeOrPhysicalValidated": false,
+  "limits": [
+    "Source CI and protected preview verification pending",
+    "No all16-screen visual acceptance or native validation"
+  ]
+}

@@ -63,8 +63,19 @@ async function metrics(locator: Locator) {
     while ((node = walker.nextNode())) {
       if (!node.textContent?.trim()) continue;
       const range = document.createRange(); range.selectNodeContents(node);
-      for (const rect of range.getClientRects()) if (rect.width > 0 && rect.height > 0 &&
-        (rect.left < box.left - 1 || rect.right > box.right + 1 || rect.top < box.top - 1 || rect.bottom > box.bottom + 1)) clipping.push(node.textContent);
+      const outside = (rect: DOMRect) => rect.width > 0 && rect.height > 0 &&
+        (rect.left < box.left - 1 || rect.right > box.right + 1 || rect.top < box.top - 1 || rect.bottom > box.bottom + 1);
+      if (!Array.from(range.getClientRects()).some(outside)) continue;
+      // WebKit can include collapsed end-of-line whitespace beyond a text box.
+      // Keep the 1px bound strict for visible glyphs; an invisible space is not
+      // clipped text and must not hide a genuine overflowing letter.
+      let clipped = false;
+      for (let index = 0; index < node.textContent.length && !clipped; index++) {
+        if (!node.textContent[index].trim()) continue;
+        const glyph = document.createRange(); glyph.setStart(node, index); glyph.setEnd(node, index + 1);
+        clipped = Array.from(glyph.getClientRects()).some(outside);
+      }
+      if (clipped) clipping.push(node.textContent);
     }
     return { top: box.top, bottom: box.bottom, left: box.left, right: box.right, width: box.width, height: box.height, clipping };
   });

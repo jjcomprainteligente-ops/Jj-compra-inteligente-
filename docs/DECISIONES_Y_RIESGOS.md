@@ -826,3 +826,8 @@ Fuente `7024391`, PR #39 sobre #38 y ambas CI correctas. 160 casos locales y 60 
 ### 02/12/2026 · Receta y Perfil · comprobación en curso
 
 Entrega acotada sobre 6eafc44: raciones e ingredientes antes de foto completa; cinco accesos principales de Perfil y preferencias conservadas. Sin cambios de datos, callbacks, servicios o dependencias. Se muestran notas legacy ya existentes/traducidas antes excluidas por ID. RecipePhoto y FlowPage intactos. Export/tipos pasan, 308 recursos preservados; matriz 96 y regresiones en ejecución. CI y staging pendientes; B08.4 no iniciado. [Informe](MAESTRO/CORRECCION_VISUAL_RECETA_PERFIL_2026-12-02.md).
+
+
+### 02/12/2026 · Receta/Perfil · validación local consolidada
+
+196 casos locales lógicos: matriz visual 96 (60 regresiones sin cambios + 36 nuevas repetidas), recorrido 60 y privacidad 40. La primera corrida 95/96 conserva el fallo del detector: espacio colapsado de WebKit, sin glifos recortados. Se corrige solo el test con el mismo límite de 1 px, sin cambiar la UI. Los 438 inputs y 308 recursos siguen iguales al build; tipos correctos. CI y staging finales pendientes. [Trazabilidad](../design/visual-recipe-profile/reports/local-preparation.json).

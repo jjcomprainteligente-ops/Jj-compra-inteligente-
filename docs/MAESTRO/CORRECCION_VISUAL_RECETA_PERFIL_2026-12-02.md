@@ -1,6 +1,6 @@
 # Corrección visual · Detalle de receta y Perfil · 02/12/2026
 
-**En verificación local.** Continúa la app existente sobre `6eafc44a372ea452e5df2fa1414e3f01ff21a862` / PR #39. La auditoría completa de la pareja visual anterior permanece cerrada con sus pruebas y alcance; esta entrega abre otro ajuste acotado y no inicia B08.4.
+**Comprobada localmente; CI y publicación pendientes.** Continúa la app existente sobre `6eafc44a372ea452e5df2fa1414e3f01ff21a862` / PR #39. La auditoría completa de la pareja visual anterior permanece cerrada con sus pruebas y alcance; esta entrega abre otro ajuste acotado y no inicia B08.4.
 
 ## Referencias y cambios
 
@@ -27,3 +27,12 @@ Exportación desde caché limpia, estabilidad de los 438 inputs y tipos pasan. L
 Las capturas y recibos permanecen privados en `scratch/jj-visual-v2-receta-perfil-2026-12-02/`; los tokens y trazas no se incorporan a Git. Seis capturas before/after-root 375/430 usan exactamente el mismo estado. [Guía de evidencia](../../design/visual-recipe-profile/README.md).
 
 Matriz final, CI y staging pendientes en este checkpoint. No equivale a aprobación estética del propietario o a igualdad píxel a píxel. Las fotos reales, ingredientes completos, avisos y controles funcionales explican diferencias con los ejemplos de maqueta. Las demás vistas, lectores físicos, texto grande del sistema, teclado/safe areas y distribución firmada continúan pendientes.
+
+
+## Resultado local y corrección del oráculo
+
+La compilación de la interfaz, sus 438 inputs y los 308 recursos se mantienen idénticos durante las pruebas. Resultado visual lógico: **96 casos** = 60 regresiones anteriores comprobadas en la primera corrida + 36 casos nuevos repetidos íntegramente tras corregir su detector. No se presenta como una única corrida Playwright. Los 60 recorridos de compra y los 40 casos de privacidad pasan por separado; total lógico local de 196 casos. Tipos correctos. [Trazabilidad local](../../design/visual-recipe-profile/reports/local-preparation.json).
+
+El primer informe 96 se conserva con 95 pasadas y un fallo en DE430: WebKit asignó un rectángulo de 395,93 píxeles a una línea con espacio colapsado, frente a 394 de su contenedor. La medición de caracteres visibles dio cero glifos desbordados. El detector mantiene la tolerancia de 1 píxel y, si un Range global desborda, comprueba los glifos no blancos. No se cambió producto ni export para satisfacer el test. Las 36 nuevas pasan sin fallos, omisiones o intermitencias; se reutilizan únicamente las 60 regresiones cuyos archivos y código exportado no cambiaron. Las capturas usadas para comparar proceden de estados QA equivalentes, con seis imágenes anteriores y 205 posteriores verificadas.
+
+La fuente inicial 286e9a7 contiene el producto; el siguiente commit incorpora el oráculo corregido y este resultado. El paquete público no cambia por esa corrección de pruebas. CI de la fuente final y staging continúan como gates de publicación.
