@@ -29,8 +29,12 @@ export interface ManualBasketComparison {
   readonly reasons: readonly ManualBasketComparisonReason[];
 }
 
+type ManualBasketComparisonInputError = {
+  readonly status: 'invalid-input'; readonly reason: ManualBasketComparisonInputIssue;
+};
+
 export type ManualBasketComparisonResult = ManualBasketComparison
-  | { readonly status: 'invalid-input'; readonly reason: ManualBasketComparisonInputIssue }
+  | ManualBasketComparisonInputError
   | { readonly status: 'numeric-limit' };
 
 const ISSUES = ['shape', 'requests', 'basis', 'needs', 'day', 'channel', 'confirmations'] as const;
@@ -54,7 +58,7 @@ function fields(input: unknown): Record<string, unknown> {
   return snapshot;
 }
 
-function confirmations(input: unknown, lineIds: ReadonlySet<string>): ReadonlySet<string> {
+function confirmations(input: unknown, lineIds: ReadonlySet<string>): readonly string[] {
   if (!Array.isArray(input) || Object.getPrototypeOf(input) !== Array.prototype) fail('confirmations');
   const length = Object.getOwnPropertyDescriptor(input, 'length');
   if (!length || !('value' in length) || !Number.isSafeInteger(length.value)
@@ -69,7 +73,7 @@ function confirmations(input: unknown, lineIds: ReadonlySet<string>): ReadonlySe
     if (typeof id !== 'string' || !lineIds.has(id) || confirmed.has(id)) fail('confirmations');
     confirmed.add(id);
   }
-  return confirmed;
+  return Object.freeze([...confirmed]);
 }
 
 function sameNeeds(first: BasketQuoteRequest, second: BasketQuoteRequest): boolean {
@@ -82,16 +86,9 @@ function sameNeeds(first: BasketQuoteRequest, second: BasketQuoteRequest): boole
   });
 }
 
-/**
- * Pure comparison of two detached manual reviews, with fresh single-store
- * calculations. Each target keeps its own declared postcode; days and channels
- * must agree. A generated `manual-store` ID is not proof of store identity, nor
- * are generated product IDs proof of equivalence. The caller must explicitly
- * review the visible establishment and product metadata, including independent
- * source observations, and discard attestations whenever either reviewed input
- * changes. This is not a verified market rank.
- */
-export function compareManualBasketRequests(input: unknown): ManualBasketComparisonResult {
+/** Detach the two reviews and their explicit confirmations before using their data. */
+export function readManualBasketComparisonInput(input: unknown):
+  { readonly status: 'valid'; readonly value: ManualBasketComparisonInput } | ManualBasketComparisonInputError {
   try {
     const value = fields(input);
     if (typeof value.differentStoresConfirmed !== 'boolean') fail('shape');
@@ -104,37 +101,57 @@ export function compareManualBasketRequests(input: unknown): ManualBasketCompari
     if (firstRequest.asOf !== secondRequest.asOf) fail('day');
     if (firstRequest.target.channel !== secondRequest.target.channel) fail('channel');
     const lineIds = new Set(firstRequest.lines.map(line => line.id));
-    let confirmedLineIds: ReadonlySet<string>;
+    let confirmedLineIds: readonly string[];
     try { confirmedLineIds = confirmations(value.confirmedLineIds, lineIds); }
     catch { fail('confirmations'); }
 
-    const first = quoteSingleStoreBasket(firstRequest);
-    const second = quoteSingleStoreBasket(secondRequest);
-    if (first.status === 'numeric-limit' || second.status === 'numeric-limit') {
-      return Object.freeze({ status: 'numeric-limit' });
-    }
-    // Both requests are detached, frozen reader outputs; keep a closed boundary
-    // if the single-store contract ever changes its validation requirements.
-    if (first.status !== 'calculated' || second.status !== 'calculated') fail('requests');
-
-    const reasons: ManualBasketComparisonReason[] = [];
-    if (confirmedLineIds.size !== lineIds.size) reasons.push('equivalence-unreviewed');
-    if (!value.differentStoresConfirmed) reasons.push('stores-unreviewed');
-    if (first.payableTotalCents === null) reasons.push('first-not-qualified');
-    if (second.payableTotalCents === null) reasons.push('second-not-qualified');
-
-    let outcome: ManualBasketComparison['outcome'] = 'not-comparable';
-    let differenceCents: number | null = null;
-    if (reasons.length === 0 && first.payableTotalCents !== null && second.payableTotalCents !== null) {
-      const difference = BigInt(first.payableTotalCents) - BigInt(second.payableTotalCents);
-      outcome = difference < 0n ? 'first-lower' : difference > 0n ? 'second-lower' : 'tie';
-      differenceCents = Number(difference < 0n ? -difference : difference);
-    }
-    // Single-store quotes are already deeply frozen and detached from inputs.
-    return Object.freeze({ status: 'compared', first, second, outcome, differenceCents,
-      reasons: Object.freeze(reasons) });
+    return Object.freeze({
+      status: 'valid',
+      value: Object.freeze({ first: firstRequest, second: secondRequest, confirmedLineIds,
+        differentStoresConfirmed: value.differentStoresConfirmed }),
+    });
   } catch (failure) {
     const reason = ISSUES.find(issue => failures[issue] === failure) ?? 'shape';
     return Object.freeze({ status: 'invalid-input', reason });
   }
+}
+
+/**
+ * Pure comparison of two detached manual reviews, with fresh single-store
+ * calculations. Each target keeps its own declared postcode; days and channels
+ * must agree. A generated `manual-store` ID is not proof of store identity, nor
+ * are generated product IDs proof of equivalence. The caller must explicitly
+ * review the visible establishment and product metadata, including independent
+ * source observations, and discard attestations whenever either reviewed input
+ * changes. This is not a verified market rank.
+ */
+export function compareManualBasketRequests(input: unknown): ManualBasketComparisonResult {
+  const parsed = readManualBasketComparisonInput(input);
+  if (parsed.status !== 'valid') return parsed;
+  const { first: firstRequest, second: secondRequest, confirmedLineIds, differentStoresConfirmed } = parsed.value;
+  const first = quoteSingleStoreBasket(firstRequest);
+  const second = quoteSingleStoreBasket(secondRequest);
+  if (first.status === 'numeric-limit' || second.status === 'numeric-limit') {
+    return Object.freeze({ status: 'numeric-limit' });
+  }
+  if (first.status !== 'calculated' || second.status !== 'calculated') {
+    return Object.freeze({ status: 'invalid-input', reason: 'requests' });
+  }
+
+  const reasons: ManualBasketComparisonReason[] = [];
+  if (confirmedLineIds.length !== firstRequest.lines.length) reasons.push('equivalence-unreviewed');
+  if (!differentStoresConfirmed) reasons.push('stores-unreviewed');
+  if (first.payableTotalCents === null) reasons.push('first-not-qualified');
+  if (second.payableTotalCents === null) reasons.push('second-not-qualified');
+
+  let outcome: ManualBasketComparison['outcome'] = 'not-comparable';
+  let differenceCents: number | null = null;
+  if (reasons.length === 0 && first.payableTotalCents !== null && second.payableTotalCents !== null) {
+    const difference = BigInt(first.payableTotalCents) - BigInt(second.payableTotalCents);
+    outcome = difference < 0n ? 'first-lower' : difference > 0n ? 'second-lower' : 'tie';
+    differenceCents = Number(difference < 0n ? -difference : difference);
+  }
+  // Single-store quotes are already deeply frozen and detached from inputs.
+  return Object.freeze({ status: 'compared', first, second, outcome, differenceCents,
+    reasons: Object.freeze(reasons) });
 }

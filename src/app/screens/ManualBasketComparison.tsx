@@ -5,9 +5,11 @@ import type { BasketQuote, BasketQuoteRequest } from '../../domain/basketQuoteCo
 import { expenseToday } from '../../domain/expenses';
 import type { ManualBasketBinding } from '../../domain/manualBasket';
 import { compareManualBasketRequests, type ManualBasketComparison as Comparison } from '../../domain/manualBasketComparison';
+import { planManualBasketSplit, type ManualBasketSplitResult } from '../../domain/manualBasketSplit';
 import type { PriceObservation } from '../../domain/priceObservations';
 import { useI18n } from '../../i18n/LanguageProvider';
 import { Button, Card, Notice, Pill, Section, c, f, ui } from '../components/ui';
+import { ManualBasketSplitPlan } from './ManualBasketSplitPlan';
 
 /** A detached in-memory review. The validated request is already deeply frozen. */
 export interface ManualBasketSnapshot {
@@ -69,6 +71,8 @@ export function ManualBasketComparison({ first, second, sourceSignature, verifyF
   const [confirmedLineIds, setConfirmedLineIds] = useState<string[]>([]);
   const [storesConfirmed, setStoresConfirmed] = useState(false);
   const [comparison, setComparison] = useState<Comparison | null>(null);
+  const [split, setSplit] = useState<Extract<ManualBasketSplitResult, { status: 'planned' }> | null>(null);
+  const [splitError, setSplitError] = useState('');
   const [error, setError] = useState('');
   const [checking, setChecking] = useState(false);
   const mounted = useRef(true);
@@ -90,12 +94,17 @@ export function ManualBasketComparison({ first, second, sourceSignature, verifyF
     stateContext.current = { first, second, sourceSignature };
     ++revision.current; busy.current = false; setChecking(false);
     setConfirmedLineIds([]); setStoresConfirmed(false); setComparison(null); setError('');
+    setSplit(null); setSplitError('');
   }, [first, second, sourceSignature]);
 
-  const clearComparison = () => { ++revision.current; busy.current = false; setChecking(false); setComparison(null); setError(''); };
-  const compare = async () => {
+  const clearComparison = () => {
+    ++revision.current; busy.current = false; setChecking(false);
+    setComparison(null); setError(''); setSplit(null); setSplitError('');
+  };
+  const calculate = async (action: 'compare' | 'split') => {
     if (busy.current) return;
-    clearComparison();
+    if (action === 'compare') clearComparison();
+    else { setSplit(null); setSplitError(''); }
     busy.current = true; setChecking(true);
     const generation = revision.current;
     const day = expenseToday();
@@ -110,8 +119,19 @@ export function ManualBasketComparison({ first, second, sourceSignature, verifyF
       if (destination(first) === destination(second)) { setError('comp.error.sameDestination'); return; }
       const firstIds = new Set(first.bindings.map(binding => binding.observationId));
       if (second.bindings.some(binding => firstIds.has(binding.observationId))) { setError('comp.error.reusedObservation'); return; }
-      const result = compareManualBasketRequests({ first: first.request, second: second.request,
-        confirmedLineIds, differentStoresConfirmed: storesConfirmed });
+      const request = { first: first.request, second: second.request,
+        confirmedLineIds, differentStoresConfirmed: storesConfirmed };
+      if (action === 'split') {
+        if (normalizeDestination(first.storeName) === normalizeDestination(second.storeName)) {
+          setSplitError('split.reason.stores'); return;
+        }
+        const result = planManualBasketSplit(request);
+        if (result.status === 'planned') setSplit(result);
+        else if (result.status === 'numeric-limit') setSplitError('split.reason.numericLimit');
+        else setSplitError(result.reason === 'stores-unreviewed' ? 'split.reason.stores' : 'split.reason.scope');
+        return;
+      }
+      const result = compareManualBasketRequests(request);
       if (result.status === 'compared') setComparison(result);
       else setError(result.status === 'numeric-limit' ? 'comp.error.numericLimit' : 'comp.error.invalidInput');
     } catch {
@@ -153,7 +173,8 @@ export function ManualBasketComparison({ first, second, sourceSignature, verifyF
     <CrossConfirmation testID="basket-stores-confirm" label={t('comp.storesConfirm')} checked={storesConfirmed} disabled={checking}
       onPress={() => { clearComparison(); setStoresConfirmed(value => !value); }} />
     {!!error && <View testID="basket-comparison-error"><Notice kind="error" title={t('comp.errorTitle')} text={t(error)} /></View>}
-    <Button testID="basket-compare" label={t(checking ? 'comp.checking' : 'comp.compare')} busy={checking} onPress={() => void compare()} />
+    <Button testID="basket-compare" label={t(checking && !comparison ? 'comp.checking' : 'comp.compare')}
+      disabled={checking} busy={checking && !comparison} onPress={() => void calculate('compare')} />
     {comparison && <View testID="basket-comparison-result" accessibilityLiveRegion="polite" style={styles.result}>
       <Card style={styles.summary}>
         <Pill label={t('basket.manualBadge')} tone="yellow" />
@@ -162,6 +183,14 @@ export function ManualBasketComparison({ first, second, sourceSignature, verifyF
         {comparison.reasons.map(reason => <Text key={reason} testID={`basket-comparison-reason-${reason}`} style={ui.note}>{t(`comp.reason.${reason}`)}</Text>)}
         <Text style={ui.note}>{t('comp.disclaimer')}</Text>
       </Card>
+      <Button testID={split ? 'basket-split-close' : 'basket-split-open'}
+        label={t(split ? 'split.close' : checking ? 'comp.checking' : 'split.open')}
+        expanded={split !== null} busy={checking} secondary icon={null}
+        onPress={() => { if (split) setSplit(null); else void calculate('split'); }} />
+      {!!splitError && <View testID="basket-split-error">
+        <Notice kind="error" title={t('comp.errorTitle')} text={t(splitError)} />
+      </View>}
+      {split && <ManualBasketSplitPlan plan={split} first={first} second={second} />}
     </View>}
   </View>;
 }

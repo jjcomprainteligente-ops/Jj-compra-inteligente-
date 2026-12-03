@@ -9,7 +9,7 @@ const evidence = process.env.JJ_BASKET_COMPARISON_EVIDENCE_DIR ?? path.join(
 
 export default defineConfig({
   testDir: './tests/basket-comparison',
-  testMatch: 'comparison.spec.ts',
+  testMatch: ['comparison.spec.ts', 'split.spec.ts'],
   fullyParallel: false,
   workers: 1,
   retries: 0,
