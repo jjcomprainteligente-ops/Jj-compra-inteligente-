@@ -1,0 +1,211 @@
+{
+  "status": "VERIFIED_ON_WEB_STAGING",
+  "recordedAt": "2026-12-03T21:45:45.840387+00:00",
+  "pullRequest": 41,
+  "source": {
+    "commit": "5334810fc8d3798b446ebb6eb85bc7dc7066f4b3",
+    "tree": "6bf90a79cb415f9efbd735d53300c3ea22b322cf",
+    "branch": "codex/b08-4-compra-repartida"
+  },
+  "local": {
+    "status": "PASS",
+    "sourceCommit": "5334810fc8d3798b446ebb6eb85bc7dc7066f4b3",
+    "sourceTree": "6bf90a79cb415f9efbd735d53300c3ea22b322cf",
+    "checkedAt": "2026-12-03T21:41:04.049442+00:00",
+    "appInputs": 441,
+    "exportFiles": 311,
+    "unchangedAssets": 308,
+    "unitTestsPassed": 2732,
+    "newSplitUnitTests": 21,
+    "typecheck": "passed by source CI",
+    "knownNpmVulnerabilities": 0,
+    "newDeltaSecretFindings": 0,
+    "splitPassed": 12,
+    "split": {
+      "stats": {
+        "startTime": "2026-12-02T21:55:13.071Z",
+        "duration": 187105.842,
+        "expected": 12,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportSha256": "e9db75b1ae1fb053a1de3978805233830eb5962b712c0854d511c145a6d1eebb"
+    },
+    "oneStorePassed": 3,
+    "oneStore": {
+      "stats": {
+        "startTime": "2026-12-02T21:55:40.853Z",
+        "duration": 69644.71100000001,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportSha256": "6ed446c97fc82546ed362b492c339e340e358170af9f4c8025c2e9a3ae47a879"
+    },
+    "comparisonTotal": 36,
+    "comparisonRecovered": 13,
+    "comparisonNewRun": 23,
+    "comparisonEvidenceSha256": "cdbcd2a38d1f482e9bb8f51dffff151c6864eccf0ed7e51875ff373dccd7b981",
+    "comparisonOriginalMethod": "Trace-free line reporter started each following case on a bounded one-worker run with retries zero and printed no failures. Every expected capture phase including final phases is preserved. No PASS transfer from a different build.",
+    "comparisonResumedCleanReportSha256": "511b76b270594098b3ec436ba05324cd83631c7e378211d170599cb900639109",
+    "comparisonFullMatrixOneRun": false,
+    "nativeOrPhysicalValidated": false,
+    "ci": [
+      {
+        "conclusion": "success",
+        "databaseId": 47206988881,
+        "event": "pull_request",
+        "headSha": "5334810fc8d3798b446ebb6eb85bc7dc7066f4b3",
+        "status": "completed",
+        "url": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/actions/runs/47206988881"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 46979716273,
+        "event": "push",
+        "headSha": "5334810fc8d3798b446ebb6eb85bc7dc7066f4b3",
+        "status": "completed",
+        "url": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/actions/runs/46979716273"
+      }
+    ]
+  },
+  "staging": {
+    "sourceCommit": "5334810fc8d3798b446ebb6eb85bc7dc7066f4b3",
+    "sourceTree": "6bf90a79cb415f9efbd735d53300c3ea22b322cf",
+    "sourceBranch": "codex/b08-4-compra-repartida",
+    "id": "dpl_AENEAhUHsUjzFKqgNixdeDWdvj7N",
+    "url": "jj-compra-inteligente-b5x3fwah9-cmj2hwhc6b-1051.vercel.app",
+    "target": "staging",
+    "state": "READY",
+    "shareExpiryUTC": "2026-12-04T20:43:21Z",
+    "ciCheckRuns": [
+      {
+        "conclusion": "success",
+        "databaseId": 47206988881,
+        "event": "pull_request",
+        "headSha": "5334810fc8d3798b446ebb6eb85bc7dc7066f4b3",
+        "status": "completed",
+        "url": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/actions/runs/47206988881"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 46979716273,
+        "event": "push",
+        "headSha": "5334810fc8d3798b446ebb6eb85bc7dc7066f4b3",
+        "status": "completed",
+        "url": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/actions/runs/46979716273"
+      }
+    ],
+    "assembly": {
+      "publicFiles": 313,
+      "all313HashesAndBytesEqualToTestedPackage": true,
+      "bundleDecodedSha256": "33426ba0b984b260b80835116f9b3d3b866876b76c8255be9c5ae8d3360d3448"
+    },
+    "verification": {
+      "assets": {
+        "exitCode": 0,
+        "languages": 4,
+        "resourceChecks": 319,
+        "errors": 0
+      },
+      "visual": {
+        "exitCode": 0,
+        "passed": 12,
+        "unexpected": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "languages": [
+          "de",
+          "en",
+          "es",
+          "fr"
+        ],
+        "projects": [
+          "chromium-desktop",
+          "webkit-375",
+          "webkit-430"
+        ],
+        "captures": 48,
+        "originalCasesUnchanged": true,
+        "expectTimeoutSeconds": 25,
+        "transportAttachments": 12,
+        "verifiedContexts": 12,
+        "coverage": [
+          0,
+          50,
+          100
+        ],
+        "goodsSubtotalCents": 520,
+        "applicationWrites": 0,
+        "requestsWhileOffline": 0,
+        "retailerCommandsInterceptedPerCase": 2
+      },
+      "privateBoundary": {
+        "exitCode": 0,
+        "auxiliaryPaths404": 5,
+        "authenticatedIndexBytesVerified": true
+      },
+      "applicationInputs": {
+        "count": 441,
+        "allHashesStillMatch": true
+      },
+      "deploymentScope": {
+        "target": "staging",
+        "projectConfigurationPreserved": true,
+        "productionAliasStillHistorical": true,
+        "productionDeployment": "dpl_8V7A8qAdyCukCV7ug5pYYUqo4mF3",
+        "explicitPromotionCalls": 0,
+        "manualAliasMutationCalls": 0,
+        "stagingAliasAssignedAutomatically": "jj-compra-inteligente-cmj2hwhc6b-1051.vercel.app",
+        "getProjectTargetsExposedByConnector": false
+      },
+      "temporaryAccessValuesInTextEvidence": false,
+      "browserTraces": "off"
+    },
+    "originalVisualTests": [
+      {
+        "file": "tests/basket-comparison/split.spec.ts",
+        "sha256": "0bb524c09a15f0f37b7cce964185f02fe5f6ae77c7235b076f3900bd4e0f64b9"
+      }
+    ],
+    "method": "Node HTTPS validates inherited proxy/CA and bundle SHA256; exact decoded hosted bodies are bridged into Chromium/WebKit. No TLS bypass or trust-store mutation.",
+    "limits": [
+      "Browser native TLS and Brotli decoding are not exercised by the bridge",
+      "No physical iPhone or native app validation",
+      "Synthetic isolated QA prices are not official commercial prices"
+    ],
+    "verifiedAt": "2026-12-03T21:45:26.882011+00:00"
+  },
+  "pairAudit": {
+    "sections": [
+      "whole-pack and coverage math",
+      "price scope and provenance",
+      "shared freshness and no writes",
+      "official links without list payload",
+      "four-language web accessibility and real captures",
+      "application assets and security delta"
+    ],
+    "sourceCoverage": {
+      "coveredFiles": 2153,
+      "uncoveredFiles": 0,
+      "newDeltaSecretFindings": 0,
+      "inheritedClassifiedStorageNamespaces": 17,
+      "secretFindingsUnresolved": 0,
+      "includesHistoryIgnoredFilesOrArchiveContents": false,
+      "receiptSha256": {
+        "jj-visual-v2-menus-ahorro-2026-12-01/secret-scan/snapshot-manifest.json": "e67b8215f440701ccdc1ae8eb3b41ad43666594d7e44ca5f53b0c3f116dc3221",
+        "jj-visual-v2-menus-ahorro-2026-12-01/delta-manifest.json": "a66d2b3225c813c47940bed3177a0961f4bb590265faef5dc35830f8c22cb9a6",
+        "jj-visual-v2-menus-ahorro-2026-12-01/closure-manifest.json": "3e93b0264345b0ff292122770139da33e03fbac9e645e0d0426c4bffe1a6be1a",
+        "jj-visual-v2-receta-perfil-2026-12-02/delta-manifest.json": "791d524c8e1897e47ebafe4d1a8ed5ccb99c2e994c3fda0462bec837c85bcee1",
+        "jj-visual-v2-receta-perfil-2026-12-02/delta-sdk-patch-manifest.json": "5c96f272c55e5576163bbb5bf9db122730dd5baedd753c562a4ef719a9c3766a",
+        "jj-visual-v2-receta-perfil-2026-12-02/closure-manifest.json": "44996370427d96faa4640b9acdb9575d0c9d168847411c6c07c4cf926338fcd0",
+        "jj-b08-4-compra-repartida-2026-12-02/delta-manifest.json": "1ec031cfc6c4dbf77644367871455784863aa14217592c6ee114ff96509b3562"
+      }
+    },
+    "criticalOrHighFindingsOpen": 0,
+    "physicalDeviceAcceptancePending": true,
+    "commercialDataVerificationPending": true
+  }
+}
