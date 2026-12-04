@@ -7,6 +7,7 @@ import {
   type Recipe, type ScaledIngredient,
 } from '../../domain/menus';
 import { defaultMenuFilters, filterRecipes, MenuFilterError } from '../../domain/menuFilters';
+import { reviewedV3Category } from '../../domain/recipeEditorialReview';
 import { recipePhotoStatus } from '../../domain/recipePhotos';
 import { createSavedMealPlan, validateSavedMealPlan, savedPlanRecipeIds, savedPlanIngredients, replaceSavedMeal, type SavedMealPlan } from '../../domain/savedMealPlan';
 import { DEFAULT_SAVED_MEALS, MAX_SAVED_MEALS, MIN_SAVED_MEALS } from '../../domain/mealPlanLimits';
@@ -391,10 +392,26 @@ export function MenuWorkspace({ initialSection = 'week', shopping, shoppingBusy,
           <Button label={t('menuFilters.reset')} testID="menu-catalog-reset" secondary disabled={busy}
             onPress={() => { setFilters(defaultMenuFilters()); setError(''); }} />
         </View>}
-        {visibleRecipes.slice(0, catalogLimit).map(recipe => <Pressable key={recipe.id} testID={'menu-catalog-recipe-' + recipe.id} accessibilityRole="button" accessibilityLabel={t('menus.recipeA11y', { title: localizedRecipe(recipe, t).title })}
-          disabled={busy} onPress={() => open({ kind: 'recipe', recipe })} style={styles.discoveryRow}>
-          {recipePhotoStatus(recipe.id) === 'DISPONIBLE' ? <RecipePhoto recipeId={recipe.id} title={localizedRecipe(recipe, t).title} variant="thumbnail" /> : <View style={styles.mealSymbol}><Utensils size={20} color={c.primary} strokeWidth={1.7} /></View>}<View style={{ flex: 1, gap: 4 }}><Text style={ui.strong}>{localizedRecipe(recipe, t).title}</Text><Text style={ui.note}>{recipeMeta(recipe, servings)}</Text></View><ChevronRight color={c.primary} size={18} />
-        </Pressable>)}
+        {visibleRecipes.slice(0, catalogLimit).map(recipe => {
+          const title = localizedRecipe(recipe, t).title;
+          const category = reviewedV3Category(recipe);
+          const categoryText = category ? t(`recipeCategory.${category}`) : undefined;
+          const categoryId = category ? `${planDescriptionId}-category-${recipe.id}` : undefined;
+          return <Pressable key={recipe.id} testID={'menu-catalog-recipe-' + recipe.id}
+            accessibilityRole="button" accessibilityLabel={t('menus.recipeA11y', { title })}
+            accessibilityHint={categoryText} aria-describedby={categoryId}
+            disabled={busy} onPress={() => open({ kind: 'recipe', recipe })} style={styles.discoveryRow}>
+            {recipePhotoStatus(recipe.id) === 'DISPONIBLE'
+              ? <RecipePhoto recipeId={recipe.id} title={title} variant="thumbnail" />
+              : <View style={styles.mealSymbol}><Utensils size={20} color={c.primary} strokeWidth={1.7} /></View>}
+            <View style={{ flex: 1, gap: 4 }}>
+              <Text style={ui.strong}>{title}</Text>
+              <Text style={ui.note}>{recipeMeta(recipe, servings)}</Text>
+              {categoryText && <Text testID={`menu-catalog-category-${recipe.id}`} nativeID={categoryId} style={ui.note}>{categoryText}</Text>}
+            </View>
+            <ChevronRight color={c.primary} size={18} />
+          </Pressable>;
+        })}
         {visibleRecipes.length > RECIPE_PAGE_SIZE && <View style={{ gap: 10, marginBottom: 16 }}>
           <Text accessibilityRole="status" testID="menu-catalog-shown" style={ui.note}>{t('catalogV83Ui.shownRecipes', { shown: formatNumber(Math.min(catalogLimit, visibleRecipes.length)), total: formatNumber(visibleRecipes.length) })}</Text>
           {catalogLimit < visibleRecipes.length && <Button label={t('catalogV83Ui.showMoreRecipes')} testID="show-more-recipes" secondary disabled={busy}

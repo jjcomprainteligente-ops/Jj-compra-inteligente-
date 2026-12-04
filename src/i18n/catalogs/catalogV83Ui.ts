@@ -3,6 +3,10 @@ import type { MessageCatalog } from '../types';
 /** Presentation for the imported editorial catalogue; source recipe text is kept separately. */
 export const catalogV83UiMessages = {
   es: {
+    'recipeCategory.breakfast': 'Desayuno',
+    'recipeCategory.main': 'Plato principal',
+    'recipeCategory.dessert': 'Postre',
+    'recipeCategory.other': 'Otros platos',
     'catalogV83Ui.minutesPeople.one': 'Preparación y cocción: {minutes} min · {count} persona',
     'catalogV83Ui.minutesPeople.other': 'Preparación y cocción: {minutes} min · {count} personas',
     'catalogV83Ui.unknownTimePeople.one': 'Tiempo no indicado · {count} persona',
@@ -18,6 +22,10 @@ export const catalogV83UiMessages = {
     'catalogV83Ui.showMoreIngredients': 'Mostrar más ingredientes',
   },
   en: {
+    'recipeCategory.breakfast': 'Breakfast',
+    'recipeCategory.main': 'Main dish',
+    'recipeCategory.dessert': 'Dessert',
+    'recipeCategory.other': 'Other dishes',
     'catalogV83Ui.minutesPeople.one': 'Preparation and cooking: {minutes} min · {count} person',
     'catalogV83Ui.minutesPeople.other': 'Preparation and cooking: {minutes} min · {count} people',
     'catalogV83Ui.unknownTimePeople.one': 'Time not provided · {count} person',
@@ -33,6 +41,10 @@ export const catalogV83UiMessages = {
     'catalogV83Ui.showMoreIngredients': 'Show more ingredients',
   },
   de: {
+    'recipeCategory.breakfast': 'Frühstück',
+    'recipeCategory.main': 'Hauptgericht',
+    'recipeCategory.dessert': 'Dessert',
+    'recipeCategory.other': 'Weitere Gerichte',
     'catalogV83Ui.minutesPeople.one': 'Vorbereitung und Garen: {minutes} Min. · {count} Person',
     'catalogV83Ui.minutesPeople.other': 'Vorbereitung und Garen: {minutes} Min. · {count} Personen',
     'catalogV83Ui.unknownTimePeople.one': 'Keine Zeitangabe · {count} Person',
@@ -48,6 +60,10 @@ export const catalogV83UiMessages = {
     'catalogV83Ui.showMoreIngredients': 'Weitere Zutaten anzeigen',
   },
   fr: {
+    'recipeCategory.breakfast': 'Petit-déjeuner',
+    'recipeCategory.main': 'Plat principal',
+    'recipeCategory.dessert': 'Dessert',
+    'recipeCategory.other': 'Autres plats',
     'catalogV83Ui.minutesPeople.one': 'Préparation et cuisson : {minutes} min · {count} personne',
     'catalogV83Ui.minutesPeople.other': 'Préparation et cuisson : {minutes} min · {count} personnes',
     'catalogV83Ui.unknownTimePeople.one': 'Durée non indiquée · {count} personne',

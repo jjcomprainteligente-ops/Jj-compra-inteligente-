@@ -87,11 +87,11 @@ describe('motor efímero de N comidas, sin activar otra capacidad en pantalla', 
   });
 
   it('no usa títulos ni importaciones sin revisión como certificación dietética', () => {
-    const vegan = createMealPlanDraft(2, 4, filters({ preference: 'vegan' }));
-    expect(vegan.meals).toEqual(['arroz-verduras', 'lentejas-casa', 'garbanzos-calabaza', 'cuscus-verduras']);
-    expect(() => createMealPlanDraft(2, 5, filters({ preference: 'vegan' }))).toThrow();
-    try { createMealPlanDraft(2, 5, filters({ preference: 'vegan' })); }
-    catch (error) { expect(error).toMatchObject({ code: 'errors.draftNotEnough', params: { count: 4, requested: 5 } }); }
+    const vegan = createMealPlanDraft(2, 6, filters({ preference: 'vegan' }));
+    expect(vegan.meals).toEqual(['arroz-verduras', 'lentejas-casa', 'garbanzos-calabaza', 'cuscus-verduras', 'JJ-E03-002', 'JJ-E03-007']);
+    expect(() => createMealPlanDraft(2, 7, filters({ preference: 'vegan' }))).toThrow();
+    try { createMealPlanDraft(2, 7, filters({ preference: 'vegan' })); }
+    catch (error) { expect(error).toMatchObject({ code: 'errors.draftNotEnough', params: { count: 6, requested: 7 } }); }
   });
 
   it('rechaza cero coincidencias sin repetir recetas ni relajar una exclusión', () => {

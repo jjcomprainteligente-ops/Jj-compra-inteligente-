@@ -1,6 +1,8 @@
 import { RECIPES } from '../data/recipes';
 import { LEGACY_DIETARY_REVIEWS } from '../data/legacyDietaryReviews';
 import { normalizeIngredientName, scaleRecipe, validateMealPlan, type MealPlan, type Recipe } from './menus';
+import { reviewedV3DietaryPreference } from './recipeEditorialReview';
+import { recipeReviewSignature } from './recipeReviewSignature';
 
 export const MAX_MENU_MINUTES = [20, 30, 45, 60] as const;
 export const MAX_EXCLUDED_INGREDIENTS = 50;
@@ -30,22 +32,12 @@ export function defaultMenuFilters(): MenuFilters {
 }
 
 /** Static review decisions are never regenerated from the current catalogue. */
-const reviewedPreferences = new Map(LEGACY_DIETARY_REVIEWS.map(review => [review.id, review] as const));
+const reviewedLegacyPreferences = new Map(LEGACY_DIETARY_REVIEWS.map(review => [review.id, review] as const));
 
-function recipeReviewSignature(recipe: Recipe): string {
-  // Exact sections bind measured/unmeasured ingredients, optional conditions,
-  // preparation steps and warnings. Reusing an ID never re-approves a change.
-  return JSON.stringify([
-    ['measured', recipe.ingredients.map(ingredient => JSON.stringify([
-      normalizeIngredientName(ingredient.name), ingredient.quantityMilli,
-      ingredient.unit, ingredient.category, ingredient.note ?? '',
-    ])).sort()],
-    ['unmeasured', (recipe.unmeasuredIngredients ?? []).map(({ name, note }) =>
-      JSON.stringify([normalizeIngredientName(name), note ?? ''])).sort()],
-    ['editorial', recipe.editorialNotes ?? []],
-    ['steps', recipe.steps],
-    ['allergenNote', recipe.allergenNote],
-  ]);
+function dietaryPreference(recipe: Recipe): MenuFilters['preference'] | null | undefined {
+  const legacy = reviewedLegacyPreferences.get(recipe.id);
+  if (!legacy) return reviewedV3DietaryPreference(recipe);
+  if (legacy.signature === recipeReviewSignature(recipe)) return legacy.preference;
 }
 
 function cleanName(value: unknown): value is string {
@@ -143,9 +135,8 @@ export function filterRecipes(recipes: readonly Recipe[], filters: MenuFilters):
     if (selected.maxMinutes !== null && (recipe.minutes === null || recipe.minutes > selected.maxMinutes)) return false;
     if ([...recipe.ingredients, ...recipe.unmeasuredIngredients ?? []].some(ingredient => excluded.has(normalizeIngredientName(ingredient.name)))) return false;
     if (selected.preference === 'any') return true;
-    const reviewed = reviewedPreferences.get(recipe.id);
-    if (!reviewed || reviewed.signature !== recipeReviewSignature(recipe)) return false;
-    return reviewed.preference === 'vegan' || (selected.preference === 'vegetarian' && reviewed.preference === 'vegetarian');
+    const preference = dietaryPreference(recipe);
+    return preference === 'vegan' || (selected.preference === 'vegetarian' && preference === 'vegetarian');
   });
 }
 
