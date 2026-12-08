@@ -1,0 +1,176 @@
+{
+  "status": "LOT_01_VERIFIED_ON_WEB_STAGING",
+  "recordedAt": "2026-12-08T19:56:13.658595+00:00",
+  "pullRequest": 42,
+  "source": {
+    "commit": "62874ce6b3f7bb26f4ab5b5229235c6edf1a9954",
+    "tree": "7b6d2088bee55fcb77050ffc82418a513df3bfe5",
+    "branch": "codex/b05-3-activar-lote-01"
+  },
+  "local": {
+    "status": "PASS",
+    "source": {
+      "commit": "62874ce6b3f7bb26f4ab5b5229235c6edf1a9954",
+      "tree": "7b6d2088bee55fcb77050ffc82418a513df3bfe5",
+      "branch": "codex/b05-3-activar-lote-01"
+    },
+    "appInputs": 444,
+    "identicalInputsPrevious": 438,
+    "unchangedAssets": 308,
+    "exportFiles": 311,
+    "localCases": 12,
+    "localVisualReportSha256": "7f57c8d5e615e6e82c73e557126dbbb1fc74e9c13608536e9818db53a150dce0",
+    "firstInterruptedCaseRun": {
+      "startTime": "2026-12-04T13:33:10.393Z",
+      "duration": 106031.08600000001,
+      "expected": 0,
+      "skipped": 3,
+      "unexpected": 9,
+      "flaky": 0
+    },
+    "legacyTestCorrections": "Reviewed vegan options changed from four to six. The browser check now reads existing separated meal labels.",
+    "sourceAttachmentSha256": "e7da2a5ca2813ca3ec14209b3a09271093483440093008de3fe1c00430199b10",
+    "originalAttachmentPrivate": true,
+    "catalogueIds": 157,
+    "decisions": {
+      "categoriesActivated": 10,
+      "dietaryReviewed": 7,
+      "vegan": 2,
+      "vegetarian": 3,
+      "general": 2,
+      "dietaryStillPendingInLot": 3,
+      "categoriesPendingOverall": 140,
+      "dietaryPendingOverall": 143
+    },
+    "deltaSecretFindings": 0,
+    "physicalNativeValidated": false,
+    "recordedAt": "2026-12-08T19:50:14.921272+00:00"
+  },
+  "sourceChecks": [
+    {
+      "conclusion": "success",
+      "databaseId": 48146395247,
+      "event": "pull_request",
+      "headSha": "62874ce6b3f7bb26f4ab5b5229235c6edf1a9954",
+      "status": "completed",
+      "url": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/actions/runs/48146395247"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47345375843,
+      "event": "push",
+      "headSha": "62874ce6b3f7bb26f4ab5b5229235c6edf1a9954",
+      "status": "completed",
+      "url": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/actions/runs/47345375843"
+    }
+  ],
+  "staging": {
+    "sourceCommit": "62874ce6b3f7bb26f4ab5b5229235c6edf1a9954",
+    "sourceTree": "7b6d2088bee55fcb77050ffc82418a513df3bfe5",
+    "sourceBranch": "codex/b05-3-activar-lote-01",
+    "id": "dpl_735AKHPFxvCqwk9m5qiCsxHgoPV8",
+    "url": "jj-compra-inteligente-ei9pdb5uo-cmj2hwhc6b-1051.vercel.app",
+    "target": "staging",
+    "state": "READY",
+    "shareExpiryUTC": "2026-12-09T18:53:25Z",
+    "ciCheckRuns": [
+      {
+        "conclusion": "success",
+        "databaseId": 48146395247,
+        "event": "pull_request",
+        "headSha": "62874ce6b3f7bb26f4ab5b5229235c6edf1a9954",
+        "status": "completed",
+        "url": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/actions/runs/48146395247"
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 47345375843,
+        "event": "push",
+        "headSha": "62874ce6b3f7bb26f4ab5b5229235c6edf1a9954",
+        "status": "completed",
+        "url": "https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/actions/runs/47345375843"
+      }
+    ],
+    "assembly": {
+      "publicFiles": 313,
+      "all313HashesAndBytesEqualToTestedPackage": true,
+      "bundleDecodedSha256": "051bbedcfadf3790939306e015bea4af0988f034f794fcf5b108d519e9b884f5"
+    },
+    "verification": {
+      "assets": {
+        "exitCode": 0,
+        "languages": 4,
+        "resourceChecks": 319,
+        "errors": 0
+      },
+      "visual": {
+        "exitCode": 0,
+        "passed": 12,
+        "unexpected": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "languages": [
+          "de",
+          "en",
+          "es",
+          "fr"
+        ],
+        "projects": [
+          "chromium-desktop",
+          "webkit-375",
+          "webkit-430"
+        ],
+        "captures": 78,
+        "originalCasesUnchanged": true,
+        "expectTimeoutSeconds": 25,
+        "transportAttachments": 12,
+        "verifiedContexts": 12,
+        "onlyCase": "B",
+        "geometryPhases": [
+          "05-fourteen-vegan-insufficient-geometry",
+          "05-vegan-recipes-reviewed-geometry"
+        ],
+        "legacyV1AndVariableV2Verified": true
+      },
+      "privateBoundary": {
+        "exitCode": 0,
+        "auxiliaryPaths404": 5,
+        "authenticatedIndexBytesVerified": true
+      },
+      "applicationInputs": {
+        "count": 444,
+        "allHashesStillMatch": true
+      },
+      "deploymentScope": {
+        "target": "staging",
+        "projectConfigurationPreserved": true,
+        "productionAliasStillHistorical": true,
+        "productionDeployment": "dpl_8V7A8qAdyCukCV7ug5pYYUqo4mF3",
+        "explicitPromotionCalls": 0,
+        "manualAliasMutationCalls": 0,
+        "stagingAliasAssignedAutomatically": "jj-compra-inteligente-cmj2hwhc6b-1051.vercel.app",
+        "getProjectTargetsExposedByConnector": false
+      },
+      "temporaryAccessValuesInTextEvidence": false,
+      "browserTraces": "off"
+    },
+    "originalVisualTests": [
+      {
+        "file": "tests/variable-meals/variable-meals.spec.ts",
+        "sha256": "deaf1c7fc1e47d4194573ee418fae8aa86de89067e1cf3abea10c6da2cc4669e"
+      }
+    ],
+    "method": "Node HTTPS validates inherited proxy/CA and bundle SHA256; exact decoded hosted bodies are bridged into Chromium/WebKit. No TLS bypass or trust-store mutation.",
+    "limits": [
+      "Browser native TLS and Brotli decoding are not exercised by the bridge",
+      "No physical iPhone or native app validation",
+      "Reviewed diet preferences do not represent allergy or trace certification"
+    ],
+    "verifiedAt": "2026-12-08T19:55:50.762955+00:00"
+  },
+  "limits": [
+    "Remaining editorial decisions pending",
+    "Physical and native acceptance pending",
+    "Commercial labels, traces and availability pending"
+  ]
+}
