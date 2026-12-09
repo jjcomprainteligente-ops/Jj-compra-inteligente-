@@ -10,7 +10,7 @@ import { v83RecipeMessages } from '../src/i18n/catalogs/recipesV83';
 import { v3RecipeMessages } from '../src/i18n/catalogs/recipesV3';
 import { createMealPlan, scaleRecipe, validateMealPlan } from '../src/domain/menus';
 import { defaultMenuFilters, filterRecipes } from '../src/domain/menuFilters';
-import { reviewedV3Category, reviewedV3DietaryPreference } from '../src/domain/recipeEditorialReview';
+import { reviewedV3Category, reviewedV3DietaryPreference, reviewedV3IngredientCheck } from '../src/domain/recipeEditorialReview';
 import { formatQuantity, parseQuantity } from '../src/domain/shopping';
 import { createTranslator } from '../src/i18n/core';
 import { localizedRecipe, translateIngredientName } from '../src/i18n/recipes';
@@ -211,13 +211,12 @@ describe('editorial decisions from B05.3 batch 01', () => {
       'other', 'main', 'dessert', 'main', 'other', 'dessert', 'main', 'other', 'dessert', 'main',
     ];
     expect(V3_RECIPES.slice(0, 10).map(reviewedV3Category)).toEqual(categories);
-    expect(V3_RECIPES.slice(10).map(reviewedV3Category).every(value => value === undefined)).toBe(true);
     expect(LEGACY_RECIPES.map(reviewedV3Category).every(value => value === undefined)).toBe(true);
 
     const basis = JSON.parse(readFileSync(new URL('../referencias/revision-culinaria/B05_3/lotes/lote_01_001_010.json', import.meta.url), 'utf8')) as {
       recipes: { recipeId: string; sourceV83SHA256: string; contextSHA256: string }[];
     };
-    expect(V3_EDITORIAL_REVIEWS.map(({ id, sourceV83Sha256, contextSha256 }) => ({
+    expect(V3_EDITORIAL_REVIEWS.slice(0, 10).map(({ id, sourceV83Sha256, contextSha256 }) => ({
       recipeId: id, sourceV83SHA256: sourceV83Sha256, contextSHA256: contextSha256,
     }))).toEqual(basis.recipes.map(({ recipeId, sourceV83SHA256, contextSHA256 }) => ({
       recipeId, sourceV83SHA256, contextSHA256,
@@ -226,7 +225,7 @@ describe('editorial decisions from B05.3 batch 01', () => {
   });
 
   it('uses only the reviewed dietary decisions and applies the existing ingredient exclusions', () => {
-    const selected = (preference: 'vegan' | 'vegetarian', excludedIngredients: string[] = []) => filterRecipes(V3_RECIPES, {
+    const selected = (preference: 'vegan' | 'vegetarian', excludedIngredients: string[] = []) => filterRecipes(V3_RECIPES.slice(0, 10), {
       ...defaultMenuFilters(), preference, excludedIngredients,
     }).map(recipe => recipe.id);
     expect(selected('vegan')).toEqual(['JJ-E03-002', 'JJ-E03-007']);
@@ -235,7 +234,6 @@ describe('editorial decisions from B05.3 batch 01', () => {
     expect(V3_RECIPES.slice(0, 10).map(reviewedV3DietaryPreference)).toEqual([
       null, 'vegan', 'vegetarian', 'any', null, null, 'vegan', 'vegetarian', 'vegetarian', 'any',
     ]);
-    expect(V3_RECIPES.slice(10).every(recipe => reviewedV3DietaryPreference(recipe) === undefined)).toBe(true);
   });
 
   it('does not carry a decision across edits to the reviewed recipe or across recipe IDs', () => {
@@ -253,5 +251,74 @@ describe('editorial decisions from B05.3 batch 01', () => {
       expect(reviewedV3Category(changed)).toBeUndefined();
       expect(filterRecipes([changed], { ...defaultMenuFilters(), preference: 'vegan' })).toEqual([]);
     }
+  });
+});
+
+describe('editorial decisions from B05.3 batch 02', () => {
+  const recipes = V3_RECIPES.slice(10, 20);
+
+  it('binds the ten category and dietary decisions to the original batch identities and hashes', () => {
+    const expected = [
+      ['JJ-E03-011', 'main', 'any'],
+      ['JJ-E03-012', 'dessert', 'vegetarian'],
+      ['JJ-E03-013', 'main', 'vegetarian'],
+      ['JJ-E03-014', 'main', 'any'],
+      ['JJ-E03-015', 'main', 'vegetarian'],
+      ['JJ-E03-016', 'main', 'vegan'],
+      ['JJ-E03-017', 'other', 'vegan'],
+      ['JJ-E03-018', 'main', 'any'],
+      ['JJ-E03-019', 'other', 'any'],
+      ['JJ-E03-020', 'main', 'any'],
+    ];
+    expect(recipes.map(recipe => [recipe.id, reviewedV3Category(recipe), reviewedV3DietaryPreference(recipe)]))
+      .toEqual(expected);
+    const basis = JSON.parse(readFileSync(new URL('../referencias/revision-culinaria/B05_3/lotes/lote_02_011_020.json', import.meta.url), 'utf8')) as {
+      recipes: { recipeId: string; sourceV83SHA256: string; contextSHA256: string }[];
+    };
+    expect(V3_EDITORIAL_REVIEWS.slice(10).map(({ id, sourceV83Sha256, contextSha256 }) => ({
+      recipeId: id, sourceV83SHA256: sourceV83Sha256, contextSHA256: contextSha256,
+    }))).toEqual(basis.recipes.map(({ recipeId, sourceV83SHA256, contextSHA256 }) => ({
+      recipeId, sourceV83SHA256, contextSHA256,
+    })));
+    for (const recipe of V3_RECIPES.slice(20)) {
+      expect(reviewedV3Category(recipe)).toBeUndefined();
+      expect(reviewedV3DietaryPreference(recipe)).toBeUndefined();
+    }
+  });
+
+  it('combines both batches in the restrictive filters and preserves individual exclusions', () => {
+    const selected = (preference: 'vegan' | 'vegetarian', excludedIngredients: string[] = []) => filterRecipes(V3_RECIPES, {
+      ...defaultMenuFilters(), preference, excludedIngredients,
+    }).map(recipe => recipe.id);
+    expect(selected('vegan')).toEqual(['JJ-E03-002', 'JJ-E03-007', 'JJ-E03-016', 'JJ-E03-017']);
+    expect(selected('vegetarian')).toEqual([
+      'JJ-E03-002', 'JJ-E03-003', 'JJ-E03-007', 'JJ-E03-008', 'JJ-E03-009',
+      'JJ-E03-012', 'JJ-E03-013', 'JJ-E03-015', 'JJ-E03-016', 'JJ-E03-017',
+    ]);
+    expect(selected('vegan', ['aceite de girasol'])).toEqual(['JJ-E03-002', 'JJ-E03-007']);
+    expect(selected('vegetarian', ['salsa de soja'])).not.toContain('JJ-E03-015');
+  });
+
+  it('retains the four commercial ingredient checks only for the exact reviewed content', () => {
+    const checks = V3_RECIPES.flatMap(recipe => {
+      const check = reviewedV3IngredientCheck(recipe);
+      return check ? [[recipe.id, check]] : [];
+    });
+    expect(checks).toEqual([
+      ['JJ-E03-012', 'mascarpone'], ['JJ-E03-013', 'kecapManis'],
+      ['JJ-E03-015', 'soySauce'], ['JJ-E03-017', 'garamMasala'],
+    ]);
+    const original = recipes[2];
+    const modified = {
+      ...original,
+      ingredients: original.ingredients.map(ingredient => ingredient.name === 'kecap manis'
+        ? { ...ingredient, name: 'salsa de pescado' }
+        : ingredient),
+    };
+    expect(modified.ingredients).not.toEqual(original.ingredients);
+    expect(reviewedV3Category(modified)).toBeUndefined();
+    expect(reviewedV3IngredientCheck(modified)).toBeUndefined();
+    expect(reviewedV3DietaryPreference(modified)).toBeUndefined();
+    expect(filterRecipes([modified], { ...defaultMenuFilters(), preference: 'vegetarian' })).toEqual([]);
   });
 });

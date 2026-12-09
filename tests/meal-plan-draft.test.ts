@@ -76,7 +76,9 @@ describe('motor efímero de N comidas, sin activar otra capacidad en pantalla', 
   });
 
   it('conserva filtros combinados por contenido, tiempo y exclusiones', () => {
-    const selected = filters({ maxMinutes: 30, preference: 'vegetarian', excludedIngredients: ['huevos', 'queso rallado'] });
+    const selected = filters({
+      maxMinutes: 30, preference: 'vegetarian', excludedIngredients: ['huevos', 'queso rallado', 'yemas pasteurizadas'],
+    });
     const before = copy(selected);
     const draft = createMealPlanDraft(4, 3, selected);
     expect(draft.meals).toEqual(['arroz-verduras', 'garbanzos-calabaza', 'cuscus-verduras']);
@@ -87,15 +89,17 @@ describe('motor efímero de N comidas, sin activar otra capacidad en pantalla', 
   });
 
   it('no usa títulos ni importaciones sin revisión como certificación dietética', () => {
-    const vegan = createMealPlanDraft(2, 6, filters({ preference: 'vegan' }));
-    expect(vegan.meals).toEqual(['arroz-verduras', 'lentejas-casa', 'garbanzos-calabaza', 'cuscus-verduras', 'JJ-E03-002', 'JJ-E03-007']);
-    expect(() => createMealPlanDraft(2, 7, filters({ preference: 'vegan' }))).toThrow();
-    try { createMealPlanDraft(2, 7, filters({ preference: 'vegan' })); }
-    catch (error) { expect(error).toMatchObject({ code: 'errors.draftNotEnough', params: { count: 6, requested: 7 } }); }
+    const vegan = createMealPlanDraft(2, 8, filters({ preference: 'vegan' }));
+    expect(vegan.meals).toEqual([
+      'arroz-verduras', 'lentejas-casa', 'garbanzos-calabaza', 'cuscus-verduras',
+      'JJ-E03-002', 'JJ-E03-007', 'JJ-E03-016', 'JJ-E03-017',
+    ]);
+    expect(() => createMealPlanDraft(2, 9, filters({ preference: 'vegan' })))
+      .toThrow(expect.objectContaining({ code: 'errors.draftNotEnough', params: { count: 8, requested: 9 } }));
   });
 
   it('rechaza cero coincidencias sin repetir recetas ni relajar una exclusión', () => {
-    const selected = filters({ preference: 'vegan', excludedIngredients: ['aceite de oliva'] });
+    const selected = filters({ preference: 'vegan', excludedIngredients: ['aceite de oliva', 'aceite de girasol'] });
     const before = copy(selected);
     expect(filterRecipes(RECIPES, selected)).toEqual([]);
     expect(() => createMealPlanDraft(2, 1, selected)).toThrow();

@@ -22,3 +22,7 @@ export function reviewedV3Category(recipe: Recipe): V3RecipeCategory | undefined
 export function reviewedV3DietaryPreference(recipe: Recipe): V3EditorialReview['dietary'] | undefined {
   return verifiedReview(recipe)?.dietary;
 }
+
+export function reviewedV3IngredientCheck(recipe: Recipe): V3EditorialReview['ingredientCheck'] {
+  return verifiedReview(recipe)?.ingredientCheck;
+}

@@ -146,10 +146,12 @@ describe('session menu filters', () => {
 
   it('refuses to fill a week by duplicating or relaxing filters when fewer than five recipes remain', () => {
     const original = createMealPlan(2);
-    const onlyShorterRecipes = filters({ preference: 'vegan', maxMinutes: 45 });
-    expect(() => buildFilteredMealPlan(2, onlyShorterRecipes)).toThrow(MenuFilterError);
-    try { buildFilteredMealPlan(2, onlyShorterRecipes); }
-    catch (error) { expect(error).toMatchObject({ key: 'menuFilters.notEnough', values: { count: 4 } }); }
+    const shortRecipesWithoutSunflowerOil = filters({
+      preference: 'vegan', maxMinutes: 45, excludedIngredients: ['aceite de girasol'],
+    });
+    expect(() => buildFilteredMealPlan(2, shortRecipesWithoutSunflowerOil)).toThrow(MenuFilterError);
+    expect(() => buildFilteredMealPlan(2, shortRecipesWithoutSunflowerOil))
+      .toThrow(expect.objectContaining({ key: 'menuFilters.notEnough', values: { count: 4 } }));
     expect(() => buildFilteredMealPlan(2, filters({ excludedIngredients: ['aceite de oliva'] }), RECIPES)).toThrow('menuFilters.notEnough');
     expect(original).toEqual(createMealPlan(2));
   });
