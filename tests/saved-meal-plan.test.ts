@@ -56,12 +56,15 @@ describe('explicit saved meal selection, separate from legacy five-meal values a
   it('keeps honest dietary filtering and refuses to fill beyond the reviewed eligible recipes', () => {
     const filters = { ...defaultMenuFilters(), preference: 'vegan' as const };
     const before = JSON.stringify(filters);
-    const plan = createSavedMealPlan(2, 4, filters);
-    expect(savedPlanRecipeIds(plan)).toEqual(['arroz-verduras', 'lentejas-casa', 'garbanzos-calabaza', 'cuscus-verduras']);
+    const plan = createSavedMealPlan(2, 8, filters);
+    expect(savedPlanRecipeIds(plan)).toEqual([
+      'arroz-verduras', 'lentejas-casa', 'garbanzos-calabaza', 'cuscus-verduras',
+      'JJ-E03-002', 'JJ-E03-007', 'JJ-E03-016', 'JJ-E03-017',
+    ]);
     expect('filters' in plan).toBe(false);
-    expect(() => createSavedMealPlan(2, 5, filters)).toThrow();
-    try { createSavedMealPlan(2, 14, filters); }
-    catch (error) { expect(error).toMatchObject({ code: 'errors.draftNotEnough', params: { count: 4, requested: 14 } }); }
+    expect(() => createSavedMealPlan(2, 9, filters)).toThrow();
+    expect(() => createSavedMealPlan(2, 14, filters))
+      .toThrow(expect.objectContaining({ code: 'errors.draftNotEnough', params: { count: 8, requested: 14 } }));
     expect(JSON.stringify(filters)).toBe(before);
   });
 

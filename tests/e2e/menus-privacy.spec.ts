@@ -130,8 +130,8 @@ test('los filtros se aplican solo a la sesión; menos de cinco recetas no reempl
   await page.getByTestId('tab-menus').click();
   const filters = await openFilters(page);
   await filters.getByTestId('menu-filter-time-20').click();
-  // New V83 recipes have no reviewed dietary label. This combination still
-  // isolates the single reviewed legacy recipe and exercises the <5 guard.
+  // The reviewed V3 recipes in lot 01 all take more than 20 minutes.
+  // This combination isolates one legacy recipe and exercises the <5 guard.
   await filters.getByTestId('menu-filter-preference-vegetarian').click();
   await applyFilters(page);
   expect(await snapshot(page)).toEqual(before);

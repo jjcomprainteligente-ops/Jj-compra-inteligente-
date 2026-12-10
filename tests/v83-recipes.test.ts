@@ -249,11 +249,14 @@ describe('V83 culinary transfer without invented measurements, times or claims',
     expect(JSON.stringify(V83_RECIPES)).toBe(before);
   });
 
-  it('does not infer dietary suitability or pass an unknown cooking time through a timed filter', () => {
+  it('matches only content covered by an editorial dietary review and excludes unknown times from a timed filter', () => {
     const any = defaultMenuFilters();
     expect(filterRecipes(V83_RECIPES, any)).toHaveLength(120);
-    expect(filterRecipes(V83_RECIPES, { ...any, preference: 'vegan' })).toEqual([]);
-    expect(filterRecipes(V83_RECIPES, { ...any, preference: 'vegetarian' })).toEqual([]);
+    // These archived projections match the V3 batch for the reviewed content.
+    expect(filterRecipes(V83_RECIPES, { ...any, preference: 'vegan' }).map(recipe => recipe.id))
+      .toEqual(['JJ-E03-002', 'JJ-E03-007']);
+    expect(filterRecipes(V83_RECIPES, { ...any, preference: 'vegetarian' }).map(recipe => recipe.id))
+      .toEqual(['JJ-E03-002', 'JJ-E03-003', 'JJ-E03-007', 'JJ-E03-008', 'JJ-E03-009']);
     const unknown = new Set(V83_RECIPES.filter(recipe => recipe.minutes === null).map(recipe => recipe.id));
     expect(unknown.size).toBeGreaterThan(0);
     for (const recipe of filterRecipes(V83_RECIPES, { ...any, maxMinutes: 60 })) {

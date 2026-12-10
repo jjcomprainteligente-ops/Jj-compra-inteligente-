@@ -13,8 +13,16 @@ const keys = {
 } as const;
 const storageKeys = Object.values(keys);
 const firstFive = ['arroz-verduras', 'lentejas-casa', 'tortilla-ensalada', 'garbanzos-calabaza', 'pasta-tomate'];
-// Independent reviewed legacy identities; no diet is inferred from V3 titles.
-const veganFour = ['arroz-verduras', 'lentejas-casa', 'garbanzos-calabaza', 'cuscus-verduras'];
+// Expected eligible IDs from the retained legacy review and approved V3 lots 01 and 02.
+const veganRecipes = [
+  'arroz-verduras', 'lentejas-casa', 'garbanzos-calabaza', 'cuscus-verduras',
+  'JJ-E03-002', 'JJ-E03-007', 'JJ-E03-016', 'JJ-E03-017',
+];
+const vegetarianRecipes = [
+  'arroz-verduras', 'lentejas-casa', 'tortilla-ensalada', 'garbanzos-calabaza', 'pasta-tomate', 'cuscus-verduras',
+  'JJ-E03-002', 'JJ-E03-003', 'JJ-E03-007', 'JJ-E03-008', 'JJ-E03-009',
+  'JJ-E03-012', 'JJ-E03-013', 'JJ-E03-015', 'JJ-E03-016', 'JJ-E03-017',
+];
 const translationPrefixes = [...new Set(Object.keys(resources.es).map(key => key.split('.')[0]))];
 type Snapshot = Record<string, string | null>;
 interface StoredItem {
@@ -142,8 +150,10 @@ async function cancelReview(page: Page, t: Translator) {
   await expect(sheet).toHaveCount(0);
 }
 async function expectMealLabels(page: Page, t: Translator, count: number) {
-  for (let index = 1; index <= count; index++) await expect(page.getByText(t('variableMenus.mealIndex', { count: index }), { exact: true })).toHaveCount(1);
-  await expect(page.getByText(t('variableMenus.mealIndex', { count: count + 1 }), { exact: true })).toHaveCount(0);
+  const rows = page.getByTestId('menus-plan-recipes');
+  const mealLabel = (index: number) => rows.getByText(`${t('variableMenus.mealIndex', { count: index })} ·`, { exact: true });
+  for (let index = 1; index <= count; index++) await expect(mealLabel(index)).toBeVisible();
+  await expect(mealLabel(count + 1)).toHaveCount(0);
   await expect(page.getByTestId('menu-current-meal-count')).toHaveText(t('variableMenus.currentPlanCount', { count }));
 }
 async function expectReviewSource(page: Page, t: Translator, meals: number, people: number) {
@@ -347,35 +357,76 @@ for (const language of ['es', 'en', 'de', 'fr'] as const) test.describe(language
     expect(runtime).toEqual({ errors: [], externalRequests: [] });
   });
 
-  test('B · keeps vegan filters strict at 14 and confirms the four reviewed legacy recipes', async ({ page }, info) => {
+  test('B · keeps dietary conditions visible and saves eight reviewed vegan meals after confirmation', async ({ page }, info) => {
     const t = await begin(page, language), runtime = observe(page), before = await snapshot(page);
     await openMenus(page);
     await setMeals(page, t, 14);
     await page.getByTestId('menu-filters-open').click();
     const filters = page.getByTestId('menu-filter-sheet');
     await filters.getByTestId('menu-filter-preference-vegan').click();
-    await expect(filters.getByTestId('menu-filter-count')).toHaveText(t('menuFilters.count', { count: 4, total: RECIPES.length }));
+    await expect(filters.getByTestId('menu-filter-count')).toHaveText(t('menuFilters.count', { count: 8, total: RECIPES.length }));
     await filters.getByTestId('menu-filters-apply').click();
     await expect(filters).toHaveCount(0);
     await page.getByTestId('menu-new-proposal').click();
-    await expect(page.getByRole('alert')).toContainText(t('errors.draftNotEnough', { count: 4, requested: 14 }));
+    await expect(page.getByRole('alert')).toContainText(t('errors.draftNotEnough', { count: 8, requested: 14 }));
     await expect(page.getByTestId('menu-plan-proposal-sheet')).toHaveCount(0);
     await expectMealLabels(page, t, 5);
     expect(await snapshot(page)).toEqual(before);
     expect(await writes(page)).toEqual([]);
     await capture(page, info, '05-fourteen-vegan-insufficient', counters(page, t));
     await page.getByTestId('menus-section-discover').click();
-    await expect(page.getByTestId('menu-catalog-count')).toHaveText(t('menuFilters.count', { count: 4, total: RECIPES.length }));
-    await expect(page.locator('[data-testid^="menu-catalog-recipe-JJ-"]')).toHaveCount(0);
-    for (const id of veganFour) await expect(page.getByTestId('menu-catalog-recipe-' + id)).toBeVisible();
+    await expect(page.getByTestId('menu-catalog-count')).toHaveText(t('menuFilters.count', { count: 8, total: RECIPES.length }));
+    await expect(page.locator('[data-testid^="menu-catalog-recipe-"]')).toHaveCount(8);
+    for (const id of veganRecipes) await expect(page.getByTestId('menu-catalog-recipe-' + id)).toBeVisible();
+    for (const id of ['JJ-E03-002', 'JJ-E03-007', 'JJ-E03-016']) {
+      await expect(page.getByTestId('menu-catalog-category-' + id)).toHaveText(t('recipeCategory.main'));
+    }
+    await expect(page.getByTestId('menu-catalog-category-JJ-E03-017')).toHaveText(t('recipeCategory.other'));
+    await expect(page.getByTestId('menu-catalog-condition-JJ-E03-017')).toHaveText(t('recipeIngredientCheck.garamMasala'));
+    await capture(page, info, '05-vegan-recipes-reviewed', [page.getByTestId('menu-catalog-recipe-JJ-E03-017')]);
+
+    await page.getByTestId('menu-filters-open').click();
+    await filters.getByTestId('menu-filter-preference-vegetarian').click();
+    await filters.getByTestId('menu-filters-apply').click();
+    await expect(page.getByTestId('menu-catalog-count')).toHaveText(t('menuFilters.count', { count: 16, total: RECIPES.length }));
+    await expect(page.locator('[data-testid^="menu-catalog-recipe-"]')).toHaveCount(16);
+    for (const id of vegetarianRecipes) await expect(page.getByTestId('menu-catalog-recipe-' + id)).toBeVisible();
+    const commercialConditions = [
+      ['JJ-E03-012', 'mascarpone'], ['JJ-E03-013', 'kecapManis'], ['JJ-E03-015', 'soySauce'],
+    ] as const;
+    for (const [id, key] of commercialConditions) {
+      await expect(page.getByTestId('menu-catalog-condition-' + id)).toHaveText(t(`recipeIngredientCheck.${key}`));
+    }
+    const soyRecipe = page.getByTestId('menu-catalog-recipe-JJ-E03-015');
+    await expect(soyRecipe).toHaveAccessibleDescription(`${t('recipeCategory.main')} ${t('recipeIngredientCheck.soySauce')}`);
+    await capture(page, info, '05-vegetarian-ingredient-conditions', [soyRecipe]);
+    await soyRecipe.click();
+    const recipeDetail = page.getByTestId('menu-sheet');
+    await expect(recipeDetail.getByTestId('recipe-detail-condition-JJ-E03-015')).toHaveText(t('recipeIngredientCheck.soySauce'));
+    await recipeDetail.getByTestId('flow-back').click();
+    await expect(recipeDetail).toHaveCount(0);
+    expect(await snapshot(page)).toEqual(before);
+    expect(await writes(page)).toEqual([]);
+
+    await page.getByTestId('menu-filters-open').click();
+    await filters.getByTestId('menu-filter-preference-vegan').click();
+    await filters.getByTestId('menu-filters-apply').click();
     await page.getByTestId('menus-section-week').click();
-    await setMeals(page, t, 4);
+    await setMeals(page, t, 8);
+    const proposal = await propose(page);
+    await expect(proposal.getByTestId('proposal-recipe-condition-JJ-E03-017')).toHaveText(t('recipeIngredientCheck.garamMasala'));
+    expect(await snapshot(page)).toEqual(before);
+    expect(await writes(page)).toEqual([]);
+    await page.getByTestId('cancel-menu-plan').click();
+    await expect(proposal).toHaveCount(0);
+    expect(await snapshot(page)).toEqual(before);
+    expect(await writes(page)).toEqual([]);
     await propose(page);
     expect(await snapshot(page)).toEqual(before);
     expect(await writes(page)).toEqual([]);
     await confirmPlan(page);
-    expect(await storedMenu(page)).toEqual({ version: 2, plan: { kind: 'variable', servings: 2, meals: veganFour } });
-    await expectMealLabels(page, t, 4);
+    expect(await storedMenu(page)).toEqual({ version: 2, plan: { kind: 'variable', servings: 2, meals: veganRecipes } });
+    await expectMealLabels(page, t, 8);
     expect(await writes(page, keys.menus)).toHaveLength(1);
     unchangedExcept(before, await snapshot(page), keys.menus);
     const confirmed = (await rawMenu(page))!;

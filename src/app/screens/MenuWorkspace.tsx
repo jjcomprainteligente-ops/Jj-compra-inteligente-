@@ -7,6 +7,7 @@ import {
   type Recipe, type ScaledIngredient,
 } from '../../domain/menus';
 import { defaultMenuFilters, filterRecipes, MenuFilterError } from '../../domain/menuFilters';
+import { reviewedV3Category, reviewedV3IngredientCheck } from '../../domain/recipeEditorialReview';
 import { recipePhotoStatus } from '../../domain/recipePhotos';
 import { createSavedMealPlan, validateSavedMealPlan, savedPlanRecipeIds, savedPlanIngredients, replaceSavedMeal, type SavedMealPlan } from '../../domain/savedMealPlan';
 import { DEFAULT_SAVED_MEALS, MAX_SAVED_MEALS, MIN_SAVED_MEALS } from '../../domain/mealPlanLimits';
@@ -64,6 +65,10 @@ export function MenuWorkspace({ initialSection = 'week', shopping, shoppingBusy,
   const recipeMeta = (recipe: Recipe, count: number, detail = false) => recipe.minutes === null
     ? plural('catalogV83Ui.unknownTimePeople', count)
     : plural(recipe.id.startsWith('JJ-') ? 'catalogV83Ui.minutesPeople' : detail ? 'menus.recipePill' : 'menus.minutesPeople', count, { minutes: formatNumber(recipe.minutes) });
+  const ingredientCheckText = (recipe: Recipe) => {
+    const check = reviewedV3IngredientCheck(recipe);
+    return check ? t(`recipeIngredientCheck.${check}`) : undefined;
+  };
   const [people, setPeople] = useState(2);
   // The new entry paths never replace or persist the user's existing weekly plan.
   const [journeyPlan, setJourneyPlan] = useState<SavedMealPlan | null>(null);
@@ -104,6 +109,7 @@ export function MenuWorkspace({ initialSection = 'week', shopping, shoppingBusy,
   const filterControlsDisabled = busy || menuLoading || !!menuLoadError;
   const visibleRecipes = useMemo(() => filterRecipes(RECIPES, filters), [filters]);
   const detailedRecipe = useMemo(() => panel?.kind === 'recipe' ? localizedRecipe(panel.recipe, t) : null, [panel, t]);
+  const detailIngredientCheck = panel?.kind === 'recipe' ? ingredientCheckText(panel.recipe) : undefined;
   const scaledRecipeIngredients = useMemo(() => panel?.kind === 'recipe' ? scaleRecipe(panel.recipe, recipeServings) : [], [panel, recipeServings]);
   const activeFilterCount = Number(filters.maxMinutes !== null) + Number(filters.preference !== 'any') + filters.excludedIngredients.length;
   const replacementRecipes = panel?.kind === 'replace' && plan
@@ -117,8 +123,10 @@ export function MenuWorkspace({ initialSection = 'week', shopping, shoppingBusy,
     const ids = source.kind === 'plan' ? source.recipeIds : source.kind === 'recipe' ? [source.recipe.id] : [];
     return ids.flatMap(id => {
       const recipe = RECIPES.find(value => value.id === id);
-      if (!recipe || !recipe.unmeasuredIngredients?.length && !recipe.editorialNotes?.length) return [];
-      return [localizedRecipe(recipe, t)];
+      if (!recipe) return [];
+      const check = reviewedV3IngredientCheck(recipe);
+      if (!check && !recipe.unmeasuredIngredients?.length && !recipe.editorialNotes?.length) return [];
+      return [{ recipe: localizedRecipe(recipe, t), check }];
     });
   }, [source, t]);
   const sourceLabel = source.kind === 'text' ? t('menus.textSource') : source.kind === 'plan' ? t('variableMenus.reviewSource', { meals: plural('variableMenus.mealCount', source.mealCount), people: plural('menus.people', source.servings) }) : plural('menus.recipeSource', source.servings, { title: localizedRecipe(source.recipe, t).title });
@@ -391,10 +399,30 @@ export function MenuWorkspace({ initialSection = 'week', shopping, shoppingBusy,
           <Button label={t('menuFilters.reset')} testID="menu-catalog-reset" secondary disabled={busy}
             onPress={() => { setFilters(defaultMenuFilters()); setError(''); }} />
         </View>}
-        {visibleRecipes.slice(0, catalogLimit).map(recipe => <Pressable key={recipe.id} testID={'menu-catalog-recipe-' + recipe.id} accessibilityRole="button" accessibilityLabel={t('menus.recipeA11y', { title: localizedRecipe(recipe, t).title })}
-          disabled={busy} onPress={() => open({ kind: 'recipe', recipe })} style={styles.discoveryRow}>
-          {recipePhotoStatus(recipe.id) === 'DISPONIBLE' ? <RecipePhoto recipeId={recipe.id} title={localizedRecipe(recipe, t).title} variant="thumbnail" /> : <View style={styles.mealSymbol}><Utensils size={20} color={c.primary} strokeWidth={1.7} /></View>}<View style={{ flex: 1, gap: 4 }}><Text style={ui.strong}>{localizedRecipe(recipe, t).title}</Text><Text style={ui.note}>{recipeMeta(recipe, servings)}</Text></View><ChevronRight color={c.primary} size={18} />
-        </Pressable>)}
+        {visibleRecipes.slice(0, catalogLimit).map(recipe => {
+          const title = localizedRecipe(recipe, t).title;
+          const category = reviewedV3Category(recipe);
+          const categoryText = category ? t(`recipeCategory.${category}`) : undefined;
+          const categoryId = category ? `${planDescriptionId}-category-${recipe.id}` : undefined;
+          const ingredientCheck = ingredientCheckText(recipe);
+          const conditionId = ingredientCheck ? `${planDescriptionId}-condition-${recipe.id}` : undefined;
+          return <Pressable key={recipe.id} testID={'menu-catalog-recipe-' + recipe.id}
+            accessibilityRole="button" accessibilityLabel={t('menus.recipeA11y', { title })}
+            accessibilityHint={[categoryText, ingredientCheck].filter(Boolean).join(' · ') || undefined}
+            aria-describedby={[categoryId, conditionId].filter(Boolean).join(' ') || undefined}
+            disabled={busy} onPress={() => open({ kind: 'recipe', recipe })} style={styles.discoveryRow}>
+            {recipePhotoStatus(recipe.id) === 'DISPONIBLE'
+              ? <RecipePhoto recipeId={recipe.id} title={title} variant="thumbnail" />
+              : <View style={styles.mealSymbol}><Utensils size={20} color={c.primary} strokeWidth={1.7} /></View>}
+            <View style={{ flex: 1, gap: 4 }}>
+              <Text style={ui.strong}>{title}</Text>
+              <Text style={ui.note}>{recipeMeta(recipe, servings)}</Text>
+              {categoryText && <Text testID={`menu-catalog-category-${recipe.id}`} nativeID={categoryId} style={ui.note}>{categoryText}</Text>}
+              {ingredientCheck && <Text testID={`menu-catalog-condition-${recipe.id}`} nativeID={conditionId} style={ui.note}>{ingredientCheck}</Text>}
+            </View>
+            <ChevronRight color={c.primary} size={18} />
+          </Pressable>;
+        })}
         {visibleRecipes.length > RECIPE_PAGE_SIZE && <View style={{ gap: 10, marginBottom: 16 }}>
           <Text accessibilityRole="status" testID="menu-catalog-shown" style={ui.note}>{t('catalogV83Ui.shownRecipes', { shown: formatNumber(Math.min(catalogLimit, visibleRecipes.length)), total: formatNumber(visibleRecipes.length) })}</Text>
           {catalogLimit < visibleRecipes.length && <Button label={t('catalogV83Ui.showMoreRecipes')} testID="show-more-recipes" secondary disabled={busy}
@@ -448,8 +476,9 @@ export function MenuWorkspace({ initialSection = 'week', shopping, shoppingBusy,
           })}</Text>
           {reviewRecipeNotes.length > 0 && <View testID="review-recipe-notes" style={{ gap: 12, marginBottom: 16 }}>
             <Notice title={t('variableMenus.reviewNotesTitle')} text={t('variableMenus.reviewNotesHelp')} />
-            {reviewRecipeNotes.map(recipe => <Card key={recipe.id} style={{ gap: 8 }}>
+            {reviewRecipeNotes.map(({ recipe, check }) => <Card key={recipe.id} style={{ gap: 8 }}>
               <Text style={ui.strong}>{recipe.title}</Text>
+              {check && <Text testID={`review-recipe-condition-${recipe.id}`} style={ui.note}>{t(`recipeIngredientCheck.${check}`)}</Text>}
               {recipe.unmeasuredIngredients?.map((ingredient, index) => <Text key={'unmeasured-' + index}
                 testID="review-unmeasured-ingredient" style={ui.note}>{ingredient.name}{ingredient.note ? ' · ' + ingredient.note : ''}</Text>)}
               {recipe.editorialNotes?.map((note, index) => <Text key={'editorial-' + index} style={ui.note}>{note}</Text>)}
@@ -522,6 +551,7 @@ export function MenuWorkspace({ initialSection = 'week', shopping, shoppingBusy,
           </View>
           <View testID="recipe-detail-ingredients">
             <Section title={t("menus.ingredientsTitle")} />
+            {detailIngredientCheck && <Text testID={`recipe-detail-condition-${panel.recipe.id}`} style={[ui.note, { marginBottom: 10 }]}>{detailIngredientCheck}</Text>}
             {scaledRecipeIngredients.map((ingredient, index) => <View key={index} style={styles.ingredientLine}>
               <Text style={ui.body}>{detailedRecipe.ingredients[index]?.name ?? translateIngredientName(ingredient.name, t)}</Text>
               <Text style={ui.note}>{formatQuantity(ingredient.quantityMilli)} {unitLabel(ingredient.unit)}</Text>
@@ -552,17 +582,28 @@ export function MenuWorkspace({ initialSection = 'week', shopping, shoppingBusy,
             <Text style={ui.body}>{t(journey ? 'variableMenus.proposalHelpDraft' : 'variableMenus.proposalHelp')}</Text>
             {savedPlanRecipeIds(panel.plan).map((id, index) => {
               const recipe = RECIPES.find(value => value.id === id)!;
+              const ingredientCheck = ingredientCheckText(recipe);
               return <Card key={id} style={{ gap: 5 }}>
                 <Text style={ui.note}>{mealName(index)}</Text>
                 <Text style={ui.strong}>{localizedRecipe(recipe, t).title}</Text>
                 <Text style={ui.note}>{recipeMeta(recipe, panel.plan.servings)}</Text>
+                {ingredientCheck && <Text testID={`proposal-recipe-condition-${id}`} style={ui.note}>{ingredientCheck}</Text>}
               </Card>;
             })}
           </View>
         </> : panel?.kind === 'replace' && plan ? <>
           <Text style={[ui.note, { marginBottom: 18 }]}>{t("menus.replaceIntro")}</Text>
           {replacementRecipes.length === 0 && <Notice title={t('menuFilters.reviewFilters')} text={t('menuFilters.noReplacement')} />}
-          <View style={{ gap: 12 }}>{replacementRecipes.slice(0, replacementLimit).map(recipe => <Button key={recipe.id} label={localizedRecipe(recipe, t).title} secondary disabled={busy} busy={!journey && meal.busy} icon={BookOpen} onPress={() => { try { if (savedPlan && visibleRecipes.some(value => value.id === recipe.id)) void savePlan(replaceSavedMeal(savedPlan, panel.index, recipe.id), () => setPanel(null)); } catch (failure) { setError(failure); } }} />)}</View>
+          <View style={{ gap: 12 }}>{replacementRecipes.slice(0, replacementLimit).map(recipe => {
+            const ingredientCheck = ingredientCheckText(recipe);
+            const choice = <Button key={recipe.id} label={localizedRecipe(recipe, t).title} secondary disabled={busy} busy={!journey && meal.busy} icon={BookOpen} onPress={() => {
+              try { if (savedPlan && visibleRecipes.some(value => value.id === recipe.id)) void savePlan(replaceSavedMeal(savedPlan, panel.index, recipe.id), () => setPanel(null)); }
+              catch (failure) { setError(failure); }
+            }} />;
+            return ingredientCheck ? <View key={recipe.id} style={{ gap: 5 }}>
+              {choice}<Text style={ui.note}>{ingredientCheck}</Text>
+            </View> : choice;
+          })}</View>
           {replacementRecipes.length > RECIPE_PAGE_SIZE && <View style={{ gap: 10, marginTop: 16 }}>
             <Text accessibilityRole="status" style={ui.note}>{t('catalogV83Ui.shownRecipes', { shown: formatNumber(Math.min(replacementLimit, replacementRecipes.length)), total: formatNumber(replacementRecipes.length) })}</Text>
             {replacementLimit < replacementRecipes.length && <Button label={t('catalogV83Ui.showMoreRecipes')} testID="show-more-replacement-recipes" secondary disabled={busy}
