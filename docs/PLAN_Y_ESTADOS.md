@@ -845,3 +845,8 @@ Fuente `c1a2a2dce827d326161794a144668a1f1008f498` en GitHub y ambas CI correctas
 ## 08/12/2026 · B05.3 lote 01 validado y publicado
 
 **B05.3 · Lote 01 comprobado en staging · 08/12/2026.** Diez categorías visibles en Descubrir recetas y siete decisiones dietéticas activadas. Dos recetas se incorporan al filtro vegano y tres al vegetariano. Dos pertenecen al catálogo general y tres dietas siguen pendientes en el lote. Quedan 140 categorías y 143 decisiones dietéticas de V3 por revisar. [PR #42](https://github.com/jjcomprainteligente-ops/Jj-compra-inteligente-/pull/42), fuente `62874ce`. Pasan ambas CI, 12 casos web locales y 12 publicados en cuatro idiomas. Acceso temporal hasta `2026-12-09T18:53:25Z`. La selección dietética sigue ligada al contenido firmado de la receta y se invalidan coincidencias si cambian ingredientes, notas, pasos o advertencias. El adjunto íntegro se conserva fuera de Git y staging. El delta de fuente está escaneado, las 157 recetas y 308 recursos coinciden con la fuente anterior, y el ensayo de cancelación conserva los siete documentos locales. [Informe](MAESTRO/BLOQUE05_3_LOTE01_ACTIVACION.md).
+
+
+## 10/12/2026 · B05.3 lote 02 en staging
+
+La PR #42 reúne los lotes 01 y 02. La versión `efb012e` de staging incorpora las 20 decisiones revisadas de las recetas 11–20. Pasaron 12 pruebas de los filtros de menús en cuatro idiomas tanto en local como en staging. Quedan la aceptación en un iPhone físico y 130 categorías y 133 preferencias dietéticas por revisar en V3. [Informe](MAESTRO/BLOQUE05_3_LOTE02_ACTIVACION.md).
